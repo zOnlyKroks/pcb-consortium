@@ -8,7 +8,7 @@
 // port the clock still syncs and can be flashed, but the tubes stay dark.
 // Shift register bits (QA = bit 0):
 //   U301: K0..K7          U302: K8 K9 KDL KDR A1 A2 A3 A4          U303: A5 A6 (rest unused)
-// One anode per 2 ms slot (6 slots = 83 Hz), all bits cleared for 200 us between slots against ghosting.
+// One anode per 2.4 ms slot (6 slots = 69 Hz); cathodes switch before the anode and after it (see onMuxTick) against ghosting.
 //
 // First boot: join WiFi "NixiClock-Setup" with a phone, pick the network and (optionally) the time zone.
 // Hold BOOT for 5 s while plugging in to forget the WiFi settings.
@@ -37,16 +37,20 @@ static constexpr uint32_t SYNC_STALE_MS = 24UL * 3600 * 1000;    // no NTP answe
 static constexpr uint32_t PORTAL_RETRY_MS = 3UL * 60 * 1000;     // setup AP open this long with saved WiFi -> reboot
 
 // ----------------------------------------------------------------------------- display state (ISR side)
-static constexpr int SLOT_TICKS = 20;                            // 20 x 100 us = 2 ms per tube
-static constexpr int BLANK_TICKS = 2;                            // first 200 us of a slot: everything off
-static constexpr int MAX_BRIGHT = SLOT_TICKS - BLANK_TICKS;      // lit ticks per slot at full brightness
+// The anode of the tube that was just lit floats (nothing pulls it down) at about the burn voltage with the gas still
+// ionised, so it re-strikes briefly on whatever cathode of the shared K0..K9 / comma buses the NEXT slot pulls low:
+// faint ghost digits and the comma of the tube lit just before a comma slot. Ionisation dies away within some 100 us,
+// so keep at least MIN_DARK_TICKS with everything off before the next slot's cathodes switch on.
+static constexpr int SLOT_TICKS = 24;                            // 24 x 100 us = 2.4 ms per tube (69 Hz refresh)
+static constexpr int MIN_DARK_TICKS = 5;                          // 0.5 ms minimum dark time between slots
+static constexpr int MAX_BRIGHT = SLOT_TICKS - 3 - MIN_DARK_TICKS;  // 3 ticks = cathode pre-on, drain, first off tick
 
 // user settings, editable on the status page, stored in NVS
 static int nightFrom = 23, nightTo = 7;                          // dimmed between these hours
-static int brightDay = 16, brightNight = 4;                      // on-time in 100 us ticks (1..MAX_BRIGHT)
+static int brightDay = 16, brightNight = 4;                     // on-time in 100 us ticks (1..MAX_BRIGHT)
 static volatile uint8_t dispDigit[6] = {0, 0, 0, 0, 0, 0};       // 0..9, 10 = blank
 static volatile bool dispDpL[6], dispDpR[6];
-static volatile uint8_t brightness = 16;                         // ticks the tube is lit per slot
+static volatile uint8_t brightness = 16;                        // ticks the tube is lit per slot
 static volatile bool displayOn = true;
 
 // Hardware test mode (status page /test): the 24-bit word is driven as-is, but the anode bits stay time-multiplexed
@@ -83,27 +87,43 @@ static void IRAM_ATTR shiftOut24(uint32_t w) {
 
 static void IRAM_ATTR onMuxTick() {
   static int tube = 0, tick = 0;
+  static uint32_t cath = 0;
+  static bool wantAnode = false;
   // Test mode with no cathode/comma bit selected: no tube current can flow, so the selected anodes are held on
   // continuously (no blanking, no multiplexing) and can be measured as DC.
   const uint32_t t = testWord;
   if (displayOn && testMode && (t & ~ANODE_MASK) == 0) {
     if (tick == 0) shiftOut24(t);
-  } else if (tick == 0) {
-    shiftOut24(0);                                               // blank: anode and cathodes off
-  } else if (tick == BLANK_TICKS) {
-    uint32_t w = 0;
-    if (displayOn && testMode) {
-      w = t & ~ANODE_MASK;                                       // cathodes / commas as selected
-      if (t & BIT_A(tube)) w |= BIT_A(tube);                     // this slot's anode only
-    } else if (displayOn) {
-      uint8_t d = dispDigit[tube];
-      if (d <= 9) w |= BIT_K(d) | BIT_A(tube);
-      if (dispDpL[tube]) w |= BIT_DL | BIT_A(tube);
-      if (dispDpR[tube]) w |= BIT_DR | BIT_A(tube);
+  } else {
+    // Slot sequence per tube (anti-ghosting). The anode node floats after its PNP switches off and keeps its charge;
+    // if every cathode sink changed at the same moment it would dump into the next slot's cathode and flash the
+    // previous tube (worst on the low-current commas). So:
+    //   tick 0        cathode sinks on, anode still off (sinks settle with no voltage on the tube)
+    //   ticks 1..L    anode on: tube lit (L = brightness)
+    //   tick L+1      anode off, cathodes still on: leftover charge drains through the tube's own digit
+    //   tick L+2..    everything off until the slot ends
+    const int lit = brightness;
+    if (tick == 0) {
+      cath = 0;
+      wantAnode = false;
+      if (displayOn && testMode) {
+        cath = t & ~ANODE_MASK;                                  // cathodes / commas as selected
+        wantAnode = (t & BIT_A(tube)) != 0;                      // this slot's anode only
+      } else if (displayOn) {
+        uint8_t d = dispDigit[tube];
+        if (d <= 9) cath |= BIT_K(d);
+        if (dispDpL[tube]) cath |= BIT_DL;
+        if (dispDpR[tube]) cath |= BIT_DR;
+        wantAnode = cath != 0;
+      }
+      shiftOut24(cath);
+    } else if (tick == 1) {
+      if (wantAnode) shiftOut24(cath | BIT_A(tube));
+    } else if (tick == lit + 1) {
+      shiftOut24(cath);
+    } else if (tick == lit + 2) {
+      shiftOut24(0);
     }
-    shiftOut24(w);
-  } else if (tick == BLANK_TICKS + brightness) {
-    shiftOut24(0);                                               // end of the lit part (dimming)
   }
   if (++tick >= SLOT_TICKS) {
     tick = 0;
