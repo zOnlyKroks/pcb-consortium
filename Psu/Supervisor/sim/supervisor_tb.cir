@@ -1,0 +1,60 @@
+* Analog power-on supervisor - testbench 1: power-up, delay, brown-out restart
+* Threshold: trimmer P1 (x_thr 0=22 V ... 1=4.5 V)   Delay: trimmer P2 (x_dly) + C range
+.include ../models/TL431_ng.lib
+.include ../models/TLV9062.lib
+.include ../models/1N4148W.lib
+.include ../models/MMBTA44.lib
+
+.param x_thr=0.5
+.param x_dly=0.074
+.param c_dly=470n
+
+* ---- input ----
+Vin vin 0 PWL(0 0 1m 0 6m 12 50m 12 50.1m 6 51.1m 6 51.2m 12 250m 12 250.1m 6 251.1m 6 251.2m 12 450m 12)
+
+* ---- local 3.3 V rail: TL431 error amp + MMBTA44 pass ----
+Rb   vin b 1.5k
+Q1   vin b vcc MMBTA44
+XU3  b 0 ref TL431
+R7   vcc ref 3.3k
+R8   ref 0 10k
+C1   vcc 0 1u
+
+* ---- threshold divider (R1 + P1 + R2) ----
+R1   vin top 100k
+Rp1a top w {100k*(1-x_thr)+1m}
+Rp1b w   mid {100k*x_thr+1m}
+R2   mid 0 25.5k
+Rh1  thr w 1Meg
+XU1A w ref vcc 0 thr TLV9062
+
+* ---- delay: R_del (R3 + P2), C_del, fast-discharge diode ----
+R3   thr dl 4.7k
+Rp2  dl cap {2Meg*x_dly+1m}
+Cd   cap 0 {c_dly}
+D1   cap thr 1N4148W
+Ra   ref refh 100k
+Rh2  rst refh 10Meg
+XU1B refh cap vcc 0 rst TLV9062
+
+* ---- outputs: PG = !RST ----
+R4   vcc half 100k
+R5   half 0 100k
+XU2A half rst vcc 0 pg TLV9062
+XU2B half pgb vcc 0 pgb TLV9062
+
+.options reltol=1e-3 gmin=1e-12 method=gear
+.tran 20u 450m 0 100u
+
+.meas tran vcc_100m  FIND v(vcc) AT=100m
+.meas tran vref_100m FIND v(ref) AT=100m
+.meas tran t_thr_up  WHEN v(thr)=1.65 RISE=1
+.meas tran t_pg_up1  WHEN v(pg)=1.65 RISE=1
+.meas tran t_pg_dn1  WHEN v(pg)=1.65 FALL=1
+.meas tran t_pg_up2  WHEN v(pg)=1.65 RISE=2
+.meas tran t_pg_dn2  WHEN v(pg)=1.65 FALL=2
+.meas tran t_pg_up3  WHEN v(pg)=1.65 RISE=3
+.meas tran vin_trip_up FIND v(vin) WHEN v(thr)=1.65 RISE=1
+.meas tran vpg_hi    FIND v(pg) AT=200m
+.meas tran vrst_lo   FIND v(rst) AT=200m
+.end

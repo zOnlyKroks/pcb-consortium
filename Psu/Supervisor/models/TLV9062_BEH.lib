@@ -1,0 +1,21 @@
+* TLV9062 dual (TI) - lightweight behavioural model, NO XSPICE devices (fast transient, no trtol=1).
+* Core is OPAMP_CORE from Psu/V1/models/psu_models.lib. Datasheet values (SBOS...): GBW 10 MHz, SR 6.5 V/us, Vos 0.5 mV typ,
+* Ib ~ 1 pA, rail-to-rail output (~10 mV from rails), Iq 538 uA/amp. NOT modelled: noise, ESD cells, Zout vs frequency, overload recovery.
+* Pins as the KiCad symbol / TI wrapper: 1=out1 2=inm1 3=inp1 4=vee 5=inp2 6=inm2 7=out2 8=vcc
+.subckt OPAMP_CORE out inm inp vee vcc params: gbw=1meg sr=0.3meg vos=2m ib=45n voh=1.5 vol=0.02 rout=50 a0=1e5 iq=350u gm=1m
+.param cap={gm/(6.283185*gbw)} imx={sr*gm/(6.283185*gbw)} rra={a0/gm}
+Bib1 inp vee I = {ib}
+Bib2 inm vee I = {ib}
+Bg vee a I = {imx}*tanh({gm}*(V(inp,vee)-V(inm,vee)+{vos})/{imx})
+Ra a vee {rra}
+Ca a vee {cap}
+Bcl vee a I = -20m*(V(a,vee)-(V(vcc,vee)-{voh}))*0.5*(1+tanh((V(a,vee)-(V(vcc,vee)-{voh}))/20m)) - 20m*(V(a,vee)-{vol})*0.5*(1-tanh((V(a,vee)-{vol})/20m))
+Bo o vee V = V(a,vee)
+Ro o out {rout}
+Iqq vcc vee {iq}
+.ends OPAMP_CORE
+
+.subckt TLV9062_DUAL out1 inm1 inp1 vee inp2 inm2 out2 vcc
+XA out1 inm1 inp1 vee vcc OPAMP_CORE gbw=10meg sr=6.5meg vos=0.5m ib=1p voh=10m vol=10m rout=100 iq=538u
+XB out2 inm2 inp2 vee vcc OPAMP_CORE gbw=10meg sr=6.5meg vos=0.5m ib=1p voh=10m vol=10m rout=100 iq=538u
+.ends TLV9062_DUAL
