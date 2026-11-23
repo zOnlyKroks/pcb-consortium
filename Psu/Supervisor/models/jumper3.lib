@@ -1,0 +1,5 @@
+* 3-pin jumper header: sel=1 shorts pins 1-2, sel=2 shorts pins 2-3 (closed 1 mohm, open 1 Gohm)
+.subckt JMP3 a b c params: sel=1
+Rab a b {1m+(sel!=1)*1G}
+Rbc b c {1m+(sel!=2)*1G}
+.ends JMP3

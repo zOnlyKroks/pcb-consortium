@@ -1,0 +1,6 @@
+* Trimmer as two resistors (replaces KiCad's XSPICE potentiometer, which forces trtol=1 and makes transient runs very slow)
+* r0->wiper = r*pos, wiper->r1 = r*(1-pos)
+.subckt POT_SIM r0 w r1 params: r=10k pos=0.5
+Ra r0 w {max(r*pos,1m)}
+Rb w r1 {max(r*(1-pos),1m)}
+.ends POT_SIM
