@@ -1,0 +1,456 @@
+"""Generate BTBox-V2.kicad_sch (one flat A1 sheet).
+
+ESP32-WROOM-32E (A2DP sink, Classic BT) -> I2S -> ADAU1701 (clock master, own 11.2896 MHz crystal, self-boot EEPROM)
+-> I2S -> TAS5825M (digital-input class D, stereo BTL 2x4 ohm) fed straight from a 12-24 V input (no boost).
+Aux jack goes into the ADAU1701 ADCs, pots on its aux ADC.  Nets in design.py are what check_netlist.py verifies.
+
+Regenerating makes new UUIDs: don't re-run after the sheet was edited in KiCad.
+"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from schgen import *
+
+def snap(v):
+    return round(round(v / 1.27) * 1.27, 3)
+
+
+_orig_add = Sheet.add
+
+
+def _snapped_add(self, ref, lib_id, x, y, *a, **k):
+    return _orig_add(self, ref, lib_id, snap(x), snap(y), *a, **k)
+
+
+Sheet.add = _snapped_add
+
+PROJECT = "BTBox-V2"
+ROOT_UUID = "b7e1c0de-5a11-4b2e-9c11-0d1a7b0b0001"
+sh = Sheet(os.path.join(TOP, PROJECT + ".kicad_sch"), PROJECT, ROOT_UUID, [("/" + ROOT_UUID, lambda r: r)],
+           paper="A1", title="BTBox-V2: ESP32 A2DP + ADAU1701 + TAS5825M (12-24 V, 2 x 4 ohm)")
+
+# ------------------------------------------------------------------ parts tables
+R0402, C0402, C0603 = "Resistor_SMD:R_0402_1005Metric", "Capacitor_SMD:C_0402_1005Metric", "Capacitor_SMD:C_0603_1608Metric"
+C0805, C1206 = "Capacitor_SMD:C_0805_2012Metric", "Capacitor_SMD:C_1206_3216Metric"
+RES = {"0R": "C17168", "100R": "C25076", "475R": "C49065", "1k": "C11702", "2.2k": "C25879", "4.7k": "C25900",
+       "5.1k": "C25905", "10k": "C25744", "18k": "C25762"}
+CAPS = {"100nF": (C0402, "C1525"), "100nF/50V": (C0805, "C1711"), "1uF": (C0402, "C52923"),
+        "4.7uF": (C0805, "C1779"), "10uF": (C0805, "C15850"), "22uF/25V": (C1206, "C12891"),
+        "10uF/50V": (C1206, "C116702"), "470nF": (C0603, "C105526"), "0.68uF/50V": (C0805, "C967581"),
+        "27pF": (C0402, "C1557"), "3.3nF": (C0402, "C301938"), "56nF": (C0402, "C6563226")}
+SOT23, SOD123 = "Package_TO_SOT_SMD:SOT-23", "Diode_SMD:D_SOD-123"
+HDR = "C492405"
+
+RAIL = {"GND": ("GND", None), "+3V3": ("+3V3", None), "+5V": ("+5V", None), "VBUS": ("VBUS", None),
+        "+1V8": ("+1V8", None), "PVDD": ("+24V", "PVDD"), "+3V3A": ("+3V3", "+3V3A")}
+_cnt = {}
+
+
+def nref(p):
+    _cnt[p] = _cnt.get(p, 0) + 1
+    return "%s%d" % (p, _cnt[p])
+
+
+def rail(net, at):
+    k, v = RAIL[net]
+    sh.power(k, at, value=v)
+
+
+def stubnet(spec, net, L=5.08):
+    ref, num = spec.rsplit(".", 1)
+    ux, uy = sh.pin_out(ref, num)
+    end = sh.stub(spec, ux * L, uy * L)
+    if net in RAIL:
+        rail(net, end)
+    else:
+        ang = 0 if ux > 0 else 180 if ux < 0 else (90 if uy < 0 else 270)
+        sh.label(net, end, ang)
+    return end
+
+
+def attach(ref, num, net, L=2.54):
+    spec = "%s.%s" % (ref, num)
+    if net is None:
+        return
+    if net == "NC":
+        sh.nc(spec)
+    elif net in RAIL:
+        rail(net, sh.pin(ref, num))
+    else:
+        stubnet(spec, net, L)
+
+
+def lr(ref):
+    a, b = sh.pin(ref, "1"), sh.pin(ref, "2")
+    return ("1", "2") if a[0] < b[0] else ("2", "1")
+
+
+def Rv(val, x, y, a, b, L=2.54):
+    ref = nref("R")
+    sh.add(ref, "Device:R", x, y, 0, value=val, fp=R0402, lcsc=RES[val], fields="R")
+    attach(ref, "1", a, L)
+    attach(ref, "2", b, L)
+    return ref
+
+
+def Rh(val, x, y, left, right, L=2.54):
+    ref = nref("R")
+    sh.add(ref, "Device:R", x, y, 90, value=val, fp=R0402, lcsc=RES[val], fields="T")
+    l, r = lr(ref)
+    attach(ref, l, left, L)
+    attach(ref, r, right, L)
+    return ref
+
+
+def Cv(val, x, y, a, b="GND", L=2.54):
+    fp, lc = CAPS[val]
+    ref = nref("C")
+    sh.add(ref, "Device:C", x, y, 0, value=val, fp=fp, lcsc=lc, fields="R")
+    attach(ref, "1", a, L)
+    attach(ref, "2", b, L)
+    return ref
+
+
+def bank(vals, x, y, net, dx=7.62):
+    """Row of decoupling caps net -> GND, one rail symbol each."""
+    for i, v in enumerate(vals):
+        Cv(v, x + i * dx, y, net, "GND")
+
+
+def stubcap(spec, L, val):
+    """Stub out of an IC pin (horizontal, signed length), vertical cap to GND hanging from the end."""
+    fp, lc = CAPS[val]
+    a = sh.P(spec)
+    end = (r2(a[0] + L), a[1])
+    ref = nref("C")
+    sh.add(ref, "Device:C", end[0], end[1] + 3.81, 0, value=val, fp=fp, lcsc=lc, fields="R")
+    sh.wire(spec, end)
+    rail("GND", sh.pin(ref, "2"))
+    return ref
+
+
+def gnd_bus(specs, L=7.62):
+    ends = sorted((sh.stub(s, 0, L) for s in specs))
+    sh.wire(ends[0], ends[-1])
+    rail("GND", ends[0])
+
+
+def supply_up(spec, net, L):
+    stubnet(spec, net, L)
+
+
+def place(lib, val, fp, lc, x, y, rot=0, ref=None, prefix="X", fields="R", nets=None, L=2.54):
+    ref = ref or nref(prefix)
+    sh.add(ref, lib, x, y, rot, value=val, fp=fp, lcsc=lc, fields=fields)
+    for num, net in (nets or {}).items():
+        attach(ref, num, net, L)
+    return ref
+
+
+def IC(lib, ref, val, fp, lc, x, y, nets, default_nc=True):
+    sh.add(ref, lib, x, y, 0, value=val, fp=fp, lcsc=lc, fields="IC")
+    return ref
+
+
+def label_pins(ref, mapping, L=5.08):
+    for num, net in mapping.items():
+        if net == "NC":
+            sh.nc("%s.%s" % (ref, num))
+        else:
+            stubnet("%s.%s" % (ref, num), net, L)
+
+
+def switch(x, y, a, b="GND"):
+    ref = nref("SW")
+    sh.add(ref, "BTBox:SW_Tact_4P", x, y, 0, value="TS-1187A", fp="BTBoxV2:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
+           lcsc="C318884", fields="T")
+    attach(ref, "1", a, 2.54)
+    attach(ref, "3", b, 2.54)
+    return ref
+
+
+def title(s, x, y, size=2.5):
+    sh.text(s, x, y, size, True)
+
+
+def note(s, x, y):
+    sh.text(s, x, y, 1.27)
+
+
+def vtop(lib, val, fp, lc, x, y, top_pin, top_net, bot_net, prefix):
+    """Vertical 2-pin part with top_pin ('1' or '2') on top."""
+    ref = nref(prefix)
+    for rot in (90, 270):
+        sh.add(ref, lib, x, y, rot, value=val, fp=fp, lcsc=lc, fields="R")
+        if (sh.pin(ref, top_pin)[1] < sh.pin(ref, "2" if top_pin == "1" else "1")[1]):
+            break
+        del sh.parts[ref]
+        sh.order.remove(ref)
+    other = "2" if top_pin == "1" else "1"
+    attach(ref, top_pin, top_net)
+    attach(ref, other, bot_net)
+    return ref
+
+
+# ================================================================== POWER
+title("Power: 12-24 V in, 5 V buck, 3.3 V digital, 3.3 V quiet (ADAU analog)", 25.4, 40.64)
+note("PVDD (amp) is the raw input after reverse-polarity FET: TAS5825M recommends 4.5-26.4 V, abs max 30 V.", 25.4, 45.72)
+note("Use a regulated 12-24 V supply, not an unregulated 'wall wart' that can exceed 26 V.", 25.4, 48.26)
+
+sh.add("J1", "Connector:Barrel_Jack_Switch", 50.8, 76.2, 0, value="DC 5.5x2.1 12-24V",
+       fp="Connector_BarrelJack:BarrelJack_CUI_PJ-102AH_Horizontal", lcsc="C3096093", fields="T")
+sh.nc("J1.3")
+end = sh.stub("J1.2", 5.08, 0)
+rail("GND", end)
+sh.wire(end, (r2(end[0] + 5.08), end[1]))
+sh.power("FLAG", (r2(end[0] + 5.08), end[1]))
+sh.add("F1", "Device:Fuse", 76.2, 73.66, 90, value="7A", fp="BTBoxV2:FUSE-SMD_L6.1-W2.5", lcsc="C3014110", fields="T")
+fl, fr = lr("F1")
+sh.wire("J1.1", "F1." + fl)
+sh.add("Q1", "Transistor_FET:Q_PMOS_GDS", 101.6, 83.82, 0, value="AOD409", fp="Package_TO_SOT_SMD:TO-252-3_TabPin2",
+       lcsc="C36220", fields="R")
+sh.wire("F1." + fr, (104.14, 73.66), "Q1.2")
+# gate: 10k to GND, 15 V zener gate-source clamp (anode gate, cathode source)
+sh.wire("Q1.1", (91.44, 83.82), (86.36, 83.82), (86.36, 96.52))
+Rv("10k", 91.44, 87.63, None, "GND")
+sh.wire((91.44, 83.82), "R1.1")
+sh.add("D1", "Device:D_Zener", 97.79, 96.52, 180, value="BZT52C15", fp=SOD123, lcsc="C56243171", fields="B")
+sh.wire((86.36, 96.52), "D1.2")        # anode = gate node
+sh.wire("D1.1", (104.14, 96.52))       # cathode = source node
+sh.wire("Q1.3", (104.14, 96.52), (111.76, 96.52))
+rail("PVDD", (111.76, 96.52))
+sh.wire((111.76, 96.52), (116.84, 96.52))
+sh.power("FLAG", (116.84, 96.52))
+# TVS (unidirectional, cathode to PVDD)
+_cnt["D"] = 3          # D1 gate zener, D2 B5819W, D3 LED are placed with explicit refs
+vtop("Device:D_Zener", "SMBJ24A", "Diode_SMD:D_SMB", "C19077578", 127.0, 91.44, "1", "PVDD", "GND", "D")
+note("SMBJ24A: ESD/transient only, it clamps ~39 V - not a defence against a 30 V adapter.", 119.38, 108.0)
+
+# --- 5 V buck AP63205
+title("5 V buck (AP63205, 2 A)", 25.4, 142.24, 1.8)
+IC("Regulator_Switching:AP63205WU", "U2", "AP63205WU-7", "Package_TO_SOT_SMD:TSOT-23-6", "C2071056", 71.12, 170.18, {})
+stubnet("U2.3", "PVDD", 5.08)
+stubnet("U2.2", "PVDD", 5.08)
+stubnet("U2.4", "GND", 5.08)
+swend = sh.stub("U2.5", 5.08, 0)
+sh.label("SW5", swend, 0)
+sh.add("L1", "Device:L", 91.44, 167.64, 90, value="4.7uH", fp="BTBoxV2:IND-SMD_L5.8-W5.2", lcsc="C2929429", fields="T")
+ll, lrr = lr("L1")
+sh.wire(swend, "L1." + ll)
+stubnet("L1." + lrr, "+5V", 2.54)
+stubnet("U2.1", "+5V", 5.08)
+stubnet("U2.6", "BST5", 5.08)
+Cv("100nF", 99.06, 160.02, "BST5", "SW5")
+sh.power("FLAG", (r2(sh.pin("L1", lrr)[0] + 5.08), sh.pin("L1", lrr)[1]))
+sh.wire("L1." + lrr, (r2(sh.pin("L1", lrr)[0] + 5.08), sh.pin("L1", lrr)[1]))
+bank(["10uF/50V", "100nF/50V"], 40.64, 190.5, "PVDD")
+bank(["22uF/25V", "22uF/25V"], 88.9, 190.5, "+5V", 10.16)
+
+# --- 3.3 V digital LDO
+title("3.3 V (AP2112K, 600 mA)", 25.4, 205.74, 1.8)
+IC("Regulator_Linear:AP2112K-3.3", "U3", "AP2112K-3.3", "Package_TO_SOT_SMD:SOT-23-5", "C51118", 71.12, 223.52, {})
+stubnet("U3.1", "+5V", 5.08)
+stubnet("U3.3", "+5V", 5.08)
+stubnet("U3.2", "GND", 5.08)
+stubnet("U3.5", "+3V3", 5.08)
+sh.nc("U3.4")
+bank(["1uF"], 40.64, 238.76, "+5V")
+bank(["10uF", "100nF"], 88.9, 238.76, "+3V3")
+
+# --- 3.3 V quiet LDO (ADAU analog)
+title("3.3 V quiet (LP5907, 82 dB PSRR) for ADAU1701 AVDD / PLL", 25.4, 254.0, 1.8)
+IC("Regulator_Linear:LP5907MFX-3.3", "U4", "LP5907MFX-3.3", "Package_TO_SOT_SMD:SOT-23-5", "C5370990", 71.12, 271.78, {})
+stubnet("U4.1", "+5V", 5.08)
+stubnet("U4.3", "+5V", 5.08)
+stubnet("U4.2", "GND", 5.08)
+stubnet("U4.5", "+3V3A", 5.08)
+bank(["1uF"], 40.64, 287.02, "+5V")
+bank(["4.7uF", "100nF"], 88.9, 287.02, "+3V3A")
+
+# ================================================================== USB-C + CH340C + auto-program
+title("USB-C (programming / 5 V) + CH340C + auto-reset", 235.0, 40.64)
+note("USB powers only the logic (5 V rail via D2); the amp needs the barrel supply. 5.1k on CC = plain 5 V sink.", 235.0, 45.72)
+sh.add("J2", "Connector:USB_C_Receptacle_USB2.0_16P", 260.35, 71.12, 0, value="USB-C",
+       fp="Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12", lcsc="C165948", fields="T")
+for p, n in (("A4", "VBUS"), ("A5", "CC1"), ("B5", "CC2"), ("A7", "USB_DM"), ("B7", "USB_DM"), ("A6", "USB_DP"),
+             ("B6", "USB_DP")):
+    e = stubnet("J2." + p, n, 5.08)
+    if p == "A4":
+        sh.wire(e, (e[0], r2(e[1] - 5.08)))
+        sh.power("FLAG", (e[0], r2(e[1] - 5.08)))
+sh.nc("J2.A8")
+sh.nc("J2.B8")
+gnd_bus(["J2.A1", "J2.SH"], 5.08)
+Rv("5.1k", 296.0, 76.2, "CC1", "GND")
+Rv("5.1k", 304.0, 76.2, "CC2", "GND")
+place("Device:D_Schottky", "B5819W", SOD123, "C8598", 296.0, 58.42, 90, "D2", nets={"2": "VBUS", "1": "+5V"})
+
+IC("Interface_USB:CH340C", "U5", "CH340C", "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm", "C84681", 330.2, 76.2, {})
+label_pins("U5", {5: "USB_DP", 6: "USB_DM", 2: "CH_TX", 3: "CH_RX", 13: "DTR", 14: "RTS", 16: "+3V3", 4: "+3V3",
+                  1: "GND", 15: "NC", 9: "NC", 10: "NC", 11: "NC", 12: "NC"})
+bank(["100nF"], 350.0, 62.0, "+3V3")
+# auto-program: DTR/RTS cross-coupled NPNs (S8050)
+NPN = ("Transistor_BJT:Q_NPN_BEC", "S8050", SOT23, "C2146")
+q1 = place(*NPN[:1], NPN[1], NPN[2], NPN[3], 345.0, 110.0, 0, "Q2", nets={"3": "IO0", "2": "DTR", "1": "QB1"})
+q2 = place(*NPN[:1], NPN[1], NPN[2], NPN[3], 345.0, 135.0, 0, "Q3", nets={"3": "EN", "2": "RTS", "1": "QB2"})
+Rh("10k", 330.0, 110.0, "RTS", "QB1")
+Rh("10k", 330.0, 135.0, "DTR", "QB2")
+
+# ================================================================== ESP32
+title("ESP32-WROOM-32E-N4: Classic BT (A2DP sink), I2S slave to the ADAU1701", 380.0, 40.64)
+sh.add("U1", "RF_Module:ESP32-WROOM-32E", 450.0, 115.0, 0, value="ESP32-WROOM-32E-N4", fp="RF_Module:ESP32-WROOM-32E",
+       lcsc="C701341", fields="IC")
+label_pins("U1", {3: "EN", 25: "IO0", 35: "CH_RX", 34: "CH_TX", 30: "LED_IO", 31: "AMP_PDN", 33: "SDA", 36: "SCL",
+                  37: "BTN_VDN", 10: "LRCLK", 11: "BCLK", 12: "ESP_SD", 8: "BTN_PLAY", 9: "BTN_VUP", 7: "AMP_FAULT",
+                  4: "NC", 5: "NC", 24: "NC", 26: "NC", 29: "NC", 14: "NC", 16: "NC", 13: "NC", 23: "NC", 27: "NC",
+                  28: "NC", 6: "NC"})
+stubnet("U1.2", "+3V3", 7.62)
+stubnet("U1.[1,15,38,39]", "GND", 5.08)
+bank(["10uF", "100nF"], 470.0, 60.0, "+3V3")
+# EN: 10k pull-up + 1 uF + reset button
+title("reset / boot", 385.0, 160.0, 1.5)
+Rv("10k", 392.0, 175.0, "+3V3", "EN")
+Cv("1uF", 402.0, 175.0, "EN", "GND")
+switch(417.0, 177.0, "EN", "GND")
+Rv("10k", 392.0, 200.0, "+3V3", "IO0")
+switch(409.0, 202.0, "IO0", "GND")
+# buttons + LED
+title("BT buttons (AVRCP) + status LED", 500.0, 160.0, 1.5)
+switch(515.0, 177.0, "BTN_PLAY", "GND")
+switch(515.0, 190.0, "BTN_VUP", "GND")
+switch(515.0, 203.0, "BTN_VDN", "GND")
+Rh("1k", 505.0, 216.0, "LED_IO", "LED_A")
+place("Device:LED", "RED", "LED_SMD:LED_0603_1608Metric", "C2286", 520.0, 216.0, 180, "D3", nets={"2": "LED_A", "1": "GND"})
+Rv("10k", 560.0, 100.0, "+3V3", "AMP_FAULT")
+
+# ================================================================== ADAU1701
+title("ADAU1701: clock master (11.2896 MHz crystal, 44.1 kHz), I2S from ESP32, I2S to amp, aux in, pots", 560.0, 40.64)
+note("MP10/MP11 = output LRCLK/BCLK (master) -> ESP32, TAS5825M and back to MP4/MP5 (input port is slave-only).", 560.0, 45.72)
+sh.add("U6", "DSP_AnalogDevices:ADAU1701", 660.4, 124.46, 0, value="ADAU1701JSTZ", fp="Package_QFP:LQFP-48_7x7mm_P0.5mm",
+       lcsc="C3001875", fields="IC")
+label_pins("U6", {2: "ADC0_N", 4: "ADC1_N", 3: "ADC_RES", 31: "OSCO", 32: "MCLKI", 35: "PLL_LF", 7: "GND", 20: "GND",
+                  21: "EE_WP", 22: "EE_SDA", 23: "EE_SCL", 5: "ADAU_RST", 6: "SELFBOOT", 47: "FILTA", 38: "GND",
+                  39: "+3V3", 17: "VDRIVE", 40: "CM", 41: "FILTD", 11: "ESP_SD", 10: "NC", 29: "POT1", 28: "POT2",
+                  8: "LRCLK", 9: "BCLK", 15: "ADAU_SD", 14: "SRC_SEL", 27: "POT3", 26: "POT0", 16: "LRCLK",
+                  19: "BCLK", 46: "NC", 45: "NC", 44: "NC", 43: "NC"})
+stubnet("U6.36", "+3V3A", 17.78)
+stubnet("U6.34", "+3V3A", 12.7)
+stubnet("U6.18", "+3V3", 7.62)
+stubnet("U6.13", "+1V8", 5.08)
+gnd_bus(["U6.1", "U6.33", "U6.30", "U6.12"], 7.62)
+bank(["100nF", "100nF", "100nF", "10uF"], 600.0, 70.0, "+3V3A")
+bank(["100nF"], 640.0, 70.0, "+3V3")
+bank(["100nF", "100nF", "10uF"], 680.0, 70.0, "+1V8")
+sh.power("FLAG", (700.0, 70.0))
+rail("+1V8", (700.0, 70.0))
+
+# crystal
+title("clock", 560.0, 175.0, 1.5)
+Rh("100R", 575.0, 190.0, "OSCO", "XTAL_A")
+sh.add("Y1", "Device:Crystal", 595.0, 190.0, 0, value="11.2896MHz", fp="BTBoxV2:HC-49S_L11.4-W4.7-LS12.7", lcsc="C6487080",
+       fields="B")
+attach("Y1", "1", "XTAL_A", 2.54)
+attach("Y1", "2", "MCLKI", 2.54)
+Cv("27pF", 585.0, 205.0, "XTAL_A", "GND")
+Cv("27pF", 605.0, 205.0, "MCLKI", "GND")
+# PLL filter (datasheet fig 15)
+Cv("3.3nF", 625.0, 190.0, "PLL_LF", "+3V3A")
+Cv("56nF", 635.0, 190.0, "PLL_LF", "PLL_B")
+Rv("475R", 645.0, 190.0, "PLL_B", "+3V3A")
+# reference caps
+Cv("100nF", 625.0, 215.0, "CM", "GND")
+Cv("10uF", 635.0, 215.0, "CM", "GND")
+Cv("10uF", 645.0, 215.0, "CM", "GND")
+Cv("100nF", 655.0, 215.0, "FILTA", "GND")
+Cv("10uF", 665.0, 215.0, "FILTA", "GND")
+Cv("100nF", 675.0, 215.0, "FILTD", "GND")
+Cv("10uF", 685.0, 215.0, "FILTD", "GND")
+Rv("18k", 695.0, 215.0, "ADC_RES", "GND")
+# 1.8 V regulator (datasheet fig 16)
+place("Transistor_BJT:Q_PNP_BEC", "SS8550", SOT23, "C8542", 715.0, 190.0, 180, "Q4",
+      nets={"1": "VDRIVE", "2": "+3V3", "3": "+1V8"})
+Rv("1k", 725.0, 190.0, "+3V3", "VDRIVE")
+# reset + selfboot
+title("reset / self-boot", 560.0, 235.0, 1.5)
+Rv("10k", 575.0, 250.0, "+3V3", "ADAU_RST")
+Cv("1uF", 585.0, 250.0, "ADAU_RST", "GND")
+Rv("10k", 605.0, 250.0, "+3V3", "SELFBOOT")
+place("Connector:Conn_01x02_Pin", "SELFBOOT=I2C", "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical", HDR,
+      620.0, 250.0, 0, "JP1", nets={"1": "SELFBOOT", "2": "GND"}, L=5.08)
+note("JP1 closed = control-port (USBi) mode, open = self-boot from EEPROM.", 600.0, 262.0)
+# EEPROM
+title("self-boot EEPROM", 660.0, 235.0, 1.5)
+IC("Memory_EEPROM:24LC256", "U7", "AT24C256C-SSHL-T", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", "C6482", 690.0, 262.0, {})
+label_pins("U7", {1: "GND", 2: "GND", 3: "GND", 4: "GND", 5: "EE_SDA", 6: "EE_SCL", 7: "EE_WP", 8: "+3V3"})
+Rv("2.2k", 720.0, 245.0, "+3V3", "EE_SDA")
+Rv("2.2k", 728.0, 245.0, "+3V3", "EE_SCL")
+Rv("10k", 736.0, 245.0, "+3V3", "EE_WP")
+bank(["100nF"], 700.0, 240.0, "+3V3")
+# USBi header
+place("Connector:Conn_01x06_Pin", "USBi", "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical", HDR, 760.0, 262.0,
+      0, "J4", nets={"1": "GND", "2": "+3V3", "3": "EE_SDA", "4": "EE_SCL", "5": "ADAU_RST", "6": "EE_WP"}, L=5.08)
+note("J4: SigmaStudio USBi / EEPROM programming (hold RESET low, write the EEPROM).", 745.0, 285.0)
+
+# aux in
+title("aux in (3.5 mm) -> ADC0/1, 18k + 10 uF per datasheet (2 Vrms full scale)", 735.0, 100.0, 1.5)
+place("Connector_Audio:AudioJack3", "AUX 3.5mm", "Connector_Audio:Jack_3.5mm_CUI_SJ1-3523N_Horizontal", "C20182914", 750.0,
+      125.0, 0, "J3", nets={"S": "GND", "R": "AUX_R", "T": "AUX_L"}, L=5.08)
+Cv("10uF", 780.0, 115.0, "AUX_L", "AUX_LC")
+Rv("18k", 790.0, 115.0, "AUX_LC", "ADC0_N")
+Cv("10uF", 780.0, 135.0, "AUX_R", "AUX_RC")
+Rv("18k", 790.0, 135.0, "AUX_RC", "ADC1_N")
+# pots + source select
+title("pots (aux ADC) + source select", 735.0, 160.0, 1.5)
+place("Connector:Conn_01x06_Pin", "POTS", "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical", HDR, 750.0, 180.0, 0,
+      "J5", nets={"1": "+3V3A", "2": "GND", "3": "POT0", "4": "POT1", "5": "POT2", "6": "POT3"}, L=5.08)
+for i in range(4):
+    Cv("100nF", 780.0 + 8 * i, 180.0, "POT%d" % i, "GND")
+note("J5: 10k pots between +3V3A/GND, wipers POT0..3 (aux ADC0..3).", 735.0, 197.0)
+place("Connector:Conn_01x03_Pin", "SRC_SEL", "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical", HDR, 750.0,
+      215.0, 0, "JP2", nets={"1": "GND", "2": "SRC_SEL", "3": "+3V3"}, L=5.08)
+note("JP2: MP7 low/high = BT or aux (decided by the SigmaStudio program).", 735.0, 228.0)
+
+# ================================================================== TAS5825M
+title("TAS5825M: I2S in (3-wire, no MCLK), stereo BTL, 2 x 4 ohm, fed from PVDD", 25.4, 330.0)
+note("I2C 0x4C (ADR to GND). Config from the ESP32: PDN low = off at power-up, GPIO0 = FAULTZ/WARNZ.", 25.4, 335.0)
+sh.add("U8", "Amplifier_Audio:TAS5825MRHB", 200.0, 420.0, 0, value="TAS5825MRHBR",
+       fp="Package_DFN_QFN:Texas_RHB0032E_VQFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm_ThermalVias", lcsc="C471049", fields="IC")
+label_pins("U8", {17: "AMP_PDN", 8: "GND", 16: "SCL", 15: "SDA", 12: "LRCLK", 13: "BCLK", 14: "ADAU_SD", 9: "AMP_FAULT",
+                  10: "NC", 11: "NC", 1: "BAP", 2: "OAP", 30: "OAN", 29: "BAN", 24: "BBP", 23: "OBP", 27: "OBN",
+                  28: "BBN"})
+stubnet("U8.6", "+3V3", 7.62)
+stubnet("U8.3", "PVDD", 7.62)
+gnd_bus(["U8.5", "U8.20", "U8.25", "U8.33"], 7.62)
+stubcap("U8.7", 17.78, "1uF")
+stubcap("U8.19", 12.7, "1uF")
+stubcap("U8.18", 7.62, "1uF")
+bank(["4.7uF", "100nF"], 160.0, 372.0, "+3V3")
+bank(["10uF/50V", "10uF/50V", "10uF/50V", "10uF/50V", "100nF/50V", "100nF/50V"], 150.0, 352.0, "PVDD", 10.16)
+for i in range(2):
+    ref = nref("C")
+    sh.add(ref, "Device:C_Polarized", 225.0 + 12.0 * i, 352.0, 0, value="470uF/35V", fp="Capacitor_SMD:CP_Elec_10x10.5",
+           lcsc="C5263873", fields="R")
+    attach(ref, "1", "PVDD")
+    attach(ref, "2", "GND")
+Rv("10k", 120.0, 400.0, "AMP_PDN", "GND")
+Rv("4.7k", 100.0, 420.0, "+3V3", "SDA")
+Rv("4.7k", 110.0, 420.0, "+3V3", "SCL")
+# bootstrap caps
+title("bootstrap + LC output filter (10 uH / 0.68 uF, 384 kHz), left = A, right = B", 250.0, 370.0, 1.5)
+for i, (b, o) in enumerate((("BAP", "OAP"), ("BAN", "OAN"), ("BBP", "OBP"), ("BBN", "OBN"))):
+    Cv("470nF", 262.0 + 10 * i, 395.0, b, o)
+_cnt["L"] = 1          # L1 is the buck inductor
+FIL = (("OAP", "SPKL_P"), ("OAN", "SPKL_N"), ("OBN", "SPKR_N"), ("OBP", "SPKR_P"))
+for i, (o, s) in enumerate(FIL):
+    x = 262.0 + 22 * i
+    ref = nref("L")
+    sh.add(ref, "Device:L", x, 425.0, 0, value="10uH/8A", fp="BTBoxV2:IND-SMD_L13.5-W12.5", lcsc="C840531", fields="R")
+    attach(ref, "1", o, 5.08)
+    attach(ref, "2", s, 5.08)
+    Cv("0.68uF/50V", x + 8, 445.0, s, "GND")
+place("Connector:Screw_Terminal_01x02", "SPEAKER L (4R)", "BTBoxV2:CONN-TH_P5.08_KF128-5.08-2P", "C474952", 380.0, 410.0,
+      0, "J6", nets={"1": "SPKL_P", "2": "SPKL_N"}, L=5.08)
+place("Connector:Screw_Terminal_01x02", "SPEAKER R (4R)", "BTBoxV2:CONN-TH_P5.08_KF128-5.08-2P", "C474952", 380.0, 440.0,
+      0, "J7", nets={"1": "SPKR_P", "2": "SPKR_N"}, L=5.08)
+
+write(sh)
+print("wrote", sh.path, "parts:", len([r for r in sh.order if sh.parts[r]["fields"] != "pwr"]))
