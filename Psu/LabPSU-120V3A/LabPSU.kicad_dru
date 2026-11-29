@@ -1,0 +1,11 @@
+(version 1)
+
+# mains to everything else
+(rule "mains isolation"
+  (condition "A.NetClass == 'MAINS' && B.NetClass != 'MAINS'")
+  (constraint clearance (min 8mm)))
+
+# isolated panel to the power side (footprint pads among themselves and the PS4 module excepted)
+(rule "panel isolation"
+  (condition "A.NetClass == 'PANEL' && B.NetClass != 'PANEL' && !(A.Type == 'Pad' && B.Type == 'Pad') && !A.intersectsCourtyard('PS4') && !B.intersectsCourtyard('PS4')")
+  (constraint clearance (min 2.5mm)))
