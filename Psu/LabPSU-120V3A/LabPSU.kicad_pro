@@ -504,6 +504,26 @@
       "wire_dangling": "error"
     }
   },
+  "kicad_routing_tools": {
+    "class_clearance_relaxed": {
+      "from": 0.2,
+      "nets": [
+        "+12F"
+      ],
+      "to": 0.1875
+    },
+    "fab_floor_origin": {
+      "min_hole_clearance": 0.25,
+      "min_through_hole_diameter": 0.3,
+      "min_track_width": 0.15,
+      "min_via_annular_width": 0.2,
+      "min_via_diameter": 0.7
+    },
+    "records_rev": 3,
+    "repo_rules": {
+      "min_via_drill": 0.3
+    }
+  },
   "libraries": {
     "pinned_footprint_libs": [],
     "pinned_symbol_libs": []
@@ -990,7 +1010,7 @@
         "uuid": "5a1c0de0-1111-4a5e-9c00-000000000001"
       }
     ],
-    "used_designators": "",
+    "used_designators": "#PWR303",
     "variants": []
   },
   "sheets": [
@@ -1033,6 +1053,18 @@
     [
       "5a1c0de0-1111-4a5e-9c00-000000000308",
       "digital"
+    ],
+    [
+      "5a1c0de0-1111-4a5e-9c00-000000000309",
+      "panel"
+    ],
+    [
+      "5a1c0de0-1111-4a5e-9c00-00000000030b",
+      "fans"
+    ],
+    [
+      "5a1c0de0-1111-4a5e-9c00-00000000030a",
+      "protect"
     ]
   ],
   "text_variables": {},
@@ -1041,25 +1073,5 @@
       "version": 0
     },
     "tuning_profiles_impedance_geometric": []
-  },
-  "kicad_routing_tools": {
-    "fab_floor_origin": {
-      "min_track_width": 0.15,
-      "min_via_diameter": 0.7,
-      "min_via_annular_width": 0.2,
-      "min_through_hole_diameter": 0.3,
-      "min_hole_clearance": 0.25
-    },
-    "records_rev": 3,
-    "repo_rules": {
-      "min_via_drill": 0.3
-    },
-    "class_clearance_relaxed": {
-      "from": 0.2,
-      "to": 0.1875,
-      "nets": [
-        "+12F"
-      ]
-    }
   }
 }
