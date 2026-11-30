@@ -1,8 +1,8 @@
 """Small-signal (continuous conduction) margins of the pre-regulator voltage loop, and a compensator search.
-Plant: modulator Vbus/3 V, 470 uH (0.15 ohm), 470 uF with ESR, load R, 0.7 period delay.  Type III + integrator."""
+Plant: modulator Vbus/3 V, 200 uH (the 390 uH part at 5 A; 0.15 ohm), 470 uF with ESR, load R, 0.7 period delay.  Type III + integrator."""
 import cmath, itertools, math
 
-L, C = 470e-6, 470e-6
+L, C = 200e-6, 470e-6
 FP2 = 50e3
 FREQS = [5 * 1.03 ** i for i in range(309)]            # 5 Hz .. ~45 kHz
 PLANTS = []

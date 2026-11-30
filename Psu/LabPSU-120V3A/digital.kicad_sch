@@ -8,289 +8,8 @@
 		(title "Set-point DAC, readback, ADC, isolated I2C")
 	)
 	(lib_symbols
-		(symbol "Analog_DAC:DAC80502"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at -10.16 11.43 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "DAC80502"
-				(at 7.62 11.43 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "Package_SON:Texas_DRX_WSON-10_2.5x2.5mm_P0.5mm"
-				(at 5.08 -17.78 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-						(italic yes)
-					)
-					(justify left)
-				)
-			)
-			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/dac80502.pdf"
-				(at 5.08 -20.32 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Description" "16-bit dual-channel voltage output DAC, 2.5V 5ppm/°C internal reference, WSON-10"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "texas digital-analog converter"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Texas*2.5x2.5mm*P0.5mm*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "DAC80502_0_0"
-				(pin power_in line
-					(at 0 12.7 270)
-					(length 2.54)
-					(name "VDD"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 12.7 0 180)
-					(length 2.54)
-					(name "VOUTA"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -12.7 2.54 0)
-					(length 2.54)
-					(name "RSTSEL"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 -15.24 90)
-					(length 2.54)
-					(name "AGND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -12.7 5.08 0)
-					(length 2.54)
-					(name "SPI2C"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -12.7 -7.62 0)
-					(length 2.54)
-					(name "~{SYNC}/A0"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -12.7 -2.54 0)
-					(length 2.54)
-					(name "SDIN/SDA"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 12.7 -5.08 180)
-					(length 2.54)
-					(name "VOUTB"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 5.08 180)
-					(length 2.54)
-					(name "VREFIO"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "10"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "DAC80502_1_0"
-				(pin input line
-					(at -12.7 -5.08 0)
-					(length 2.54)
-					(name "SCLK/SCL"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "DAC80502_1_1"
-				(rectangle
-					(start -10.16 10.16)
-					(end 10.16 -12.7)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
+(symbol "LabPSU:MCP4728" (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 9.62 0) (effects (font (size 1.27 1.27)))) (property "Value" "MCP4728" (at 0 11.62 0) (effects (font (size 1.27 1.27)))) (symbol "MCP4728_0_1" (rectangle (start -7.62 7.62) (end 7.62 -10.16) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "MCP4728_1_1" (pin passive line (at 0 12.7 270) (length 5.08) (name "VDD" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))(pin passive line (at 0 -15.24 90) (length 5.08) (name "VSS" (effects (font (size 1.27 1.27)))) (number "10" (effects (font (size 1.27 1.27)))))(pin passive line (at 12.7 0 180) (length 5.08) (name "VOUTA" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))(pin passive line (at 12.7 -5.08 180) (length 5.08) (name "VOUTB" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27)))))(pin passive line (at 12.7 5.08 180) (length 5.08) (name "VOUTC" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27)))))(pin passive line (at 12.7 7.62 180) (length 5.08) (name "VOUTD" (effects (font (size 1.27 1.27)))) (number "9" (effects (font (size 1.27 1.27)))))(pin passive line (at -12.7 -2.54 0) (length 5.08) (name "SDA" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))(pin passive line (at -12.7 -5.08 0) (length 5.08) (name "SCL" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))(pin passive line (at -12.7 2.54 0) (length 5.08) (name "~{LDAC}" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))(pin passive line (at -12.7 5.08 0) (length 5.08) (name "RDY" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))))
+		
 		(symbol "LabPSU:Dual_OpAmp"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -2418,28 +2137,6 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 60.96)
-			(xy 50.8 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "269d6f11-e867-4744-b23e-e08075481639")
-	)
-	(wire
-		(pts
-			(xy 50.8 60.96)
-			(xy 50.8 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f05fa878-5459-4704-a1c0-444263544d8a")
-	)
-	(wire
-		(pts
 			(xy 340.36 101.6)
 			(xy 350.52 101.6)
 		)
@@ -2605,28 +2302,6 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 73.66)
-			(xy 50.8 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1ccdbe58-b89f-4aac-8ee7-e45df1461856")
-	)
-	(wire
-		(pts
-			(xy 50.8 73.66)
-			(xy 50.8 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2cf3760c-0759-49fb-9539-c503cc47430a")
-	)
-	(wire
-		(pts
 			(xy 228.6 83.82)
 			(xy 218.44 83.82)
 		)
@@ -2701,28 +2376,6 @@
 			(type default)
 		)
 		(uuid "f0b3e226-d1e2-479a-bb9e-19558f50bb65")
-	)
-	(wire
-		(pts
-			(xy 111.76 60.96)
-			(xy 114.3 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cf50934f-017e-43d4-9a22-640ec149c97c")
-	)
-	(wire
-		(pts
-			(xy 114.3 60.96)
-			(xy 114.3 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4ecc7bfe-7cda-4d55-ad3b-68a14dfa6ecf")
 	)
 	(wire
 		(pts
@@ -3086,17 +2739,6 @@
 			(type default)
 		)
 		(uuid "b9d2fbce-98c8-4d86-bd92-f0b68fb60781")
-	)
-	(wire
-		(pts
-			(xy 104.14 60.96)
-			(xy 78.74 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "21a5e8cd-995a-4f01-824c-2060971331aa")
 	)
 	(wire
 		(pts
@@ -4009,97 +3651,6 @@
 		(uuid "83c5e210-b51f-4286-b984-75f41ecf23b5")
 	)
 	(symbol
-		(lib_id "Analog_DAC:DAC80502")
-		(at 66.04 66.04 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "38bf6282-4ddc-4e7e-9923-d24748edda87")
-		(property "Reference" "U6"
-			(at 83.64 53.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "DAC80502"
-			(at 83.64 55.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_SON:Texas_DRX_WSON-10_2.5x2.5mm_P0.5mm"
-			(at 66.04 66.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/dac80502.pdf"
-			(at 66.04 66.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC Part #" "C1880990"
-			(at 66.04 66.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "ea84c23f-5f28-4a78-8d58-a45e7c25934f")
-		)
-		(pin "2"
-			(uuid "24eb353c-e655-4ab8-b799-0977ec0a4d5d")
-		)
-		(pin "3"
-			(uuid "1f772376-476f-4ecb-9dd0-b33950c16129")
-		)
-		(pin "4"
-			(uuid "ac3142d3-8448-4d92-89e7-0bca47b77ac0")
-		)
-		(pin "5"
-			(uuid "1a1feeb7-f1d0-43c5-aa0d-a94f77feaaf1")
-		)
-		(pin "7"
-			(uuid "d641f1de-3be8-4fa8-aded-905dd2aaf51a")
-		)
-		(pin "8"
-			(uuid "5d0e98fe-8427-4c21-8807-39a9f220b4c5")
-		)
-		(pin "9"
-			(uuid "e63255ab-16e4-4ee4-b469-ba4d81ab4cb8")
-		)
-		(pin "10"
-			(uuid "9d5f98d3-3ff7-40db-aced-dd26d7e0bc89")
-		)
-		(pin "6"
-			(uuid "70569842-54a5-466f-a670-8086fc530229")
-		)
-		(instances
-			(project "LabPSU"
-				(path "/5a1c0de0-1111-4a5e-9c00-000000000001/5a1c0de0-1111-4a5e-9c00-000000000308"
-					(reference "U6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "LabPSU:Dual_OpAmp")
 		(at 238.76 96.52 0)
 		(unit 1)
@@ -4116,7 +3667,7 @@
 				)
 			)
 		)
-		(property "Value" "OPA2192"
+		(property "Value" "TPA2672"
 			(at 253.295 97.52 0)
 			(effects
 				(font
@@ -4142,7 +3693,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part #" "C110074"
+		(property "LCSC Part #" "C19189460"
 			(at 238.76 96.52 0)
 			(effects
 				(font
@@ -4356,73 +3907,6 @@
 			(project "LabPSU"
 				(path "/5a1c0de0-1111-4a5e-9c00-000000000001/5a1c0de0-1111-4a5e-9c00-000000000308"
 					(reference "U10")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 107.95 60.96 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "c9b9000a-b21b-4322-a186-0f7e3283d137")
-		(property "Reference" "C29"
-			(at 107.95 57.728 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "150nF"
-			(at 107.95 64.192 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 107.95 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 107.95 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC Part #" "C501839"
-			(at 107.95 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "4a32d2cf-5318-4f49-847b-731c96d6b548")
-		)
-		(pin "2"
-			(uuid "e4ede2b0-4be5-4250-b6ae-85844ebec56f")
-		)
-		(instances
-			(project "LabPSU"
-				(path "/5a1c0de0-1111-4a5e-9c00-000000000001/5a1c0de0-1111-4a5e-9c00-000000000308"
-					(reference "C29")
 					(unit 1)
 				)
 			)
@@ -5759,62 +5243,6 @@
 	)
 	(symbol
 		(lib_id "power:+5VA")
-		(at 50.8 53.34 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "1a000299-0137-4031-bb2d-6a1f2dab91e6")
-		(property "Reference" "#PWR902"
-			(at 50.8 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "+5F"
-			(at 50.8 49.784 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 50.8 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 50.8 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "5c086452-3009-4bb7-a8d7-b5bdf309f946")
-		)
-		(instances
-			(project "LabPSU"
-				(path "/5a1c0de0-1111-4a5e-9c00-000000000001/5a1c0de0-1111-4a5e-9c00-000000000308"
-					(reference "#PWR902")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+5VA")
 		(at 350.52 96.52 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6375,62 +5803,6 @@
 	)
 	(symbol
 		(lib_id "power:GND2")
-		(at 50.8 81.28 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "baa5a580-04d7-4598-9c67-5db73c6c621d")
-		(property "Reference" "#PWR913"
-			(at 50.8 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "CGND"
-			(at 50.8 85.09 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 50.8 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 50.8 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "181f1e01-9e7c-4097-81c5-5a452066fcad")
-		)
-		(instances
-			(project "LabPSU"
-				(path "/5a1c0de0-1111-4a5e-9c00-000000000001/5a1c0de0-1111-4a5e-9c00-000000000308"
-					(reference "#PWR913")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND2")
 		(at 218.44 88.9 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6648,62 +6020,6 @@
 			(project "LabPSU"
 				(path "/5a1c0de0-1111-4a5e-9c00-000000000001/5a1c0de0-1111-4a5e-9c00-000000000308"
 					(reference "#PWR917")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND2")
-		(at 114.3 63.5 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "258e98d5-b3a0-4083-b221-df81c33f4862")
-		(property "Reference" "#PWR918"
-			(at 114.3 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "CGND"
-			(at 114.3 67.31 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 114.3 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 114.3 63.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "1e4be7c8-a8c0-4a3f-9ff9-4b74abb42c55")
-		)
-		(instances
-			(project "LabPSU"
-				(path "/5a1c0de0-1111-4a5e-9c00-000000000001/5a1c0de0-1111-4a5e-9c00-000000000308"
-					(reference "#PWR918")
 					(unit 1)
 				)
 			)
@@ -7399,7 +6715,7 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+5D"
+		(property "Value" "+3V3D"
 			(at 144.78 189.484 0)
 			(effects
 				(font
@@ -7455,7 +6771,7 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+5D"
+		(property "Value" "+3V3D"
 			(at 59.69 181.864 0)
 			(effects
 				(font
@@ -7511,7 +6827,7 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+5D"
+		(property "Value" "+3V3D"
 			(at 101.6 157.734 0)
 			(effects
 				(font
@@ -7567,7 +6883,7 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+5D"
+		(property "Value" "+3V3D"
 			(at 127 157.734 0)
 			(effects
 				(font
@@ -7661,6 +6977,20 @@
 			)
 		)
 	)
+	(wire (pts (xy 255.27 81.28) (xy 255.27 91.44)) (stroke (width 0) (type default)) (uuid "d280b8bb-34a7-43f2-871b-061f76c7e578"))
+	(wire (pts (xy 255.27 91.44) (xy 266.7 91.44)) (stroke (width 0) (type default)) (uuid "7440f5a6-eb04-4d6d-b9e7-e5028c6e2095"))
+	(hierarchical_label "VMON" (shape bidirectional) (at 266.7 91.44 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "eeaa3903-413e-45b4-b93c-577ef074cd18"))
+	(symbol (lib_id "LabPSU:MCP4728") (at 66.04 66.04 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "38bf6282-4ddc-4e7e-9923-d24748edda87")
+		(property "Reference" "U6" (at 68 50 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "MCP4728" (at 68 52.2 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Package_SO:TSSOP-10_3x3mm_P0.5mm" (at 66.04 66.04 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 66.04 66.04 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "LCSC Part #" "C108207" (at 66.04 66.04 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "21bc9fc9-b3d6-4133-818b-296dab8774b9")) (pin "10" (uuid "53eacaaf-a848-49da-b331-eec16b5c8f42")) (pin "6" (uuid "6b3f5878-512c-4e97-ab9e-3cfda28d3ba8")) (pin "7" (uuid "76c24a99-9063-45c0-b845-fb439e1d5c1e")) (pin "8" (uuid "11b5b8db-3447-4539-ac99-c1b23b567882")) (pin "9" (uuid "4e950de4-19e5-4c1d-8d2b-d821acd6f6b5")) (pin "3" (uuid "dadb4613-b976-4ec8-ab0a-3d1ade072400")) (pin "2" (uuid "df063a2e-5522-434b-bbee-dec660e37306")) (pin "4" (uuid "33090317-84ed-43b4-a170-a8d82829b144")) (pin "5" (uuid "ca0fc6c8-cfc0-4ecd-8d64-c2841f2a09b6"))
+		(instances (project "LabPSU" (path "/5a1c0de0-1111-4a5e-9c00-000000000001/5a1c0de0-1111-4a5e-9c00-000000000308" (reference "U6") (unit 1)))))
+	(no_connect (at 53.34 60.96) (uuid "e7d70387-4e91-4c0d-b914-7f7cb872a15f"))
+	(no_connect (at 78.74 60.96) (uuid "23669630-ad7d-47fc-a4b7-2a1c724d6969"))
+	(no_connect (at 78.74 58.42) (uuid "e723e19e-dbdd-4682-aeb2-64d0fa7abe01"))
 	(sheet_instances
 		(path "/"
 			(page "1")

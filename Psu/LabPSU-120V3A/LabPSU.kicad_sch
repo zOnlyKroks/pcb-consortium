@@ -634,6 +634,8 @@
 				(justify right)
 			)
 		)
+		(pin "AC1" bidirectional (at 81.28 58.42 0) (uuid "eb4a2846-c29e-40e3-a957-62de8f6c9db5") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "AC2" bidirectional (at 81.28 63.5 0) (uuid "f4e4fcde-cd3a-4e97-bb8e-5da499f08993") (effects (font (size 1.27 1.27)) (justify right)))
 		(instances
 			(project "LabPSU"
 				(path "/5a1c0de0-1111-4a5e-9c00-000000000001"
@@ -707,6 +709,8 @@
 				(justify right)
 			)
 		)
+		(pin "AC1" bidirectional (at 40.64 160.02 180) (uuid "bab7b5c4-e7c1-4809-9508-c6352e757edf") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "AC2" bidirectional (at 40.64 165.1 180) (uuid "3c004134-8293-4987-9e48-d3100bad18b6") (effects (font (size 1.27 1.27)) (justify left)))
 		(instances
 			(project "LabPSU"
 				(path "/5a1c0de0-1111-4a5e-9c00-000000000001"
@@ -863,6 +867,7 @@
 				(justify left)
 			)
 		)
+		(pin "DRV_EN" bidirectional (at 264.16 68.58 180) (uuid "20d3b594-fe1e-44f5-8214-9a26a01f835e") (effects (font (size 1.27 1.27)) (justify left)))
 		(instances
 			(project "LabPSU"
 				(path "/5a1c0de0-1111-4a5e-9c00-000000000001"
@@ -999,6 +1004,7 @@
 				(justify left)
 			)
 		)
+		(pin "RELAY" bidirectional (at 487.68 71.12 180) (uuid "d61d8fa6-855a-4f2b-8da8-aca608fc254a") (effects (font (size 1.27 1.27)) (justify left)))
 		(instances
 			(project "LabPSU"
 				(path "/5a1c0de0-1111-4a5e-9c00-000000000001"
@@ -1278,6 +1284,7 @@
 				(justify left)
 			)
 		)
+		(pin "VMON" bidirectional (at 193.04 287.02 0) (uuid "dc191f18-b3b2-4c04-9936-ecc9086cbe11") (effects (font (size 1.27 1.27)) (justify right)))
 		(instances
 			(project "LabPSU"
 				(path "/5a1c0de0-1111-4a5e-9c00-000000000001"
@@ -1288,7 +1295,7 @@
 	)
 	(sheet
 		(at 40.64 259.08)
-		(size 40.64 30.48)
+		(size 40.64 40.64)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -1341,6 +1348,14 @@
 				(justify right)
 			)
 		)
+		(pin "PWM1" bidirectional (at 81.28 276.86 0) (uuid "b1d902e9-8c93-432d-acbe-e7cd998ff9f7") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "PWM2" bidirectional (at 81.28 279.4 0) (uuid "46a648fb-446c-4b62-867b-f26475a18063") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "EN1" bidirectional (at 81.28 281.94 0) (uuid "098865d6-6cdd-480b-9adf-e456a129af4b") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "EN2" bidirectional (at 81.28 284.48 0) (uuid "3119bf2c-ad93-4fe0-9752-3d1fea777806") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "TACH1" bidirectional (at 81.28 287.02 0) (uuid "b6a522d1-de2e-46de-9de3-ea924c1d241e") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "TACH2" bidirectional (at 81.28 289.56 0) (uuid "1a85d439-90fe-4fd7-a262-029ce3f3053a") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "NTC" bidirectional (at 81.28 292.1 0) (uuid "390d9502-ad55-4ab6-9ec8-fc5afef853cc") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "RELAY" bidirectional (at 40.64 284.48 180) (uuid "8d17bd22-69fe-4f02-9b3e-b3483a26e9a3") (effects (font (size 1.27 1.27)) (justify left)))
 		(instances
 			(project "LabPSU"
 				(path "/5a1c0de0-1111-4a5e-9c00-000000000001"
@@ -1349,6 +1364,75 @@
 			)
 		)
 	)
+	(wire (pts (xy 223.52 271.78) (xy 223.52 325.12)) (stroke (width 0) (type default)) (uuid "cb79c306-0534-4ad1-b48c-dca1737ec6ac"))
+	(wire (pts (xy 223.52 325.12) (xy 193.04 325.12)) (stroke (width 0) (type default)) (uuid "230ac51a-2ae8-4f37-b437-21e14f77682a"))
+	(junction (at 223.52 271.78) (diameter 0) (color 0 0 0 0) (uuid "b8269e62-1696-47a8-a68e-a73cf653e6b0"))
+	(wire (pts (xy 228.6 281.94) (xy 228.6 330.2)) (stroke (width 0) (type default)) (uuid "e5026551-8e25-4db0-9ec9-6c1997d14bdd"))
+	(wire (pts (xy 228.6 330.2) (xy 193.04 330.2)) (stroke (width 0) (type default)) (uuid "b56127de-29c8-432d-b243-bf83f83b47dc"))
+	(junction (at 228.6 281.94) (diameter 0) (color 0 0 0 0) (uuid "6c6fd047-1fb0-4cbe-b3c9-cf552d97a8f5"))
+	(wire (pts (xy 193.04 287.02) (xy 218.44 287.02)) (stroke (width 0) (type default)) (uuid "0d414508-3790-4007-bff4-d66a4ac83622"))
+	(wire (pts (xy 218.44 287.02) (xy 218.44 335.28)) (stroke (width 0) (type default)) (uuid "ec8afc32-1e2f-42fc-95c5-a7d463e8e83a"))
+	(wire (pts (xy 218.44 335.28) (xy 193.04 335.28)) (stroke (width 0) (type default)) (uuid "27e5dd52-46b3-4b6e-8068-a4021a47c975"))
+	(wire (pts (xy 193.04 340.36) (xy 254 340.36)) (stroke (width 0) (type default)) (uuid "87a4ff3d-16cc-456c-a57c-7f17dc377d40"))
+	(wire (pts (xy 254 340.36) (xy 254 68.58)) (stroke (width 0) (type default)) (uuid "9950009a-efd3-485e-a29e-788d6489df40"))
+	(wire (pts (xy 254 68.58) (xy 264.16 68.58)) (stroke (width 0) (type default)) (uuid "258bddbf-1b69-4d57-bd72-f4693228181e"))
+	(sheet (at 152.4 320.04) (size 40.64 25.4) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000)) (uuid "5a1c0de0-1111-4a5e-9c00-00000000030a")
+		(property "Sheetname" "protect" (at 152.4 319.328 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Sheetfile" "protect.kicad_sch" (at 152.4 346.0 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left top)))
+		(pin "VSET" bidirectional (at 193.04 325.12 0) (uuid "d90d06fa-5105-48a3-a62d-e0510539fa0c") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "VPS" bidirectional (at 193.04 330.2 0) (uuid "e4e1bdfd-a21c-4c37-bb3e-f04e023aade3") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "VMON" bidirectional (at 193.04 335.28 0) (uuid "2cece873-49a5-4e90-9708-cc70f5c0555d") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "DRV_EN" bidirectional (at 193.04 340.36 0) (uuid "77360242-badc-4bad-8dea-35bb7b37944e") (effects (font (size 1.27 1.27)) (justify right)))
+		(instances (project "LabPSU" (path "/5a1c0de0-1111-4a5e-9c00-000000000001" (page "11")))))
+	(wire (pts (xy 81.28 58.42) (xy 91.44 58.42)) (stroke (width 0) (type default)) (uuid "04144cab-2a51-4d3b-9c8b-9b4273c89453"))
+	(wire (pts (xy 91.44 58.42) (xy 91.44 144.78)) (stroke (width 0) (type default)) (uuid "cca5844a-1228-4dcc-a408-0edb625d4760"))
+	(wire (pts (xy 91.44 144.78) (xy 35.56 144.78)) (stroke (width 0) (type default)) (uuid "db7e63e9-464e-44b2-b20a-8605d84fd1c2"))
+	(wire (pts (xy 35.56 144.78) (xy 35.56 160.02)) (stroke (width 0) (type default)) (uuid "f211aa98-8c0d-45fd-9a8e-e801aec7a8d5"))
+	(wire (pts (xy 35.56 160.02) (xy 40.64 160.02)) (stroke (width 0) (type default)) (uuid "3d10d01a-56d0-457d-adb8-e3f641d75aea"))
+	(wire (pts (xy 81.28 63.5) (xy 88.9 63.5)) (stroke (width 0) (type default)) (uuid "40007033-d0e5-46c6-9c89-483bedb66e33"))
+	(wire (pts (xy 88.9 63.5) (xy 88.9 142.24)) (stroke (width 0) (type default)) (uuid "6e5ecd8c-a58c-4d46-8a3f-65634f31a741"))
+	(wire (pts (xy 88.9 142.24) (xy 33.02 142.24)) (stroke (width 0) (type default)) (uuid "a3b04512-da6d-469f-abe4-5ba69afa06b6"))
+	(wire (pts (xy 33.02 142.24) (xy 33.02 165.1)) (stroke (width 0) (type default)) (uuid "adb9b26d-5326-45f9-a20a-44ce37755d03"))
+	(wire (pts (xy 33.02 165.1) (xy 40.64 165.1)) (stroke (width 0) (type default)) (uuid "37d642d8-a9b3-4f8c-94b2-cfcc67e7639e"))
+	(wire (pts (xy 81.28 276.86) (xy 111.76 276.86)) (stroke (width 0) (type default)) (uuid "880cafd6-e665-4f32-b912-3aae186b30ea"))
+	(wire (pts (xy 111.76 276.86) (xy 111.76 325.12)) (stroke (width 0) (type default)) (uuid "327fcc3b-a58c-4fa9-8e90-8e03036e768e"))
+	(wire (pts (xy 111.76 325.12) (xy 81.28 325.12)) (stroke (width 0) (type default)) (uuid "68e3d894-b17f-4152-b928-8f5a9ad824c6"))
+	(wire (pts (xy 81.28 279.4) (xy 109.22 279.4)) (stroke (width 0) (type default)) (uuid "22459c79-455b-4530-b1c4-2005428f87da"))
+	(wire (pts (xy 109.22 279.4) (xy 109.22 327.66)) (stroke (width 0) (type default)) (uuid "f418032b-edf5-4d26-9e0a-29ef93535793"))
+	(wire (pts (xy 109.22 327.66) (xy 81.28 327.66)) (stroke (width 0) (type default)) (uuid "2f7bfc6e-8d16-478b-9633-d32e1128818e"))
+	(wire (pts (xy 81.28 281.94) (xy 106.68 281.94)) (stroke (width 0) (type default)) (uuid "e3f38e69-aac8-44dd-a775-a6de3aabde62"))
+	(wire (pts (xy 106.68 281.94) (xy 106.68 330.2)) (stroke (width 0) (type default)) (uuid "ed0eba0a-804e-4588-a8bb-1b7504418c96"))
+	(wire (pts (xy 106.68 330.2) (xy 81.28 330.2)) (stroke (width 0) (type default)) (uuid "dbd501d8-0b27-4240-be0f-8f784dc284ee"))
+	(wire (pts (xy 81.28 284.48) (xy 104.14 284.48)) (stroke (width 0) (type default)) (uuid "f1df73ca-bc05-4570-ad8b-5627816881a8"))
+	(wire (pts (xy 104.14 284.48) (xy 104.14 332.74)) (stroke (width 0) (type default)) (uuid "90e27a2b-02bd-4d0e-8543-42dbbda4b1d6"))
+	(wire (pts (xy 104.14 332.74) (xy 81.28 332.74)) (stroke (width 0) (type default)) (uuid "002460aa-9887-4ec2-b0b1-c01f873460b7"))
+	(wire (pts (xy 81.28 287.02) (xy 101.6 287.02)) (stroke (width 0) (type default)) (uuid "e206f829-5ad2-4ea3-b1ad-a263f5160d04"))
+	(wire (pts (xy 101.6 287.02) (xy 101.6 335.28)) (stroke (width 0) (type default)) (uuid "cf666d0f-d65d-42fd-84ba-7cec4c1c38bb"))
+	(wire (pts (xy 101.6 335.28) (xy 81.28 335.28)) (stroke (width 0) (type default)) (uuid "0feba904-6d3f-4186-be74-0fa0591fdfa8"))
+	(wire (pts (xy 81.28 289.56) (xy 99.06 289.56)) (stroke (width 0) (type default)) (uuid "a7f96a93-a0db-4c9f-b0f1-0f3da5ed8af9"))
+	(wire (pts (xy 99.06 289.56) (xy 99.06 337.82)) (stroke (width 0) (type default)) (uuid "406d23a4-4df8-4896-9823-910390cbcba4"))
+	(wire (pts (xy 99.06 337.82) (xy 81.28 337.82)) (stroke (width 0) (type default)) (uuid "6b4965a1-d2ab-432e-adc9-64f0056fcf57"))
+	(wire (pts (xy 81.28 292.1) (xy 96.52 292.1)) (stroke (width 0) (type default)) (uuid "0d637fdd-6604-4673-91a9-cf4b2b0a8461"))
+	(wire (pts (xy 96.52 292.1) (xy 96.52 340.36)) (stroke (width 0) (type default)) (uuid "d0dd3a3f-8cfe-4f44-bf27-8cc279e29062"))
+	(wire (pts (xy 96.52 340.36) (xy 81.28 340.36)) (stroke (width 0) (type default)) (uuid "cbae6159-b734-491c-ae66-7b591287909d"))
+	(sheet (at 40.64 320.04) (size 40.64 30.48) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000)) (uuid "5a1c0de0-1111-4a5e-9c00-00000000030b")
+		(property "Sheetname" "fans" (at 40.64 319.328 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Sheetfile" "fans.kicad_sch" (at 40.64 351.1 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left top)))
+		(pin "PWM1" bidirectional (at 81.28 325.12 0) (uuid "661768c7-a344-4a0d-8c05-f129d34b3812") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "PWM2" bidirectional (at 81.28 327.66 0) (uuid "481b86fe-20b3-428e-a73f-24b55b3aa35f") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "EN1" bidirectional (at 81.28 330.2 0) (uuid "03e80c21-79e4-4673-a732-585c561cb15c") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "EN2" bidirectional (at 81.28 332.74 0) (uuid "5943eb7f-0133-4745-b2f0-4f5d6576ebf3") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "TACH1" bidirectional (at 81.28 335.28 0) (uuid "1be40609-8308-48a9-b88f-2fb0dda05049") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "TACH2" bidirectional (at 81.28 337.82 0) (uuid "a3944e73-c4a9-4631-9ef3-cac7d6ec8852") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "NTC" bidirectional (at 81.28 340.36 0) (uuid "f1beb5a0-f18b-4956-a849-d2cd2083f441") (effects (font (size 1.27 1.27)) (justify right)))
+		(instances (project "LabPSU" (path "/5a1c0de0-1111-4a5e-9c00-000000000001" (page "12")))))
+	(wire (pts (xy 40.64 284.48) (xy 30.48 284.48)) (stroke (width 0) (type default)) (uuid "e0231771-3115-4902-b6c7-201576e996c7"))
+	(wire (pts (xy 30.48 284.48) (xy 30.48 360.68)) (stroke (width 0) (type default)) (uuid "e382b9a1-09cd-452a-9827-021c874dd595"))
+	(wire (pts (xy 30.48 360.68) (xy 495.3 360.68)) (stroke (width 0) (type default)) (uuid "7417468a-0078-4ed3-a27a-b830e75d1bb6"))
+	(wire (pts (xy 495.3 360.68) (xy 495.3 88.9)) (stroke (width 0) (type default)) (uuid "08b8a6f1-4624-4550-a554-57adc82a443f"))
+	(wire (pts (xy 495.3 88.9) (xy 480.06 88.9)) (stroke (width 0) (type default)) (uuid "b1761120-549b-4fbc-8be6-62c0ab5fefde"))
+	(wire (pts (xy 480.06 88.9) (xy 480.06 71.12)) (stroke (width 0) (type default)) (uuid "9f77de51-69cf-4868-83bd-2ef4aab42125"))
+	(wire (pts (xy 480.06 71.12) (xy 487.68 71.12)) (stroke (width 0) (type default)) (uuid "8390bbf7-43f5-40e6-ad72-f26579b0a70c"))
 	(sheet_instances
 		(path "/"
 			(page "1")

@@ -7,7 +7,7 @@ from prereg_loop import FREQS, PLANTS
 par = lambda *z: 1 / sum(1 / v for v in z)
 
 
-def margins(r2=18e3, c2=22e-9, c3=2.2e-9, c1=1e-9, rtop=486e3, rbot=10e3, roff=243e3):
+def margins(r2=5.6e3, c2=68e-9, c3=10e-9, c1=680e-12, rtop=486e3, rbot=10e3, roff=243e3):
     comp = []
     for f in FREQS:
         s = 2j * math.pi * f

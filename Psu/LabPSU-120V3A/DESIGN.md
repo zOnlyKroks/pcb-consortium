@@ -1,9 +1,9 @@
 # Lab PSU 0-120 V, 3 A, one channel
 
-Status: schematic drawn and **simulated** (`sim/full_sim.py`), footprints assigned, board placed, not routed.
+Status: schematic drawn and **simulated** (`sim/full_sim.py`), footprints assigned, board placed and routed (not bench-verified).
 
 ## Decisions
-* 0-120 V, 3 A, one channel, mains transformer, MCU front panel (user).
+* 0-120 V, 3 A, one channel, mains transformer, MCU front panel with knobs and buttons (user).
 * Defaults taken (not confirmed by the user): the pre-regulator has its own analog loop; separate power and control boards.
 
 ## Block diagram
@@ -16,12 +16,12 @@ Status: schematic drawn and **simulated** (`sim/full_sim.py`), footprints assign
                                                   |
                                         buck: 1 x IRFP4229 + SiC diode (TL494 + UCC27714, 100 kHz, 470 uH)
                                                   |  Vpre
-                                        linear pass stage (4 x NPN, emitter resistors)
+                                        linear pass stage (3 x NPN, emitter resistors)
                                                   |
                               current shunt -> output switch -> OVP crowbar -> terminals + sense
 
  CONTROL (floating, referenced to the output)           FRONT PANEL / USB
- CV and CC error amps (analog, OPA2192), own +/-12 V <-isolator-> STM32G431, DAC, ADC, TFT, encoders, isolated USB
+ CV and CC error amps (analog, TPA2672), own +/-12 V <-isolator-> STM32G431, DAC, ADC, TFT, encoders, isolated USB
  down-programmer (pulls the output down when the set-point drops)
 ```
 
@@ -82,10 +82,10 @@ the current limit folds back within ~100 us.
 **Idealised in the model:** TL494 amplifier bandwidth and offset, integrator clamping, no parasitics or switching
 spikes, pass stage as a current sink. The L, C and diode values are nominal.
 
-## Pass stage: 4 x MJL4281A (checked against the onsemi datasheet, Rev. 4)
+## Pass stage: 3 x MJL4281A (checked against the onsemi datasheet, Rev. 4)
 350 V, 15 A, 230 W at 25 C case, RthJC 0.54 C/W. Guaranteed second breakdown: 4.5 A at 50 V and 1.0 A at 100 V for 1 s.
 
-* Normal: 10 V x 3 A = 30 W total (7.5 W each).
+* Normal: 10 V x 3 A = 30 W total (10 W each).
 * Output short at 120 V: see the pre-regulator simulation above.
 
 Figure 11 (SOA at 25 C), values at 126 V interpolated by eye:
@@ -97,7 +97,7 @@ Figure 11 (SOA at 25 C), values at 126 V interpolated by eye:
 | 1 s | ~0.63 A | ~0.4 A |
 
 * No DC curve is published, so a high pass voltage must never persist: stop the buck on current limit, and fold the limit
-  back to ~1 A total (0.25 A each) while the pass voltage is above ~20 V.
+  back to ~1 A total (0.33 A each, against ~0.4 A allowed for 1 s at a 70 C case) while the pass voltage is above ~20 V.
 * Emitter resistors (~0.22 ohm) for current sharing.
 * LCSC: genuine onsemi C223587 had 18 in stock; the cheaper clone's SOA is unknown.
 * 2SC5200 is dropped (its datasheet link failed and the MJL4281A covers the case).
@@ -121,7 +121,7 @@ Sheets (one function each): `mains`, `supplies`, `prereg_control`, `prereg_power
 Placement is in `tools/layout.py`.  Generate: `python tools/gen_sch.py` (not after editing in KiCad; it overwrites), verify: `python tools/check_netlist.py`.
 
 * Grounds: GND = power ground = OUT-, CGND = floating control ground = OUT+, GNDD = front panel.
-* CV: DAC A (0-4.9 V, power-up gain 2) x 24.5 = 0-120 V (19.6k in, 4 x 120k from OUT-). CC: DAC B 0-4.9 V = 0-3 A.
+* CV: DAC A (0-4.096 V) x 30 = 0-122.8 V (16k in, 4 x 120k from OUT-). CC: DAC B 0-4.096 V = 0-3.05 A.
   Both amplifiers pull the common base node down through diodes; 3 mA current source feeds it.
 * Fold-back: pass voltage above ~60 V pulls the current set-point to about 1/3; the bleeder turns on above ~20 V.
 * I2C: DAC 0x48, ADC 0x49.
@@ -178,27 +178,117 @@ Every part has an "LCSC Part #" field (`tools/lcsc.py`). JLC Basic where one fit
 * R29 is 5 %: calibrate current in firmware.
 * Check the body against the footprint before routing: C1, C2, C22, R19, R29, R32, R33.
 
-## Front panel (`panel.kicad_sch`)
-CH552G + USB-C + OLED header, on this board, in the isolated GNDD domain.
+## Front panel (`panel.kicad_sch`) - AT32F415, changed 2026-11-30
+AT32F415CBT7 (C528427, 144 MHz Cortex-M4, STM32F103-style but pins 35/36 differ) with 8 MHz crystal Y1, USB-C with
+USBLC6 protection, AMS1117-3.3, in the isolated GNDD domain.
 
-* Power: PS4 (B1212S) -> 78L05, diode-ORed with USB VBUS (SS14 each). About 4.7 V on +5D, so it runs with or without USB.
-* 5 V because the CH552 datasheet requires a 5 V supply for USB/serial download.
-* I2C (bit-banged): SCL = P3.3, SDA = P3.4. DAC 0x48, ADC 0x49, OLED usually 0x3C.
-* J4: 1 GND, 2 VCC (+5 V), 3 SCL, 4 SDA. Check the order and 5 V tolerance of the OLED module.
-* Bootloader: hold SW1 while plugging in USB (D+ to V33 through 10k).
-* ISO1540: the panel is on side 2 (side 1's raised low level is marginal for a microcontroller).
-* No ESD protection on USB. Keep the isolation gap between GND/CGND and GNDD copper, also under PS4 and U10.
+* Power: PS4 -> 78L05, diode-ORed with USB VBUS into +5D, then +3V3D. ISO1540 side 2, OLED, fan tach and NTC pull-ups
+  are all on +3V3D.
+* Flashing over USB-C: ROM DFU bootloader. Hold BOOT (SW1), tap RESET (SW2). PA9 is tied high (datasheet note 9).
+* ENC1 volts, ENC2 amps (push = coarse/fine), SW3 output on/off, D19 output LED, J9 SWD (SWCLK, GND, SWDIO, 3V3),
+  J4 OLED (GND, VCC 3.3 V, SCL, SDA).
+* Pins: SCL/SDA PB6/PB7, fan PWM PA6/PA7, fan switch PB12/PB13, tach PA0/PA1, NTC PA4, ENC1 PB0/PB1/PB10,
+  ENC2 PB15/PA8/PB5, button PB11, LED PB14.
+* Firmware: `firmware/` (see its README). Compiles, never run on hardware.
+* Check: crystal traces came out about 12 mm long (autorouted); shorten by hand if the oscillator is unreliable.
+* Datasheet used: https://www.arterychip.com/download/DS/DS_AT32F415_V2.02_EN.pdf
+
 
 ## Placement (`tools/place_pcb.py`, 250 x 180 mm, M3 holes H1-H4)
-* Top edge: heatsink row BR1, Q1, D1, Q3-Q6, Q2, Q7, Q8, mounting faces 3.5 mm inside the edge. Every tab needs an
+* Top edge: heatsink row BR1, Q1, D1, Q3-Q5, Q2, Q7, Q8, mounting faces 3.5 mm inside the edge. Every tab needs an
   insulator. BR1's face position is assumed.
 * Bottom left: mains (> 20 mm to other copper). Bottom right: isolated panel (marked on User.Comments).
 * Left to right: transformer input, bulk capacitors, buck, pass stage, output; floating control below the pass stage.
 * Tight spots: PS2 and PS4 have 0.7 mm between input and output pads (module pin pitch with this footprint).
 
 Routing: 4 layers, JLC04161H-7628, 1 oz outer (`tools/setup_4layer.py`). CGND (= OUT+), GND (= OUT-) and GNDD are
-different nets: never one common pour, on any layer. No planes are poured yet.
+different nets: never one common pour, on any layer.
+
+Routed: high-current and mains paths are wide locked tracks, signals autorouted (Freerouting), In1/In2 are split
+GND / CGND / GNDD planes. U3, C19, C20, R17 and R18 were moved next to Q1 (R1 and R2 shifted for L1) (gate on F.Cu, source return under it on
+B.Cu); a placement script that does not know this would undo it. Kelvin taps: R29 (E and CGND), R14 pad 1 (R15).
+Open: PS2 is still far from U3 (long VB trace at switch-node potential); TL494 feedback routing not reviewed; no
+thermal calculation for the copper widths.
 Net classes: MAINS, POWER (3 mm track), HV, RETURN (GND/CGND, 1 mm), PANEL; rules in `LabPSU.kicad_dru` (mains 8 mm,
 panel 2.5 mm). Net-class widths are only starting points: widen the high-current paths with pours.
 Take R29's sense connections from its pads (Kelvin). HV clearance is 0.6 mm (assumes solder mask / coating).
 
+
+## Over-voltage latch (`protect.kicad_sch`, added 2026-11-30)
+* Trips when VMON > 0.512 x VSET + 0.116 V (output above set-point + about 5.6 V) **and** VPS < 0.19 V (pass stage below
+  about 4 V). That is a shorted pass or driver transistor, or an external source above the set-point. Down-steps and
+  dropout do not meet both.
+* Latch (Q10/Q11) drives U15, which pulls U3 EN low: the buck stops. Reset by cycling the mains.
+* Simulated once (generic transistors, ideal comparators): no trip at 20 us, 2 ms, 15 ms power-up; trips in ~40 us and
+  stays latched. **Bench test it**: with a low set-point and low bus, short one pass transistor C-E.
+* Does not cover a shorted Q1, and the output stays at set-point + ~6 V until the load or down-programmer discharges it.
+* Connecting an already charged capacitor or battery above the set-point before power-up will also trip it.
+
+## Firmware
+`firmware/` (AT32F415): knobs, button, OLED, USB serial, fans; output off at power-up. Compiles; never run on hardware.
+
+## Supply wiring and fans (changed 2026-11-30)
+* **No mains on the board.** J2 is gone. PS1 (12 V aux) and PS5 (HLK-5M12, fan supply) run from the transformer secondary
+  on J1 through F2; RV1 is now 10D241K. The secondary is about 99-127 V rms and still hazardous. HLK input range is
+  listed as 85-265 V AC: check the margin at low mains and full load on the bench.
+* The transformer primary still needs, off the board: fuse, 2-pole switch, soft start (NTC + bypass), earth.
+* PS5 output ground is GNDD (MCU / USB ground).
+* J6, J7 fan headers (1 GND, 2 +12 V switched, 3 tach, 4 PWM), 2/3/4-pin fans; about 450 mA total from PS5.
+  J8: 10k NTC (B3435) on the heatsink. Both fans run fully on while the MCU is in reset.
+
+## Cost-down swaps (2026-11-30, prices and stock from the JLC database)
+Q1, Q8 back to IRFP4229PBF (C386339, in stock again); R29 now 0.1R 3W 1% (C714162, about 0.9 W at 3 A);
+C1, C2 C47325512; C22 C51979127; 10k C98220; 330R C2933198; 1uF 0805 C344178. Parts for one board: about USD 84
+(excluding PCB, transformer, heatsink, fans and enclosure). This supersedes earlier notes on Q1/Q8 and R29.
+After the changes in the next section: about USD 76, not counting PS3.
+
+## Three pass transistors, MCP4728, output relay (2026-11-30)
+* Q6, R26, R27 removed. Less margin in a short: bench test it with the heatsink hot.
+* U6 is now MCP4728 (C108207, I2C 0x60, `datasheets/MCP4728.pdf`), internal reference x2 = 4.096 V. Channel A voltage
+  (30 x, 122.8 V full scale), channel B current (3.05 A full scale). R36 16k, R43 124k, R82 18k, R83 270k.
+  Power-up output of a new part is 0 (factory EEPROM).
+* U5, U7: TPA2672 (C19189460, `datasheets/TPA2672.pdf`). Offset up to 3 mV (OPA2192: 25 uV). Error from that alone,
+  typ / max: output voltage 16 / 93 mV, current limit 5 / 30 mA, voltage readback 25 / 147 mV, current readback
+  5 / 30 mA. The firmware has no calibration.
+* ENC1, ENC2: EC11E18244AU (C202365), 36 detents / 18 pulses; `encoder()` counts at both rest states.
+* K1: Hongfa HF158F-V/12-H2T (C461626, `datasheets/Hongfa_HF158F-V.pdf`) in the OUT- lead, 12 V coil (33 mA) from
+  +12FAN, Q16 driven by PF6, D20 (SMAJ24CA) clamps the coil. Open at power-up and reset. C24 stays on the supply side.
+* Relay current comes out of PS5: keep each fan below about 200 mA.
+* Short protection is in firmware: output off and relay open after about 0.1 s (up to about 0.6 s just after switching
+  on or changing a set-point; not while a knob keeps turning). The analog current limit and fold-back act first.
+* **Batteries / charged capacitors:** the relay closes with the set-points at zero. Closing onto a live source surges
+  into C24 and may trip the over-voltage latch. Not simulated; do not use for charging until tested.
+
+## Loop compensation fault fixed, analog simulation (2026-11-30)
+* `sim/analog_sim.py` builds the analog circuit from the netlist KiCad exports (macOS, KiCad's ngspice): `ac`, `dc`,
+  and the transient scenarios of `full_sim.py`. Behavioural op-amps, generic transistors, averaged buck.
+* **Found:** the current loop oscillated (about 1.4 App at a 1 A limit; phase margin below 0 with either op-amp).
+  The old transient run used 2 us steps and could not show it. C25 and C26 returned from /cv_cc/DRV, behind R42/R46.
+  **Fixed:** C25.1 now on U5 pin 1, C26.1 on U5 pin 7. Values unchanged.
+* After the change: phase margin 60 deg (current) / 64 deg (voltage), no oscillation in any transient scenario.
+* Hard short: pass-stage current peaks at 20-25 A total for about 10 us (C24 and the pass stage, 3 devices) before
+  the limit acts, then folds back to about 1 A. Not checked against SOA at that pulse width: bench test.
+* Power-up: the latch stays off if the LM393 outputs work from 2.5 V rail or lower (specified from 2 V). With a
+  3 V model it trips. **Check on the bench that power-up does not latch.**
+* Down-programming 60 -> 5 V with no load takes about 0.2-0.3 s. Load step 0.1 -> 2.7 A at 60 V dips about 11 V
+  (pre-regulator, see the open compensation item below).
+* DRC: Q3-Q5 use `TO-264-3_Vertical_EdgePads` (pads 4.2 mm long, 0.34 mm to the edge, positions unchanged); J5 uses
+  `..._Ring` (shield pads 0.02 mm larger). Remaining DRC items are silkscreen warnings.
+
+## Order readiness (2026-11-30): NOT ready to buy
+Open:
+1. Stock (database of 2 Nov): PS3 (C22749794) not listed (R29 is now C2614297, SW3 C110153). A1212S-2WR3 (C5369434) may replace PS3 but
+   its pinout and size are not checked.
+2. No bench test of the buck, loops, protection, firmware or thermal design. No remote sense.
+
+Inductor: L1 is now Bourns 2319-V-RC (C3349955, `datasheets/Bourns_2300.pdf`): 390 uH, 5 A, about 200 uH at 5 A.
+Compensation changed to R13 5.6k, C17 68 nF, C18 10 nF, C15/C16 680 pF. Loop analysis (idealised): at 200 uH PM 73 deg /
+GM 22 dB, at 390 uH PM 51 deg / GM 20 dB.
+**Known cost:** in a switching simulation with this network, a 10 mA -> 3 A step at 60 V sags the output about 13 V
+(0.3 A -> 3 A: no sag). R13 8.2k, C17 47 nF, C18 6.8 nF sags about 8 V with GM >= 14 dB; R13 18k, C17 22 nF, C18 2.2 nF
+(with 680 pF) does not sag but has only 4 dB GM at 200 uH. Not yet resolved.
+`sim/prereg_sim.py`, `sim/full_sim.py` and `tools/design.py` still describe the old values and have no protection;
+use `sim/analog_sim.py` for the analog circuit.
+
+Changed on 2026-11-30: C1, C2 to 250 V (C350254, same footprint); Q1, Q8 to IRFP4332 (C386341; higher gate charge,
+33 mohm; losses and switching not re-simulated); over-voltage latch added; firmware written.
