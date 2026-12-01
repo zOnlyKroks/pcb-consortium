@@ -1,13 +1,14 @@
 {
-  "custom_cursors": 2,
-  "last_sch_text_sim_command": ".tran 20n 4m",
+  "custom_cursors": 0,
+  "last_sch_text_sim_command": "",
   "tabs": [
     {
       "analysis": "TRAN",
       "commands": [
-        ".tran 20n 4m",
+        ".tran 20n 4m 3m",
         ".kicad adjustpaths",
-        ".save all"
+        ".save all",
+        ".probe alli"
       ],
       "dottedSecondary": false,
       "margins": {
@@ -21,13 +22,18 @@
       "traces": [
         {
           "color": "rgb(228, 26, 28)",
-          "signal": "V(/AUDIO_IN)",
-          "trace_type": 257
+          "signal": "I(Rload1)",
+          "trace_type": 258
         },
         {
-          "color": "rgb(55, 126, 184)",
-          "signal": "V(/SPK)",
-          "trace_type": 257
+          "color": "rgb(77, 175, 74)",
+          "signal": "I(XU6:OUTA)",
+          "trace_type": 258
+        },
+        {
+          "color": "rgb(152, 78, 163)",
+          "signal": "I(XU6:OUTB)",
+          "trace_type": 258
         }
       ]
     }
