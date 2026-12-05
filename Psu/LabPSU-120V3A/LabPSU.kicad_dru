@@ -1,0 +1,6 @@
+(version 1)
+
+# isolated panel to the power side (excepted: footprint pads among themselves, netless mounting pads, the PS4 module)
+(rule "panel isolation"
+  (condition "A.NetClass == 'PANEL' && B.NetClass != 'PANEL' && B.NetName != '' && !(A.Type == 'Pad' && B.Type == 'Pad') && !A.intersectsCourtyard('PS4') && !B.intersectsCourtyard('PS4')")
+  (constraint clearance (min 2.5mm)))

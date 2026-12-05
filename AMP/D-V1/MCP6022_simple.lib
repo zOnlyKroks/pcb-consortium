@@ -1,0 +1,21 @@
+* Behavioural MCP6022 (dual op amp) for ngspice: 10 MHz GBW, 7 V/us, rail-to-rail output,
+* about 25 mA output limit, 1 mA supply current per amplifier. No offset, bias or noise.
+.SUBCKT MCP6022_CH OUT VN INP INN VP
+Cinp INP VN 6p
+Cinn INN VN 6p
+Rinp INP VN 1G
+Rinn INN VN 1G
+Bgm 0 x I = 7m*tanh(V(INP,INN)*0.0628/7m)
+R1  x mid 4.8meg
+C1  x 0 1n
+Bmid mid 0 V = 0.5*(V(VP)+V(VN))
+Bclp x 0 I = 10*max(0, V(x)-V(VP)) - 10*max(0, V(VN)-V(x))
+Bsrc VP OUT I = max(0,  25m*tanh((V(x)-V(OUT))/1.0))
+Bsnk OUT VN I = max(0, -25m*tanh((V(x)-V(OUT))/1.0))
+Iq VP VN 1m
+.ENDS MCP6022_CH
+
+.SUBCKT MCP6022_SIMPLE OUTA INNA INPA VSS INPB INNB OUTB VDD
+XA OUTA VSS INPA INNA VDD MCP6022_CH
+XB OUTB VSS INPB INNB VDD MCP6022_CH
+.ENDS MCP6022_SIMPLE

@@ -1,0 +1,1730 @@
+      Product    Sample &                                          Technical  Tools &                   Support &  Reference
+      Folder     Buy                                               Documents  Software                  Community  Design
+
+                                                                                                                           PCM1808
+
+                                                                                                                         SLES177B - APRIL 2006 - REVISED AUGUST 2015
+
+      PCM1808 Single-Ended, Analog-Input 24-Bit, 96-kHz Stereo ADC
+
+1 Features                                                         2 Applications
+
+1· 24-Bit Delta-Sigma Stereo A/D Converter (ADC)                   · DVD Recorder
+· Single-Ended Voltage Input: 3 Vp-p
+· High Performance:                                                · Digital TV
+
+    - THD+N: -93 dB (Typical)                                      · AV Amplifier or Receiver
+    - SNR: 99 dB (Typical)
+    - Dynamic Range: 99 dB (Typical)                               · MD Player
+· Oversampling Decimation Filter:
+    - Oversampling Frequency: ×64                                  · CD Recorder
+    - Pass-Band Ripple: ±0.05 dB
+    - Stop-Band Attenuation: -65 dB                                · Multitrack Receiver
+    - On-Chip High-Pass Filter: 0.91 Hz (48 kHz)
+· Flexible PCM Audio Interface                                     · Electric Musical Instrument
+    - Master- or Slave-Mode Selectable
+    - Data Formats: 24-Bit I2S, 24-Bit Left-Justified              3 Description
+· Power Down and Reset by Halting System Clock
+· Analog Antialias LPF Included                                    The PCM1808 device is a high-performance, low-
+· Sampling Rate: 8 kHz-96 kHz                                      cost, single-chip, stereo analog-to-digital converter
+· System Clock: 256 fS, 384 fS, 512 fS                             with single-ended analog voltage input. The
+· Resolution: 24 Bits                                              PCM1808 device uses a delta-sigma modulator with
+· Dual Power Supplies:                                             64-times oversampling and includes a digital
+    - 5-V for Analog                                               decimation filter and high-pass filter that removes the
+    - 3.3-V for Digital                                            dc component of the input signal. For various
+· Package: 14-Pin TSSOP                                            applications, the PCM1808 device supports master
+                                                                   and slave mode and two data formats in serial audio
+                                                                   interface.
+
+                                                                   The PCM1808 device supports the power-down and
+                                                                   reset functions by means of halting the system clock.
+
+                                                                   The PCM1808 device is suitable for wide variety of
+                                                                   cost-sensitive consumer applications requiring good
+                                                                   performance and operation with a 5-V analog supply
+                                                                   and 3.3-V digital supply. Fabrication of the PCM1808
+                                                                   device uses a highly advanced CMOS process. The
+                                                                   device is available in a small, 14-pin TSSOP
+                                                                   package.
+
+                                                                                           Device Information(1)
+
+                                                                              PART NUMBER  PACKAGE                 BODY SIZE (NOM)
+
+                                                                   PCM1808                 TSSOP (14)              4.40 mm × 5.00 mm
+
+                                                                   (1) For all available packages, see the orderable addendum at
+                                                                        the end of the datasheet.
+
+                               PCM1808 Block Diagram
+
+VINL  Antialias  Delta-Sigma                                                                 Serial                BCK
+VREF    LPF       Modulator                                                                Interface               LRCK
+VINR                                                                                                               DOUT
+      Reference                                                                  1 / 64     Mode/                  FMT
+                                                                              Decimation    Format                 MD1
+                                                                                            Control                MD0
+                                                                                  Filter
+                                                                                  With                             SCKI
+                                                                              High-Pass
+                                                                                  Filter
+
+      Antialias  Delta-Sigma
+        LPF       Modulator
+
+                     1
+
+                 Power Supply                                                 Clock and Timing Control
+
+                                                VCC AGND DGND VDD
+
+1
+
+An IMPORTANT NOTICE at the end of this data sheet addresses availability, warranty, changes, use in safety-critical applications,
+intellectual property matters and other important disclaimers. PRODUCTION DATA.
+PCM1808                                                                                      www.ti.com
+
+SLES177B - APRIL 2006 - REVISED AUGUST 2015
+
+                                             Table of Contents
+
+   1 Features .................................................................. 1                  7.3 Feature Description................................................. 14
+   2 Applications ........................................................... 1                     7.4 Device Functional Modes........................................ 17
+   3 Description ............................................................. 1             8 Application and Implementation ........................ 19
+   4 Revision History..................................................... 2                        8.1 Application Information............................................ 19
+   5 Pin Configuration and Functions ......................... 3                                    8.2 Typical Application ................................................. 19
+   6 Specifications......................................................... 4               9 Power Supply Recommendations...................... 21
+                                                                                             10 Layout................................................................... 21
+          6.1 Absolute Maximum Ratings ...................................... 4                     10.1 Layout Guidelines ................................................. 21
+          6.2 ESD Ratings ............................................................ 4            10.2 Layout Example .................................................... 22
+          6.3 Recommended Operating Conditions....................... 4                      11 Device and Documentation Support ................. 23
+          6.4 Thermal Information ................................................. 5               11.1 Community Resources.......................................... 23
+          6.5 Electrical Characteristics........................................... 5               11.2 Trademarks ........................................................... 23
+          6.6 Timing Requirements ................................................ 7                11.3 Electrostatic Discharge Caution ............................ 23
+          6.7 Typical Characteristics ............................................ 11               11.4 Glossary ................................................................ 23
+   7 Detailed Description ............................................ 14                    12 Mechanical, Packaging, and Orderable
+          7.1 Overview ................................................................. 14       Information ........................................................... 23
+          7.2 Functional Block Diagram ....................................... 14
+
+4 Revision History
+
+Changes from Revision A (August 2006) to Revision B                                          Page
+
+· Added ESD Ratings table, Feature Description section, Device Functional Modes, Application and Implementation
+     section, Power Supply Recommendations section, Layout section, Device and Documentation Support section, and
+     Mechanical, Packaging, and Orderable Information section. ................................................................................................. 1
+
+2  Submit Documentation Feedback                                                             Copyright © 2006-2015, Texas Instruments Incorporated
+
+                                             Product Folder Links: PCM1808
+www.ti.com                                                                                                                      PCM1808
+
+5 Pin Configuration and Functions                                                           SLES177B - APRIL 2006 - REVISED AUGUST 2015
+
+                                                          14-Pin TSSOP
+                                                           PW Package
+
+                                                             Top View
+
+                       VREF                            1                        14    VINR
+                     AGND                                                             VINL
+                                                       2                        13    FMT
+                        VCC                                                           MD1
+                        VDD                            3                        12    MD0
+                     DGND                                                             DOUT
+                      SCKI                             4                        11    BCK
+
+                     LRCK                              5                        10
+
+                                                       6                        9
+
+                                                       7                        8
+
+                                                                                      P0032-02
+
+                                                          Pin Functions
+
+      PIN       I/O                                                             DESCRIPTION
+
+NAME       PIN
+
+AGND       2    -- Analog GND
+                I/O Audio-data bit-clock input or output (1)
+BCK        8
+
+DGND       5    -- Digital GND
+
+DOUT       9    O Audio-data digital output
+
+FMT        12   I    Audio-interface format select (2)
+
+LRCK       7    I/O Audio-data latch-enable input or output (1)
+
+MD0        10   I    Audio-interface mode select 0 (2)
+
+MD1        11   I    Audio-interface mode select 1 (2)
+
+SCKI       6    I    System clock input; 256 fS, 384 fS or 512 fS (3)
+
+VCC        3    -- Analog power supply, 5-V
+
+VDD        4    -- Digital power supply, 3.3-V
+
+VINL       13   I Analog input, L-channel
+
+VINR       14   I Analog input, R-channel
+
+VREF       1    -- Reference-voltage decoupling (= 0.5 VCC)
+
+(1) Schmitt-trigger input with internal pulldown (50-k, typical)
+(2) Schmitt-trigger input with internal pulldown (50-k, typical), 5-V tolerant
+(3) Schmitt-trigger input, 5-V tolerant
+
+Copyright © 2006-2015, Texas Instruments Incorporated                                           Submit Documentation Feedback  3
+
+                                                       Product Folder Links: PCM1808
+PCM1808                                                                                                                        www.ti.com
+
+SLES177B - APRIL 2006 - REVISED AUGUST 2015
+
+6 Specifications
+
+6.1 Absolute Maximum Ratings
+
+over operating ambient temperature range (unless otherwise noted) (1)
+
+                                                                            MIN                                     MAX           UNIT
+                                                                                                                                    V
+VCC          Analog supply voltage                                          -0.3                                          6.5       V
+VDD          Digital supply voltage                                                                                                 V
+             Ground voltage differences                                     -0.3                                          4         V
+VINL, VINR,                                                                                                                         V
+VREF         Digital input voltage           AGND, DGND                                                             ±0.1
+TJ                                           LRCK, BCK, DOUT                                                                        V
+Tstg                                         SCKI, MD0, MD1, FMT            -0.3 (VDD + 0.3 V) < 4
+                                                                                                                                   mA
+                                                                            -0.3                                          6.5      °C
+                                                                                                                                   °C
+             Analog input voltage                                           -0.3 (VCC + 0.3 V) < 6.5
+
+             Input current (any pins except supplies)                                                                     ±10
+             Junction temperature
+             Storage temperature                                                                                          150
+
+                                                                            -55                                           150
+
+(1) Stresses beyond those listed under Absolute Maximum Ratings may cause permanent damage to the device. These are stress ratings
+      only, which do not imply functional operation of the device at these or any other conditions beyond those indicated under Recommended
+      Operating Conditions. Exposure to absolute-maximum-rated conditions for extended periods may affect device reliability.
+
+6.2 ESD Ratings                    Human-body model (HBM), per ANSI/ESDA/JEDEC JS-001, all pins(1)               VALUE            UNIT
+                                   Charged-device model (CDM), per JEDEC specification JESD22-C101,              ±4000              V
+ V(ESD) Electrostatic discharge    all pins(2)
+                                                                                                                 ±1500
+
+(1) JEDEC document JEP155 states that 500-V HBM allows safe manufacturing with a standard ESD control process.
+(2) JEDEC document JEP157 states that 250-V CDM allows safe manufacturing with a standard ESD control process.
+
+6.3 Recommended Operating Conditions
+
+over operating ambient temperature range (unless otherwise noted)
+
+                                                                                                          MIN NOM MAX             UNIT
+                                                                                                                                    V
+VCC          Analog supply voltage (see Power Supply Recommendations)                                     4.5    5        5.5       V
+VDD          Digital supply voltage
+VIH (1)      Analog input voltage, full scale (-0 dB) VCC = 5 V                                           2.7 3.3         3.6     Vp-p
+VIL (1)      High input logic level                                                                                               VDC
+VIH (2) (3)  Low input logic level                                                                                             3  VDC
+VIL (2) (3)  High input logic level                                                                                               VDC
+             Low input logic level                                                                        2               VDD     VDC
+TA           Digital input logic family
+TJ           Digital input clock frequency, system clock                                                  0               0.8     MHz
+             Digital input clock frequency, sampling clock                                                                        kHz
+             Digital output load capacitance                                                              2               5.5      pF
+             Operating ambient temperature range                                                                                   °C
+             Junction temperature                                                                         0               0.8      °C
+
+                                                                                                          TTL compatible
+
+                                                                                                          2.048     49.152
+
+                                                                                                          8               96
+
+                                                                                                                          20
+
+                                                                                                          -40             85
+
+                                                                                                                          150
+
+(1) Pins 7, 8: LRCK, BCK (Schmitt-trigger input, with 50-k typical pulldown resistor, in slave mode)
+(2) Pin 6: SCKI (Schmitt-trigger input, 5-V tolerant)
+(3) Pins 10-12: MD0, MD1, FMT (Schmitt-trigger input, with 50-k typical pulldown resistor, 5-V tolerant)
+
+4  Submit Documentation Feedback                                            Copyright © 2006-2015, Texas Instruments Incorporated
+
+                                             Product Folder Links: PCM1808
+www.ti.com                                                                                                                    PCM1808
+
+                                                                                          SLES177B - APRIL 2006 - REVISED AUGUST 2015
+
+6.4 Thermal Information                                                                                     PCM1808      UNIT
+                                                                                                          PW (TSSOP)
+                                                      THERMAL METRIC(1)                                                  °C/W
+                                                                                                             14 PINS     °C/W
+RJA          Junction-to-ambient thermal resistance                                                             89.4     °C/W
+RJC(top)     Junction-to-case (top) thermal resistance                                                          25.6     °C/W
+RJB          Junction-to-board thermal resistance                                                               30.3     °C/W
+JT           Junction-to-top characterization parameter                                                         1.4      °C/W
+JB           Junction-to-board characterization parameter                                                       29.8
+RJC(bot)     Junction-to-case (bottom) thermal resistance                                                       N/A
+
+(1) For more information about traditional and new thermal metrics, see the Semiconductor and IC Package Thermal Metrics application
+      report, SPRA953.
+
+6.5 Electrical Characteristics
+
+All specifications at TA = 25°C, VCC = 5 V, VDD = 3.3 V, master mode, fS = 48 kHz, system clock = 512 fS, 24-bit data, unless
+otherwise noted
+
+             PARAMETER                                                   TEST CONDITIONS  MIN             TYP         MAX UNIT
+
+            Resolution                                                                                    24             Bits
+
+DATA FORMAT                                                                               I2S, left-justified
+               Audio data interface format
+
+            Audio data bit length                                                                         24             Bits
+
+            Audio data format                                                             MSB-first, 2s complement
+
+fS          Sampling frequency                                                            8               48          96 kHz
+
+                                                       256 fS                             2.048           12.288 24.576
+
+            System clock frequency                     384 fS                             3.072           18.432 36.864 MHz
+
+                                                       512 fS                             4.096           24.576 49.152
+
+INPUT LOGIC
+
+VIH (1) High input logic level                                                            2                           VDD VDC
+
+VIL (1)     Low input logic level                                                         0                           0.8 VDC
+
+VIH (2) (3) High input logic level                                                        2                           5.5 VDC
+
+VIL (2) (3) Low input logic level                                                         0                           0.8 VDC
+
+IIH (2)     High input logic current                   VIN = VDD                                                      ±10 µA
+                                                       VIN = 0 V
+IIL (2)     Low input logic current                    VIN = VDD                                                      ±10 µA
+                                                       VIN = 0 V
+IIH (1) (3) High input logic current                                                                      65          100 µA
+
+IIL (1) (3) Low input logic current                                                                                   ±10 µA
+
+OUTPUT LOGIC                                           IOUT = -4 mA                       2.8                            VDC
+VOH (4) High output logic level                        IOUT = 4 mA
+VOL (4) Low output logic level                                                                                        0.5 VDC
+
+DC ACCURACY
+
+            Gain mismatch, channel-to-channel                                                             ±1 ±3 % of
+                                                                                                                                  FSR
+
+            Gain error                                                                                    ±3 ±6 % of
+                                                                                                                                  FSR
+
+(1) Pins 7, 8: LRCK, BCK (Schmitt-trigger input, with 50-k typical pulldown resistor, in slave mode)
+(2) Pin 6: SCKI (Schmitt-trigger input, 5-V tolerant)
+(3) Pins 10-12: MD0, MD1, FMT (Schmitt-trigger input, with 50-k typical pulldown resistor, 5-V tolerant)
+(4) Pins 7-9: LRCK, BCK (in master mode), DOUT
+
+Copyright © 2006-2015, Texas Instruments Incorporated                                     Submit Documentation Feedback                5
+
+                                                       Product Folder Links: PCM1808
+PCM1808                                                                                                 www.ti.com
+
+SLES177B - APRIL 2006 - REVISED AUGUST 2015
+
+Electrical Characteristics (continued)
+
+All specifications at TA = 25°C, VCC = 5 V, VDD = 3.3 V, master mode, fS = 48 kHz, system clock = 512 fS, 24-bit data, unless
+otherwise noted
+
+                           PARAMETER                TEST CONDITIONS          MIN       TYP         MAX UNIT
+DYNAMIC PERFORMANCE (5)
+
+                                             VIN = -0.5 dB, fS = 48 kHz                -93         -87
+                                             VIN = -0.5 dB, fS = 96 kHz (6)
+THD+N Total harmonic distortion + noise                                                -87
+                                             VIN = -60 dB, fS = 48 kHz                                            dB
+                                             VIN = -60 dB, fS = 96 kHz (6)
+                                                                                       -37
+
+                                                                                       -39
+
+     Dynamic range                           fS = 48 kHz, A-weighted         95        99               dBVDC
+                                             fS = 96 kHz, A-weighted (6)
+                                                                                       101
+
+S/N  Signal-to-noise ratio                   fS = 48 kHz, A-weighted         95        99               dB
+                                             fS = 96 kHz, A-weighted (6)
+                                                                                       101
+
+     Channel separation                      fS = 48 kHz                     93        97               dB
+                                             fS = 96 kHz (6)
+                                                                                       91
+
+ANALOG INPUT
+
+     Input voltage                                                                     0.6 VCC          Vp-p
+
+     Center voltage (VREF)                                                             0.5 VCC          V
+
+     Input impedance                                                                   60               k
+
+     Antialiasing filter frequency response  -3 dB                                     1.3              MHz
+
+DIGITAL FILTER PERFORMANCE
+
+     Pass band                                                                                     0.454 fS Hz
+
+     Stop band                                                               0.583 fS                   Hz
+
+     Pass-band ripple                                                                              ±0.05 dB
+
+     Stop-band attenuation                                                   -65                        dB
+
+     Delay time                                                                        17.4 / fS
+
+     HPF frequency response                  -3 dB                                     0.019 fS /
+                                                                                            1000
+
+POWER SUPPLY REQUIREMENTS
+
+ICC  Analog supply current (7)               fS = 48 kHz, 96 kHz (6)                   8.6         11 mA
+                                             Powered down (8)
+                                                                                       1                A
+
+                                             fS = 48 kHz                               5.9         8 mA
+                                             fS = 96 kHz (6)
+IDD  Digital supply current (7)              Powered down (8)                          10.2             mA
+
+                                                                                       150              µA
+
+                                             fS = 48 kHz                               62          81   mW
+                                             fS = 96 kHz (6)
+     Power dissipation (7)                   Powered down (8)                          77
+
+                                                                                       500              µW
+
+(5) Testing of analog performance specifications uses an audio measurement system by Audio PrecisionTM with 400-Hz HPF and 20-kHz
+      LPF in RMS mode.
+
+(6) fS = 96 kHz, system clock = 256 fS.
+(7) Minimum load on LRCK (pin 7), BCK (pin 8), DOUT (pin 9)
+(8) Power-down and reset functions enabled by halting SCKI, BCK, LRCK.
+
+6    Submit Documentation Feedback                                           Copyright © 2006-2015, Texas Instruments Incorporated
+
+                                             Product Folder Links: PCM1808
+www.ti.com                                                                                                                  PCM1808
+
+                                                                                        SLES177B - APRIL 2006 - REVISED AUGUST 2015
+
+6.6 Timing Requirements
+
+                                                                                                 MIN      NOM         MAX UNIT
+
+SYSTEM CLOCK TIMING                                                                                  8
+                                                                                                     8
+tw(SCKH) System clock pulse duration, HIGH                                                       40%                             ns
+                                                                                                                                 ns
+tw(SCKL) System clock pulse duration, LOW                                                            4                60%
+
+            System clock duty cycle                                                       1 / (64 fS)
+                                                                                        1.5 × t(SCKI)
+CLOCK-HALT POWER-DOWN AND RESET TIMING                                                  1.5 × t(SCKI)
+
+t(CKR)      Delay time from SCKI halt to internal reset                                             50                                   µs
+                                                                                                    10                1024 SCKI µs
+t(RST)      Delay time from SCKI resume to reset release                                            10
+                                                                                                  -10                   8960 / fS µs
+t(REL)      Delay time from reset release to DOUT output                                          -10
+
+AUDIO DATA INTERFACE TIMING (Slave Mode: LRCK and BCK Work as Inputs)(1)                          150
+                                                                                                    65
+t(BCKP) BCK period                                                                                  65                        ns
+                                                                                                                              ns
+t(BCKH) BCK pulse duration, HIGH                                                                  -10                         ns
+                                                                                                    10                        ns
+t(BCKL) BCK pulse duration, LOW                                                                                               ns
+                                                                                                  -10                         µs
+t(LRSU) LRCK setup time to BCK rising edge                                                        -10                 40 ns
+                                                                                                                      40 ns
+t(LRHD) LRCK hold time to BCK rising edge                                                            5                20 ns
+                                                                                                                      20 ns
+t(LRCP) LRCH period
+
+t(CKDO) Delay time, BCK falling edge to DOUT valid
+
+t(LRDO) Delay time, LRCK edge to DOUT valid
+
+tr          Rise time of all signals
+
+tf          Fall time of all signals
+
+AUDIO DATA INTERFACE TIMING (Master Mode: LRCK and BCK Work as Outputs)(2)
+
+t(BCKP) BCK period                                                                                      1 / (64 fS)   2000 ns
+                                                                                                              1 / fS  1200 ns
+t(BCKH) BCK pulse duration, HIGH                                                                                      1200 ns
+
+t(BCKL) BCK pulse duration, LOW                                                                                          20 ns
+                                                                                                                       125 ns
+t(CKLR) Delay time, BCK falling edge to LRCK valid
+                                                                                                                         20 ns
+t(LRCP) LRCK period                                                                                                      20 ns
+                                                                                                                         20 ns
+t(CKDO) Delay time, BCK falling edge to DOUT valid                                                                       20 ns
+
+t(LRDO) Delay time, LRCK edge to DOUT valid
+
+tr          Rise time of all signals
+
+tf          Fall time of all signals
+
+AUDIO CLOCK INTERFACE TIMING (Master Mode: BCK Work as Outputs)(3)
+
+t(SCKBCK) Delay time, SCKI rising edge to BCK edge                                                                    30 ns
+
+(1) Timing measurement reference level is 1.4 V for input and 0.5 VDD for output. Rise and fall times are from 10% to 90% of the input-
+      output signal swing. Load capacitance of DOUT is 20 pF. t(SCKI) is the SCKI period.
+
+(2) Timing measurement reference level is 0.5 VDD. Rise and fall times are from 10% to 90% of the input-output signal swing. Load
+      capacitance of all signals is 20 pF.
+
+(3) Timing measurement reference level is 1.4 V for input and 0.5 VDD for output. Load capacitance of BCK is 20 pF. This timing applies
+      when SCKI frequency is less than 25 MHz.
+
+                                           t w(SCKH)                                    t w(SCKL)
+
+                     SCKI                                                                          SCKI
+                                                                                                   2 V
+
+                                                                                                   0.8 V
+
+                                            Figure 1. System Clock Timing
+
+Copyright © 2006-2015, Texas Instruments Incorporated                                              Submit Documentation Feedback             7
+
+                                                         Product Folder Links: PCM1808
+PCM1808                                                                                                            www.ti.com
+
+SLES177B - APRIL 2006 - REVISED AUGUST 2015
+
+               2.6 V
+    VDD 2.2 V
+
+               1.8 V
+
+           Internal                       Reset                                  Reset Release
+             Reset   1024 System Clocks                                                Operation
+
+           System                                           8960/fS
+             Clock
+            DOUT                                 Zero Data                                        Normal Data
+                                                                                                         Fade-In Complete
+     DOUT BPZ
+(Contents)                                                                      Fade-In Start
+
+                                                                                                  48/fIN or 48/fS
+
+                                             Figure 2. Power-On Timing
+
+8  Submit Documentation Feedback                                                Copyright © 2006-2015, Texas Instruments Incorporated
+
+                                                 Product Folder Links: PCM1808
+www.ti.com                                                                                                                                     PCM1808
+              SCKI
+                                                                                                           SLES177B - APRIL 2006 - REVISED AUGUST 2015
+           Internal
+             Reset                SCKI Halt                                  SCKI Resume
+
+                                                       Fixed to Low or High
+
+                                 t(CKR)                                Reset: t(RST)                                      Reset Release: t(REL)
+                     Operation                               Clock-Halt Reset
+
+                                                                                                           Operation
+
+DOUT                 Normal Data                                                      Zero Data                           Normal Data
+
+                                                                                                                          Fade-In Complete
+
+                                                                                                           Fade-In Start
+
+     DOUT BPZ        Normal Data
+(Contents)
+
+                                                                                                                          48/fIN or 48/fS
+
+                                  Figure 3. Clock-Halt Power-Down and Reset Timing
+
+                                                             t (LRCP)
+
+LRCK                                                                                                                                1.4 V
+
+                                                   t (BCKL)                                  t (LRSU)
+                                                                                      t (LRHD)
+                     t (BCKH)
+
+BCK                                                                                                                                 1.4 V
+
+                                         t (BCKP)                                                t (CKDO)                 t (LRDO)
+
+DOUT
+
+         Figure 4. Audio Data Interface Timing (Slave Mode: LRCK and BCK Work as Inputs)
+
+Copyright © 2006-2015, Texas Instruments Incorporated                                                      Submit Documentation Feedback         9
+
+                                                             Product Folder Links: PCM1808
+PCM1808                                                                                                   www.ti.com
+
+SLES177B - APRIL 2006 - REVISED AUGUST 2015
+
+                                                               t (LRCP)
+
+    LRCK                                                                                                  0.5 VDD
+
+                                                     t (BCKL)
+
+                               t (BCKH)                                  t (CKLR)
+
+    BCK                                                                                                   0.5 VDD
+
+                                           t (BCKP)                                  t (CKDO)  t ( LRDO)
+
+                           10                                                                             0.5 VDD
+    DOUT
+
+          Figure 5. Audio Data Interface Timing (Master Mode: LRCK and BCK Work as Outputs)
+
+SCKI                                                                                                      1.4 V
+
+                               t (SCKBCK)                                t (SCKBCK)
+
+    BCK                                                                                                   0.5 VDD
+
+          Figure 6. Audio Clock Interface Timing (Master Mode: BCK Works as Output)
+
+10       Submit Documentation Feedback                                                         Copyright © 2006-2015, Texas Instruments Incorporated
+
+                                                               Product Folder Links: PCM1808
+www.ti.com                                                                                                                                    PCM1808
+
+                                                                                                          SLES177B - APRIL 2006 - REVISED AUGUST 2015
+
+6.7 Typical Characteristics
+
+All specifications at TA = 25°C, VCC = 5 V, VDD = 3.3 V, master mode, fS = 48 kHz, system clock = 512 fS, 24-bit data, unless
+otherwise noted.
+
+Amplitude - dB     50                                                          Amplitude - dB       0
+                     0                                                                          -10
+                               8         16                  24      32                         -20       0.25  0.50                    0.75                        1.00
+                 -50                                                                            -30
+                -100                                              G001                          -40                                                                  G002
+                -150                                                                            -50
+                -200                                                                            -60
+                                                                                                -70
+                       0                                                                        -80
+                                                                                                -90
+                                                                                               -100
+
+                                                                                                    0.00
+
+                                  Normalized Frequency [×fS]                                                    Frequency [×fS]
+
+                   Figure 7. Decimation-Filter Frequency Response                                    Figure 8. Decimation-Filter Frequency Response
+                                     Overall Characteristics                                                Stop-Band Attenuation Characteristics
+
+                0.2                                                                            0
+
+                                                                                               -1
+
+                0.0                                                                            -2
+
+Amplitude - dB  -0.2                                                           Amplitude - dB  -3
+                                                                                                                                                -4.13 dB at 0.5 fS
+
+                                                                                               -4
+
+                -0.4                                                                           -5
+
+                                                                                               -6
+
+                -0.6                                                                           -7
+
+                -0.8                                                                           -8
+
+                -1.0      0.1       0.2  0.3  0.4            0.5  0.6                           -9
+                     0.0
+                                                                         G003                  -10
+                                                                                                    0.45 0.46 0.47 0.48 0.49 0.50 0.51 0.52 0.53 0.54 0.55
+
+                               Normalized Frequency [× f S]                                               Normalized Frequency [× fS ]                              G004
+
+                      Figure 9. Decimation-Filter Frequency Response                              Figure 10. Decimation-Filter Frequency Response
+                                Pass-Band Ripple Characteristics                                               Transition-Band Characteristics
+
+                0                                                                              0.2
+
+                -10
+
+                -20                                                                             0.0
+                                                                                               -0.2
+Amplitude - dB  -30                                                            Amplitude - dB
+
+                -40
+
+                -50                                                                            -0.4
+
+                -60
+
+                -70                                                                            -0.6
+                -80                                                                            -0.8
+
+                -90
+
+                -100                                                                           -1.0
+                                                                                                      0
+                0.0            0.1       0.2                 0.3  0.4                                     1     2                       3                           4
+
+                               Normalized Frequency [× fS /1000]  G005                                    Normalized Frequency [× fS/1000]                          G006
+
+                      Figure 11. High-Pass Filter Frequency Response                                 Figure 12. High-Pass Filter Frequency Response
+                                  HPF Stop-Band Characteristics                                                  HPF Stop-Band Characteristics
+
+Copyright © 2006-2015, Texas Instruments Incorporated                                                           Submit Documentation Feedback                              11
+
+                                                                  Product Folder Links: PCM1808
+PCM1808                                                                                                                                                                                                   www.ti.com
+
+SLES177B - APRIL 2006 - REVISED AUGUST 2015
+
+Typical Characteristics (continued)
+
+All specifications at TA = 25°C, VCC = 5 V, VDD = 3.3 V, master mode, fS = 48 kHz, system clock = 512 fS, 24-bit data, unless
+
+otherwise noted.
+
+    THD + N - Total Harmonic Distortion + Noise - dB  -87                                                                                           105
+
+                                                      -88                                                               Dynamic Range and SNR - dB  104
+
+                                                      -89                                                                                           103
+
+                                                      -90                                                                                           102
+
+                                                      -91                                                                                           101
+
+                                                      -92                                                                                           100                                    Dynamic Range
+
+                                                      -93                                                                                           99        SNR
+
+                                                      -94                                                                                           98
+
+                                                      -95                                                                                           97
+
+                                                      -96                                                                                           96
+
+                                                      -97                                                                                           95        -25       0              25  50          75 100
+                                                                                                                                                         -50
+                                                      -50       -25  0                     25  50          75    100
+
+                                                                TA - Free-Air Temperature - °C                   G007                                              TA - Free-Air Temperature - °C         G008
+
+                                                                Figure 13. THD+N vs Temperature                                                     Figure 14. Dynamic Range and SNR vs Temperature
+
+    THD + N - Total Harmonic Distortion + Noise - dB  -87                                                                                           105
+
+                                                      -88                                                                                           104
+                                                      -89
+                                                      -90                                                               Dynamic Range and SNR - dB  103
+                                                      -91                                                                                           102
+                                                      -92
+                                                      -93                                                                                           101
+                                                      -94
+                                                      -95                                                                                           100       Dynamic Range
+                                                      -96
+                                                      -97                                                                                           99                                         SNR
+
+                                                          4.25                                                                                      98
+
+                                                                                                                                                    97
+                                                                                                                                                    96
+
+                                                                4.50 4.75 5.00 5.25                        5.50  5.75                               95        4.50 4.75 5.00 5.25 5.50                    5.75
+                                                                           VCC - Supply Voltage - V                                                   4.25                VCC - Supply Voltage - V
+                                                                                                                  G009                                                                                    G010
+
+                                                                Figure 15. THD+N vs Supply Voltage                                                  Figure 16. Dynamic Range and SNR vs Supply Voltage
+
+    THD + N - Total Harmonic Distortion + Noise - dB  -87                                                                                           105
+
+                                                      -88                                                               Dynamic Range and SNR - dB  104       Dynamic Range
+
+                                                      -89                                                                                           103  SNR
+
+                                                      -90                                                                                           102
+
+                                                      -91                                                                                           101
+
+                                                      -92                                                                                           100
+
+                                                      -93                                                                                           99                                
+                                                                                                                                                                   
+
+                                                      -94                                                                                           98
+                                                      -95 (1) System Clock = 384 f S                                                                97 (1) System Clock = 384 f S
+
+                                                               (2) System Clock = 512 f S                                                                  (2) System Clock = 512 f S
+                                                      -96 (3) System Clock = 256 f S                                                                96 (3) System Clock = 256 f S
+
+                                                      -97                                                                                           95
+
+                                                                     44.1 (1)  48 (2)              96 (3)                                                     44.1 (1)       48 (2)            96 (3)
+
+                                                                     f SAMPLE Condition - kHz                    G011                                              f SAMPLE Condition - kHz               G012
+
+                                                                Figure 17. THD+N vs fSAMPLE Condition                                               Figure 18. Dynamic Range and SNR vs fSAMPLE Condition
+
+12                                                    Submit Documentation Feedback                                                                           Copyright © 2006-2015, Texas Instruments Incorporated
+
+                                                                                                           Product Folder Links: PCM1808
+www.ti.com                                                                                                                                                                                     PCM1808
+
+                                                                                                                                                           SLES177B - APRIL 2006 - REVISED AUGUST 2015
+
+Typical Characteristics (continued)
+
+All specifications at TA = 25°C, VCC = 5 V, VDD = 3.3 V, master mode, fS = 48 kHz, system clock = 512 fS, 24-bit data, unless
+otherwise noted.
+
+                                                  0                                                                                             0
+
+                                                                    Input Level = -0.5 dB                                                                  Input Level = -60 dB
+                                                  -20 Data Points = 8192 -20 Data Points = 8192
+
+                                                  -40                                                                                           -40
+
+Amplitude - dB                                    -60                                                       Amplitude - dB                      -60
+
+                                                   -80                                                                                           -80
+                                                  -100                                                                                          -100
+                                                  -120                                                                                          -120
+
+                                                  -140       5  10                   15                 20                                      -140       5                     10       15          20
+                                                          0                                                                                             0
+
+                                                                f - Frequency - kHz        G013                                                                      f - Frequency - kHz          G014
+
+                                                        Figure 19. Output Spectrum (-0.5 dB, N = 8192)                                              Figure 20. Output Spectrum (-60 dB, N = 8192)
+
+THD + N - Total Harmonic Distortion + Noise - dB  0                                                                                             15
+                                                                                                                                                            ICC
+                                                  -10                                                       ICC and I DD - Supply Current - mA              IDD
+
+                                                  -20                                                                                           10
+
+                                                  -30
+
+                                                  -40
+
+                                                  -50
+
+                                                  -60                                                                                           5
+
+                                                  -70                                                                                                      (1) System Clock = 384 fS
+                                                                                                                                                           (2) System Clock = 512 fS
+                                                  -80                                                                                                      (3) System Clock = 256 fS
+
+                                                  -90
+
+                                                  -100                                                                                          0
+                                                       -100 -90 -80 -70 -60 -50 -40 -30 -20 -10 0
+                                                                                                                                                           44.1 (1)              48 (2)   96 (3)
+
+                                                                Signal Level - dB          G015                                                               f SAMPLE Condition - kHz            G016
+
+                                                             Figure 21. Output Spectrum                                                               Figure 22. Supply Current vs fSAMPLE Condition
+                                                                THD+N vs Signal Level
+
+Copyright © 2006-2015, Texas Instruments Incorporated                                                                                                         Submit Documentation Feedback               13
+
+                                                                                         Product Folder Links: PCM1808
+PCM1808                                                                                                        www.ti.com
+
+SLES177B - APRIL 2006 - REVISED AUGUST 2015
+
+7 Detailed Description
+
+7.1 Overview
+
+The PCM1808 is high-performance, low-cost, single-chip, stereo analog-to-digital converter with single-ended
+analog voltage input. The PCM1808 uses a delta-sigma modulator with 64-times oversampling and includes a
+digital decimation filter and high-pass filter that removes the dc component of the input signal. For various
+applications, the PCM1808 supports master and slave mode and two data formats in serial audio interface up to
+96-kHz sampling. These features are controlled through hardware by pulling pins high or low with resistors or a
+controller GPIO. The PCM1808 also supports a power-down and reset function by means of halting the system
+clock.
+
+7.2 Functional Block Diagram
+
+    VINL  Antialias                          Delta-Sigma                         Serial                  BCK
+    VREF    LPF                               Modulator                        Interface                 LRCK
+    VINR                                                                                                 DOUT
+          Reference                                                   1 / 64    Mode/                    FMT
+                                                                   Decimation   Format                   MD1
+                                                                                Control                  MD0
+                                                                       Filter
+                                                                       With                              SCKI
+                                                                   High-Pass
+                                                                       Filter
+
+          Antialias                          Delta-Sigma
+            LPF                               Modulator
+
+                                                 1
+
+                         Power Supply                              Clock and Timing Control
+
+          VCC AGND DGND VDD
+
+7.3 Feature Description
+
+7.3.1 Hardware Control
+
+Pins FMT, MD0, and MD1 allow the device to be controlled by either pullup or pulldown resistors as well as
+GPIO from a digital IC. These controls allow the option of switching between I2S or left-justified, and in which
+interface mode the device operates.
+
+7.3.2 System Clock
+
+The PCM1808 device supports 256 fS, 384 fS, and 512 fS as system clock, where fS is the audio sampling
+frequency. The system clock input must be on SCKI (pin 6).
+
+The PCM1808 device has a system-clock detection circuit which automatically senses if the system-clock
+operation is at 256 fS, 384 fS, or 512 fS in slave mode. In master mode, control of the system clock frequency
+must be through the serial control port, which uses MD1 (pin 11) and MD0 (pin 10). An internal circuit
+automatically divides down the system clock to generate frequencies of 128 fS and 64 fS, which operate the
+digital filter and the delta-sigma modulator, respectively.
+
+Table 1 shows some typical relationships between sampling frequency and system clock frequency, and Figure 1
+shows system clock timing.
+
+          Table 1. Sampling Frequency and System Clock Frequency
+
+    SAMPLING FREQUENCY (kHz)                                       SYSTEM CLOCK FREQUENCY (fSCLK) (MHz)
+
+                         8                                256 fS               384 fS                    512 fS
+                        16
+                        32                                2.048                3.072                     4.096
+                       44.1
+                                                          4.096                6.144                     8.192
+
+                                                          8.192                12.288                    16.384
+
+                                                          11.2896              16.9344                   22.5792
+
+14  Submit Documentation Feedback                                              Copyright © 2006-2015, Texas Instruments Incorporated
+
+                                             Product Folder Links: PCM1808
+www.ti.com                                                                                                                             PCM1808
+
+                                                                                                   SLES177B - APRIL 2006 - REVISED AUGUST 2015
+
+Feature Description (continued)
+
+                    Table 1. Sampling Frequency and System Clock Frequency (continued)
+
+SAMPLING FREQUENCY (kHz)                                                 SYSTEM CLOCK FREQUENCY (fSCLK) (MHz)
+
+                    48                                         256 fS                              384 fS                   512 fS
+                    64
+                   88.2                                        12.288                 18.432                                24.576
+                    96
+                                                               16.384                 24.576                                32.768
+
+                                                               22.5792                33.8688                               45.1584
+
+                                                               24.576                 36.864                                49.152
+
+7.3.3 Synchronization With Digital Audio System
+
+In slave mode, the PCM1808 device operates under LRCK (pin 7), synchronized with system clock SCKI (pin 6).
+The PCM1808 device does not require a specific phase relationship between LRCK and SCKI, but does require
+the synchronization of LRCK and SCKI.
+
+If the relationship between LRCK and SCKI changes more than ±6 BCKs for 64 BCK/frame (±5 BCKs for 48
+
+BCK/frame) during one sample period due to LRCK or SCKI jitter, internal operation of the ADC halts within 1 / fS
+and digital output goes to zero data (BPZ code) until resynchronization between LRCK and SCKI occurs.
+
+In the case of changes less than ±5 BCKs for 64 BCK/frame (±4 BCKs for 48 BCK/frame), resynchronization
+does not occur, and the previously described digital output control and discontinuity do not occur.
+
+Figure 23 illustrates the digital output response for loss of synchronization and resynchronization. During
+
+undefined data, the PCM1808 device can generate some noise in the audio signal. Also, the transition of normal
+
+data to undefined data creates a discontinuity in the digital output data, which can generate some noise in the
+
+audio signal. The digital output is valid after resynchronization completes and the time of 32 / fS has elapsed.
+Because the fade-in operation is performed, it takes additional time of 48 / fin or 48 / fS to obtain the level
+corresponding to the analog input signal. In the case of loss of synchronization during the fade-in or fade-out
+
+operation, the operation stops and DOUT (pin 9) goes to zero data immediately. The fade-in operation resumes
+
+from mute after the time of 32 / fS following resynchronization.
+
+                                            Resynchronization                                               Resynchronization
+
+                    Synchronization Lost                                              Synchronization Lost
+
+          State of  Synchronous  Asynchronous                            Synchronous                       Asynchronous        Synchronous
+Synchronization
+
+                    1/fS                                          32/fS
+                                                       Zero Data
+DOUT                Normal Data  Undefined                                            Normal Data          Zero Data           Normal Data
+                                    Data                                                                   Fade-In Restart  Fade-In Complete
+
+                                                               Fade-In Start
+
+     DOUT BPZ       Normal Data
+(Contents)
+
+                                                                                                            32/fS
+
+                                                                                      48/fin or 48/fS                       48/fin or 48/fS
+
+                    Figure 23. ADC Digital Output for Loss of Synchronization and Resynchronization
+
+Copyright © 2006-2015, Texas Instruments Incorporated                                                  Submit Documentation Feedback          15
+
+                                                       Product Folder Links: PCM1808
+PCM1808                                                                                         www.ti.com
+
+SLES177B - APRIL 2006 - REVISED AUGUST 2015
+
+7.3.4 Power On
+
+The PCM1808 device has an internal power-on-reset circuit, and initialization (reset) occurs automatically when
+the power supply (VDD) exceeds 2.2 V (typical). While VDD < 2.2 V (typical), and for 1024 system-clock counts
+after VDD > 2.2 V (typical), the PCM1808 device stays in the reset state and the digital output remains zero. After
+release of the reset state, 8960 / fS seconds must pass before the digital output becomes valid. Because of the
+performing of the fade-in operation, it takes additional time of 48 / fin or 48 / fS to obtain the data corresponding to
+the analog input signal. Figure 2 illustrates the power-on timing and the digital output.
+
+7.3.5 Serial Audio Data Interface
+The PCM1808 device interfaces the audio system through LRCK (pin 7), BCK (pin 8), and DOUT (pin 9).
+
+7.3.5.1 Interface Mode
+
+MD1 (pin 11) and MD0 (pin 10) select master mode and slave mode as interface modes, both of which the
+PCM1808 device supports.Table 2 shows the interface-mode selections. It is necessary to set MD1 and MD0
+prior to power on.
+
+In master mode, the PCM1808 device provides the timing of serial audio data communications between the
+PCM1808 device and the digital audio processor or external circuit. While in slave mode, the PCM1808 device
+receives the timing for data transfer from an external controller.
+
+                                             Table 2. Interface Modes
+
+    MD1 (PIN 11)       MD0 (PIN 10)                                            INTERFACE MODE
+          Low                Low             Slave mode (256 fS, 384 fS, 512 fS autodetection)
+          Low                High            Master mode (512 fS)
+          High               Low             Master mode (384 fS)
+          High               High            Master mode (256 fS)
+
+7.3.5.1.1 Master Mode
+
+In master mode, BCK and LRCK work as output pins, timing which from the clock circuit of the PCM1808 device
+controls these pins. The frequency of BCK is constant at 64 BCK/frame.
+
+7.3.5.1.2 Slave Mode
+
+In slave mode, BCK and LRCK work as input pins. The PCM1808 device accepts 64-BCK/frame or 48-
+BCK/frame format (only for a 384-fS system clock), not 32-BCK/frame format.
+
+7.3.5.2 Data Format
+
+                                             Table 3. Data Format
+
+    FORMAT NO.         FMT (Pin 12)                                  FORMAT
+            0                Low
+            1               High             I2S, 24-bit
+                                             Left-justified, 24-bit
+
+16  Submit Documentation Feedback                                           Copyright © 2006-2015, Texas Instruments Incorporated
+
+                                             Product Folder Links: PCM1808
+www.ti.com                                                                                                                     PCM1808
+
+                                                                                           SLES177B - APRIL 2006 - REVISED AUGUST 2015
+
+Format 0: FMT = LOW
+      24-Bit, MSB-First, I2S
+
+            LRCK                         Left-Channel                                      Right-Channel
+
+            BCK                                                   22 23 24
+                                                                          LSB
+            DOUT              123                                              123                          22 23 24
+                              MSB                                              MSB                                 LSB
+
+Format 1: FMT = HIGH
+      24-Bit, MSB-First, Left-Justified
+
+            LRCK                         Left-Channel                                      Right-Channel
+
+            BCK
+
+            DOUT  123                                       22 23 24           123         22 23 24                          1
+
+                  MSB                                       LSB                MSB         LSB
+
+            Figure 24. Audio Data Format (LRCK and BCK Work as Inputs in Slave Mode
+                                            and as Outputs in Master Mode)
+
+7.3.5.3 Interface Timing
+Figure 4 and Figure 5 illustrate the interface timing in slave mode and master mode, respectively.
+
+7.4 Device Functional Modes
+
+7.4.1 Fade-In and Fade-Out Functions
+
+The PCM1808 device has fade-in and fade-out functions on DOUT (pin 9) to avoid pop noise, and the functions
+come into operation in some cases as described in several following sections. Performance of the level changes
+from 0 dB to mute or mute to 0 dB employs calculated pseudo S-shaped characteristics with zero-cross
+detection. Because of the zero-cross detection, the time needed for the fade-in and fade-out depends on the
+analog input frequency (fin). It takes 48 / fin to complete the processing. If there is no zero-cross during 8192 / fS,
+a forced DOUT fade-in or fade-out occurs during 48 / fS (TIME OUT). Figure 25 illustrates the fade-in and fade-
+out operation processing.
+
+                                          Fade-In Complete                                 Fade-Out Start
+                                                                                                          Fade-Out Complete
+                             Fade-In Start
+
+     DOUT
+(Contents) BPZ
+
+                                         48/fin or 48/fS                                   48/fin or 48/fS
+
+                                         Figure 25. Fade-In and Fade-Out Operations
+
+Copyright © 2006-2015, Texas Instruments Incorporated                                      Submit Documentation Feedback        17
+
+                                                            Product Folder Links: PCM1808
+PCM1808                                                                     www.ti.com
+
+SLES177B - APRIL 2006 - REVISED AUGUST 2015
+
+Device Functional Modes (continued)
+
+7.4.2 Clock-Halt Power-Down and Reset Function
+
+The PCM1808 device has a power-down and reset function. Halting SCKI (pin 6) in both master and slave
+modes triggers this function. The function is available any time after power on. Reset and power down occur
+automatically 4 s (minimum) after the halt of SCKI. During assertion of the clock-halt reset, the PCM1808
+device stays in the reset and power-down mode, with DOUT (pin 9) forced to zero. Release the reset and power-
+down mode requires the supply of SCKI. The digital output is valid after release of the reset state and elapse of
+the time of 1024 SCKI + 8960 / fS. Performing the fade-in operation takes additional time of 48 / fin or 48 / fS to
+attain the level corresponding to the analog input signal. Figure 3 illustrates the clock-halt reset timing.
+
+To avoid ADC performance degradation, BCK (pin 8) and LRCK (pin 7) must synchronize with SCKI within 4480
+/ fS after the resumption of SCKI. If it takes more than 4480 / fS for BCK and LRCK to synchronize with SCKI,
+mask SCKI until it again achieves synchronization, taking care of glitch and jitter. See the typical circuit
+connection diagram, Figure 26.
+
+To avoid ADC performance degradation, assertion of the clock-halt reset is necessary when changing system
+clock SCKI or the audio interface clocks BCK and LRCK (sampling rate fS) on the fly.
+
+18  Submit Documentation Feedback                                           Copyright © 2006-2015, Texas Instruments Incorporated
+
+                                             Product Folder Links: PCM1808
+www.ti.com                                                                                                                PCM1808
+
+8 Application and Implementation                                                      SLES177B - APRIL 2006 - REVISED AUGUST 2015
+
+                                                        NOTE
+Information in the following applications sections is not part of the TI component
+specification, and TI does not warrant its accuracy or completeness. TI's customers are
+responsible for determining suitability of components for their purposes. Customers should
+validate and test their design implementation to confirm system functionality.
+
+8.1 Application Information
+
+The PCM1808 device is suitable for wide variety of cost-sensitive consumer applications requiring good
+performance and operation with a 5-V analog supply and 3.3-V digital supply.
+
+8.2 Typical Application
+
+                                                               PCM1808
+
+                          C5(3) +                      1 VREF             VINR 14     (5) + C1(1)           R-ch IN
+                         C4(2)                         2 AGND             VINL 13           + C2(1)         L-ch IN
+                                                       3 VCC              FMT 12
+4 µs (min)    5 V               +                      4 VDD              MD1 11                 High/Low
+            3.3 V        C3(2) +                       5 DGND             MD0 10                     Pin
+                                                       6 SCKI           DOUT 9
+                                                       7 LRCK             BCK 8                    Setting
+
+Mask        X1(4)
+  PLL170x
+
+      DSP
+        or
+
+     Audio
+  Processor
+
+(1) C1, C2: A 1-F electrolytic capacitor gives 2.7 Hz ( = 1 F × 60 k) cutoff frequency for the input HPF in normal
+      operation and requires a power-on settling time with a 60-ms time constant in the power-on initialization period.
+
+(2) C3, C4: Bypass capacitors, 0.1-F ceramic and 10-F electrolytic, depending on layout and power supply
+(3) C5: Recommended capacitors are 0.1-F ceramic and 10-F electrolytic.
+(4) X1: X1 masks the system clock input when using the clock-halt reset function with external control.
+(5) Optional external antialiasing filter could be required, depending on the application.
+
+                                   Figure 26. Typical Circuit Connection Diagram
+
+8.2.1 Design Requirements
+For this design example, use the parameters listed in Table 4 as the input parameters.
+
+                                                       Table 4. Design Parameters
+
+               DESIGN PARAMETER                                             EXAMPLE VALUE
+             Analog input voltage range                                       0 Vp-p to 3 Vp-p
+                                                                              PCM audio data
+                           Output
+            System clock input frequency                                2.048 MHz to 49.152 MHz
+                                                                              8 kHz to 96 kHz
+             Output sampling frequency                                          3.3 V and 5 V
+                      Power supply
+
+Copyright © 2006-2015, Texas Instruments Incorporated                                 Submit Documentation Feedback      19
+
+                                                       Product Folder Links: PCM1808
+PCM1808                                                                                                      www.ti.com
+
+SLES177B - APRIL 2006 - REVISED AUGUST 2015
+
+8.2.2 Detailed Design Procedure
+
+8.2.2.1 Control Pins
+
+The control pins FMT, MD0, and MD1 should be controlled either by biasing with a 10 k resister to VDD or
+GND, or by driving with GPIO from the DSP or audio processor.
+
+8.2.2.2 Master Clock
+
+In this application of the PCM1808 device, a PLL170X series device is used as the master clock source to drive
+both the PCM1808 and the DSP or audio processor synchronously. With the addition of the AND gate, the
+operation of the PCM1808 device can be halted by control of the MASK bit. A crystal that operates at the
+standard audio multiples can also be used.
+
+8.2.2.3 DSP or Audio Processor
+
+In this application, the DSP or audio processor is acting as the audio master, and the PCM1808 is acting as the
+audio slave. This means the DSP or audio processor must be able to output audio clocks that the PCM1808 can
+use to process audio signals.
+
+8.2.2.4 Input Filters
+
+For the analog input circuit, an ac coupling capacitor should be placed in series with the input. This will remove
+
+the dc component of the input signal. An RC filter can also be implemented to filter out-of-band noise to reduce
+
+aliasing. The equation below can be used to calculate the cutoff frequency of the optional RC filter for the input.
+
+    fC =  1
+
+          2pRC                                                                                               (1)
+
+8.2.3 Application Curve                                                        Input Level = -0.5 dB
+                                                                               Data Points = 8192
+                                                                     0
+
+                                                                  -20
+
+                                                                  -40
+
+                       Amplitude - dB  -60
+
+                                       -80
+
+                                       -100
+
+                                       -120
+
+                                       -140                             5  10                   15     20
+                                               0
+
+                                                                           f - Frequency - kHz         G013
+
+                                                                        Figure 27. Output Spectrum
+
+20  Submit Documentation Feedback                                                                      Copyright © 2006-2015, Texas Instruments Incorporated
+
+                                                                        Product Folder Links: PCM1808
+www.ti.com                                                                                                                PCM1808
+
+                                                                                      SLES177B - APRIL 2006 - REVISED AUGUST 2015
+
+9 Power Supply Recommendations
+
+The PCM1808 device requires a 5-V nominal supply and a 3.3-V nominal supply. The 5-V supply is for the
+analog circuitry powered by the VCC pin. The 3.3-V supply is for the digital circuitry powered by the VDD pin. The
+decoupling capacitors for the power supplies should be placed close to the device terminals.
+
+A VCC that varies from the nominal 5 V affects the reference voltage for the input. This has a slight impact on the
+data conversion of the device.
+
+10 Layout
+
+10.1 Layout Guidelines
+
+10.1.1 VCC, VDD Pins
+Bypass the digital and analog power supply lines to the PCM1808 device to the corresponding ground pins with
+both 0.1-F ceramic and 10-F electrolytic capacitors as close to the pins as possible to maximize the dynamic
+performance of the ADC.
+
+10.1.2 AGND, DGND Pins
+
+To maximize the dynamic performance of the PCM1808 device, there are no internal connections to the analog
+and digital grounds. These grounds should have low impedance to avoid digital noise feedback into the analog
+ground. They should be connected directly to each other under the PCM1808 device package to reduce potential
+noise problems.
+
+10.1.3 VINL, VINR Pins
+VINL and VINR are single-ended inputs. These inputs have integrated antialias low-pass filters to remove the
+high-frequency noise outside the audio band. If the performance of these filters is not adequate for an
+application, the application requires appropriate external antialiasing filters. An appropriate choice would typically
+be a passive RC filter in the range of 100  and 0.01 F to 1 k and 1000 pF.
+
+10.1.4 VREF Pin
+To ensure low source impedance of the ADC references, the recommended capacitors between VREF and AGND
+are 0.1-F ceramic and 10-F electrolytic. These capacitors should be located as close as possible to the VREF
+pin to reduce dynamic errors on the ADC references.
+
+10.1.5 DOUT Pin
+
+The DOUT pin has a large load-drive capability, but if the DOUT line is long, a recommended practice is to locate
+a buffer near the PCM1808 device and minimize load capacitance to minimize the digital-analog crosstalk and
+maximize the dynamic performance of the ADC.
+
+10.1.6 System Clock
+
+The quality of the system clock can influence dynamic performance, as the PCM1808 device operates based on
+a system clock. Therefore, it may be necessary to consider the system clock duty, jitter, and the time difference
+between system clock transition and BCK or LRCK transition in slave mode.
+
+Copyright © 2006-2015, Texas Instruments Incorporated                                 Submit Documentation Feedback  21
+
+                                                       Product Folder Links: PCM1808
+PCM1808                                                                                                                                        www.ti.com
+
+SLES177B - APRIL 2006 - REVISED AUGUST 2015
+
+10.2  Layout Example
+
+                                     It is recommended to place a top layer ground pour for
+                                     shielding around PCM1808 and connect to lower main PCB
+                                     ground plane by multiple vias
+
+                                                                                                                              Optional External RC
+                                                                                                                              Antialiasing Circuit
+
+                                                                                                                           1 F
+
+      10 F             +            0.1 F
+                            +            1
+                                         2                                                   14                                                R-ch IN
+                                         3
+                                         4  VREF                      VinR                                                 +
+                                         5  AGND
+                             0.1 F       6  VCC                       VinL                   13                                                 L-ch IN
+                             0.1 F       7  VDD
+        10 F                                DGND                                                                           + 1 F
+      5 V                                   SCK
+                                            LRCK                      FMT                    12                            Make sure to have
+    3.3 V                                                                                                                  ground pour separating
+              +                                              PCM1808  MD1                    11                            the left- and right-
+                                                                                                                           channel traces to help
+        10 F                                                          MD0                    10                            prevent crosstalk.
+
+                                                                      DOUT                   9
+
+    Clock Signals to                                                  BCK                    8                           Part configuration
+       DSP or Audio                                                                                                      pullups or pulldowns
+            Processor
+
+                                                             Make sure to have
+                                                             ground pour separating
+                                                             the clock signals from
+                                                             the surrounding traces.
+
+                                    Top Layer Ground Pour                                    Via to Bottom Ground Plane
+
+                                    Top Layer Signal Traces                                  Pad to Top Layer Ground Pour
+
+                                            Figure 28. PCM1808 Layout Example
+
+22    Submit Documentation Feedback                                                              Copyright © 2006-2015, Texas Instruments Incorporated
+
+                                                             Product Folder Links: PCM1808
+www.ti.com                                                                                                                PCM1808
+
+11 Device and Documentation Support                                                   SLES177B - APRIL 2006 - REVISED AUGUST 2015
+
+11.1 Community Resources
+
+The following links connect to TI community resources. Linked contents are provided "AS IS" by the respective
+contributors. They do not constitute TI specifications and do not necessarily reflect TI's views; see TI's Terms of
+Use.
+
+TI E2ETM Online Community TI's Engineer-to-Engineer (E2E) Community. Created to foster collaboration
+                  among engineers. At e2e.ti.com, you can ask questions, share knowledge, explore ideas and help
+                  solve problems with fellow engineers.
+
+Design Support TI's Design Support Quickly find helpful E2E forums along with design support tools and
+                  contact information for technical support.
+
+11.2 Trademarks
+E2E is a trademark of Texas Instruments.
+Audio Precision is a trademark of Audio Precision, Inc.
+All other trademarks are the property of their respective owners.
+
+11.3 Electrostatic Discharge Caution
+
+             These devices have limited built-in ESD protection. The leads should be shorted together or the device placed in conductive foam
+             during storage or handling to prevent electrostatic damage to the MOS gates.
+
+11.4 Glossary
+
+SLYZ022 -- TI Glossary.
+     This glossary lists and explains terms, acronyms, and definitions.
+
+12 Mechanical, Packaging, and Orderable Information
+
+The following pages include mechanical, packaging, and orderable information. This information is the most-
+current data available for the designated device. This data is subject to change without notice and without
+revision of this document. For browser-based versions of this data sheet, see the left-hand navigation pane.
+
+Copyright © 2006-2015, Texas Instruments Incorporated                                 Submit Documentation Feedback  23
+
+                                                       Product Folder Links: PCM1808
+www.ti.com                                                                                                                                                   PACKAGE OPTION ADDENDUM
+
+                                                                                                                                                                                                                            11-Nov-2025
+
+PACKAGING INFORMATION
+
+Orderable part number  Status   Material type  Package | Pins        Package qty | Carrier  RoHS                   Lead finish/        MSL rating/                                       Op temp (°C)  Part marking
+                                                                                                                   Ball material       Peak reflow
+                           (1)            (2)                                                  (3)                                                                                          -40 to 85            (6)
+                                                                                                                             (4)                   (5)                                      -40 to 85
+   PCM1808PW           Active   Production     TSSOP (PW) | 14             90 | TUBE         Yes                                                                                            -40 to 85    PCM1808
+ PCM1808PW.B           Active   Production     TSSOP (PW) | 14             90 | TUBE         Yes                      NIPDAU      Level-1-260C-UNLIM                                        -40 to 85    PCM1808
+ PCM1808PWG4           Active   Production     TSSOP (PW) | 14             90 | TUBE         Yes                      NIPDAU      Level-1-260C-UNLIM                                        -40 to 85    PCM1808
+  PCM1808PWR           Active   Production     TSSOP (PW) | 14       2000 | LARGE T&R        Yes                      NIPDAU      Level-1-260C-UNLIM                                        -40 to 85    PCM1808
+PCM1808PWR.B           Active   Production     TSSOP (PW) | 14       2000 | LARGE T&R        Yes                      NIPDAU      Level-1-260C-UNLIM                                                     PCM1808
+PCM1808PWRG4           Active   Production     TSSOP (PW) | 14       2000 | LARGE T&R        Yes                      NIPDAU      Level-1-260C-UNLIM                                                     PCM1808
+                                                                                                                      NIPDAU      Level-1-260C-UNLIM
+
+(1) Status: For more details on status, see our product life cycle.
+
+(2) Material type: When designated, preproduction parts are prototypes/experimental devices, and are not yet approved or released for full production. Testing and final process, including without limitation quality assurance,
+reliability performance testing, and/or process qualification, may not yet be complete, and this item is subject to further changes or possible discontinuation. If available for ordering, purchases will be subject to an additional
+waiver at checkout, and are intended for early internal evaluation purposes only. These items are sold without warranties of any kind.
+
+(3) RoHS values: Yes, No, RoHS Exempt. See the TI RoHS Statement for additional information and value definition.
+
+(4) Lead finish/Ball material: Parts may have multiple material finish options. Finish options are separated by a vertical ruled line. Lead finish/Ball material values may wrap to two lines if the finish value exceeds the maximum
+column width.
+
+(5) MSL rating/Peak reflow: The moisture sensitivity level ratings and peak solder (reflow) temperatures. In the event that a part has multiple moisture sensitivity ratings, only the lowest level per JEDEC standards is shown.
+Refer to the shipping label for the actual reflow temperature that will be used to mount the part to the printed circuit board.
+
+(6) Part marking: There may be an additional marking, which relates to the logo, the lot trace code information, or the environmental category of the part.
+
+Multiple part markings will be inside parentheses. Only one part marking contained in parentheses and separated by a "~" will appear on a part. If a line is indented then it is a continuation of the previous line and the two
+combined represent the entire part marking for that device.
+
+Important Information and Disclaimer:The information provided on this page represents TI's knowledge and belief as of the date that it is provided. TI bases its knowledge and belief on information provided by third parties, and
+makes no representation or warranty as to the accuracy of such information. Efforts are underway to better integrate information from third parties. TI has taken and continues to take reasonable steps to provide representative
+and accurate information but may not have conducted destructive testing or chemical analysis on incoming materials and chemicals. TI and TI suppliers consider certain information to be proprietary, and thus CAS numbers
+and other limited information may not be available for release.
+
+In no event shall TI's liability arising out of such information exceed the total purchase price of the TI part(s) at issue in this document sold by TI to Customer on an annual basis.
+
+                                                                     Addendum-Page 1
+      www.ti.com                                                                                                  PACKAGE OPTION ADDENDUM
+
+OTHER QUALIFIED VERSIONS OF PCM1808 :                                                                                                                                            11-Nov-2025
+
+· Automotive : PCM1808-Q1
+
+NOTE: Qualified Version Definitions:
+
+       · Automotive - Q100 devices qualified for high-reliability automotive applications targeting zero defects
+
+Addendum-Page 2
+                                                                      PACKAGE MATERIALS INFORMATION
+
+www.ti.com                                                                                                                                     10-Aug-2026
+
+TAPE AND REEL INFORMATION                                                TAPE DIMENSIONS
+                                                                      K0 P1
+         REEL DIMENSIONS
+
+                                                                                                                             B0 W
+
+                                Reel
+                             Diameter
+
+                                                                      Cavity  A0
+
+                                                    A0 Dimension designed to accommodate the component width
+                                                    B0 Dimension designed to accommodate the component length
+                                                    K0 Dimension designed to accommodate the component thickness
+                                                    W Overall width of the carrier tape
+                                                    P1 Pitch between successive cavity centers
+
+                                          Reel Width (W1)
+                             QUADRANT ASSIGNMENTS FOR PIN 1 ORIENTATION IN TAPE
+
+                                                                                                             Sprocket Holes
+
+                                       Q1 Q2              Q1 Q2               User Direction of Feed
+                                       Q3 Q4              Q3 Q4
+
+                                                    Pocket Quadrants
+
+*All dimensions are nominal  Package Package  Pins  SPQ      Reel Reel         A0    B0                                       K0    P1   W     Pin1
+             Device            Type Drawing         2000  Diameter Width      (mm)  (mm)                                     (mm)  (mm)
+
+                                                            (mm) W1 (mm)       6.9   5.6                                      1.6   8.0  (mm) Quadrant
+
+PCM1808PWR                   TSSOP PW 14                    330.0 12.4                                                                   12.0  Q1
+
+                                                    Pack Materials-Page 1
+www.ti.com                                        PACKAGE MATERIALS INFORMATION
+ TAPE AND REEL BOX DIMENSIONS
+                                                                                                                                                10-Aug-2026
+
+                                                  Width (mm)
+
+                                                                     H
+
+W                                              L
+
+*All dimensions are nominal  Package Type  Package Drawing Pins  SPQ    Length (mm)  Width (mm)  Height (mm)
+              Device             TSSOP                           2000        353.0       353.0        32.0
+                                           PW     14
+        PCM1808PWR
+
+                                               Pack Materials-Page 2
+www.ti.com                                               PACKAGE MATERIALS INFORMATION
+
+TUBE                                                                                                                                                   10-Aug-2026
+
+      T - Tube                                            L - Tube length
+        height
+
+W - Tube
+  width
+
+B - Alignment groove width
+
+*All dimensions are nominal  Package Name  Package Type  Pins  SPQ  L (mm)  W (mm)  T (µm)  B (mm)
+              Device                 PW        TSSOP      14    90    530     10.2   3600      3.5
+                                     PW        TSSOP      14    90    530     10.2   3600      3.5
+         PCM1808PW                   PW        TSSOP      14    90    530     10.2   3600      3.5
+         PCM1808PW                   PW        TSSOP      14    90    530     10.2   3600      3.5
+        PCM1808PW.B                  PW        TSSOP      14    90    530     10.2   3600      3.5
+        PCM1808PW.B                  PW        TSSOP      14    90    530     10.2   3600      3.5
+       PCM1808PWG4
+       PCM1808PWG4
+
+                                           Pack Materials-Page 3
+PW0014A                                                          PACKAGE OUTLINE
+
+             A                                                   TSSOP - 1.2 mm max height
+                     1
+                                         SCALE 2.500
+            5.1
+            4.9                                                                                       SMALL OUTLINE PACKAGE
+         NOTE 3
+                           6.6 6.2 TYP                                                                                      SEATING
+                     7                                                                                                      PLANE
+                        B      PIN 1 INDEX AREA                                                         C
+                                                                                 12X 0.65
+                                                                                                                               0.1 C
+                                                                    14
+
+                                                     2X
+                                                     3.9
+
+                                                                                           4X (0 -12 )
+
+                              4.5                    8 0.30                                             1.2 MAX
+                              4.3                                 14X 0.17
+                           NOTE 4                                      0.1 C A B
+
+                                         (0.15) TYP
+
+                           SEE DETAIL A
+
+                                                      0.25
+                                         GAGE PLANE
+
+                                                                                                                         0.15
+                                                                                                                         0.05
+
+                                                     0 -8                                  0.75
+                                                                                           0.50
+
+                                                                                                                                                                                                                            A 20
+
+                                                                                                 DETAIL A
+
+                                                                                                   TYPICAL
+
+                                                                                                                                                                   4220202/B 12/2023
+
+NOTES:
+
+1. All linear dimensions are in millimeters. Any dimensions in parenthesis are for reference only. Dimensioning and tolerancing
+   per ASME Y14.5M.
+
+2. This drawing is subject to change without notice.
+3. This dimension does not include mold flash, protrusions, or gate burrs. Mold flash, protrusions, or gate burrs shall not
+
+   exceed 0.15 mm per side.
+4. This dimension does not include interlead flash. Interlead flash shall not exceed 0.25 mm per side.
+5. Reference JEDEC registration MO-153.
+
+                                         www.ti.com
+PW0014A                                                        EXAMPLE BOARD LAYOUT
+
+                                                                      TSSOP - 1.2 mm max height
+
+                                                                                                  SMALL OUTLINE PACKAGE
+
+                            14X (1.5)              SYMM
+
+                      1                                                                                                                                                                                                                                                              (R0.05) TYP
+         14X (0.45)                                                                                                                                                                                                                                                            14
+
+         12X (0.65)                                                                                                                                                                                                                                                                SYMM
+                         7
+                                                                                                                                                                                                                                                                               8
+
+                                                                       (5.8)
+
+                                                   LAND PATTERN EXAMPLE
+
+                                                       EXPOSED METAL SHOWN
+                                                                  SCALE: 10X
+
+SOLDER MASK     METAL                                    METAL UNDER                                                                                                                                                                                                           SOLDER MASK
+       OPENING                                           SOLDER MASK                                                                                                                                                                                                           OPENING
+
+EXPOSED METAL                                                                                                                                                                                                                                                                                               EXPOSED METAL
+
+                                       0.05 MAX                                                                                                                                                                                                                                     0.05 MIN
+                                       ALL AROUND                                                                                                                                                                                                                                   ALL AROUND
+
+                             NON-SOLDER MASK                                                                                                                                                                                                                                   SOLDER MASK
+                                      DEFINED                                                                                                                                                                                                                                      DEFINED
+
+                                  (PREFERRED)                                                                                                                                                                                                                          15.000
+
+                                                   SOLDER MASK DETAILS
+
+                                                                                                                                                                                                                                                                                                  4220202/B 12/2023
+
+NOTES: (continued)
+
+6. Publication IPC-7351 may have alternate designs.
+7. Solder mask tolerances between and around signal pads can vary based on board fabrication site.
+
+                                                   www.ti.com
+PW0014A                                                       EXAMPLE STENCIL DESIGN
+
+                                                                      TSSOP - 1.2 mm max height
+
+                                                                                                   SMALL OUTLINE PACKAGE
+
+                                       14X (1.5)  SYMM
+
+                                 1                                             (R0.05) TYP
+                    14X (0.45)                                          14
+
+                    12X (0.65)                                            SYMM
+                                    7                                   8
+
+                                                              (5.8)
+
+                                         SOLDER PASTE EXAMPLE
+
+                                       BASED ON 0.125 mm THICK STENCIL
+                                                         SCALE: 10X
+
+                                                                                            4220202/B 12/2023
+
+NOTES: (continued)
+
+8. Laser cutting apertures with trapezoidal walls and rounded corners may offer better paste release. IPC-7525 may have alternate
+   design recommendations.
+
+9. Board assembly site may have different recommendations for stencil design.
+
+                                                  www.ti.com
+                                 IMPORTANT NOTICE AND DISCLAIMER
+
+TI PROVIDES TECHNICAL AND RELIABILITY DATA (INCLUDING DATASHEETS), DESIGN RESOURCES (INCLUDING REFERENCE
+DESIGNS), APPLICATION OR OTHER DESIGN ADVICE, WEB TOOLS, SAFETY INFORMATION, AND OTHER RESOURCES "AS IS"
+AND WITH ALL FAULTS, AND DISCLAIMS ALL WARRANTIES, EXPRESS AND IMPLIED, INCLUDING WITHOUT LIMITATION ANY
+IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT OF THIRD
+PARTY INTELLECTUAL PROPERTY RIGHTS.
+
+These resources are intended for skilled developers designing with TI products. You are solely responsible for (1) selecting the appropriate
+TI products for your application, (2) designing, validating and testing your application, and (3) ensuring your application meets applicable
+standards, and any other safety, security, regulatory or other requirements.
+
+These resources are subject to change without notice. TI grants you permission to use these resources only for development of an
+application that uses the TI products described in the resource. Other reproduction and display of these resources is prohibited. No license
+is granted to any other TI intellectual property right or to any third party intellectual property right. TI disclaims responsibility for, and you fully
+indemnify TI and its representatives against any claims, damages, costs, losses, and liabilities arising out of your use of these resources.
+
+TI's products are provided subject to TI's Terms of Sale, TI's General Quality Guidelines, or other applicable terms available either on
+ti.com or provided in conjunction with such TI products. TI's provision of these resources does not expand or otherwise alter TI's applicable
+warranties or warranty disclaimers for TI products. Unless TI explicitly designates a product as custom or customer-specified, TI products
+are standard, catalog, general purpose devices.
+
+TI objects to and rejects any additional or different terms you may propose.
+
+IMPORTANT NOTICE
+
+                                                           Copyright © 2026, Texas Instruments Incorporated
+
+                                                                               Last updated 10/2025
+

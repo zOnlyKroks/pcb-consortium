@@ -1,0 +1,71 @@
+* LM5106 100 V half bridge gate driver, behavioural model for ngspice.
+* Replaces TI's PSpice model, which is Cadence encrypted and cannot be read by ngspice
+* (original kept as LM5106_TRANS.encrypted.bak). Written from datasheet SNVS424 typical values.
+*
+* Modelled: IN/EN logic with 200k pull-downs, VDD and HB-HS undervoltage lockout,
+*   RDT programmed dead time (about 83 ns at 10k, 513 ns at 100k), 32 ns turn-off delay,
+*   1.2 A source / 1.8 A sink outputs, quiescent current.
+* Not modelled: switching supply current, temperature, absolute maximum limits.
+* There is NO internal bootstrap diode: add one from VDD to HB in the schematic.
+*
+* Pins (same order as TI's model): VDD HB HO HS RDT EN IN VSS LO   (package pin 5 is NC)
+.SUBCKT LM5106_TRANS VDD HB HO HS RDT EN IN VSS LO
+Rin  IN VSS 200k
+Ren  EN VSS 200k
+
+* RDT pin sits at 3 V, the resistor value follows from the current drawn (in kohm)
+Brdt rdti VSS V = 3
+Rrdt rdti RDT 100
+Brk  rk 0 V = min(200, max(0, 0.1*V(RDT,VSS)/max(1m, 3-V(RDT,VSS))))
+* extra turn-on delay in units of 1 ns
+Bdt  dtn 0 V = 35 + 4.78*V(rk)
+
+* logic inputs, 1.8 V threshold with 100 mV hysteresis
+Bin  ind 0 V = 0.5*(1+tanh((V(IN,VSS)-1.8+0.1*(V(inq)-0.5))*50))
+Rinq ind inq 1k
+Cinq inq 0 1p
+Ben  end 0 V = 0.5*(1+tanh((V(EN,VSS)-1.8+0.1*(V(enq)-0.5))*50))
+Renq end enq 1k
+Cenq enq 0 1p
+
+* undervoltage lockout: VDD 6.9 V / 0.5 V, bootstrap 6.6 V / 0.4 V
+Bvu  vud 0 V = 0.5*(1+tanh((V(VDD,VSS)-6.9+0.5*V(vuq))*20))
+Rvu  vud vuq 1k
+Cvu  vuq 0 100p
+Bbu  bud 0 V = 0.5*(1+tanh((V(HB,HS)-6.6+0.4*V(buq))*20))
+Rbu  bud buq 1k
+Cbu  buq 0 100p
+
+* what each side is asked to do, then 32 ns propagation delay (0.69*R*C)
+Bhc  hc 0 V = V(inq)*V(enq)*V(vuq)
+Blc  lc 0 V = (1-V(inq))*V(enq)*V(vuq)
+Rhd  hc hd 1k
+Chd  hd 0 46p
+Bhs  hs1 0 V = 0.5*(1+tanh((V(hd)-0.5)*20))
+Rld  lc ld 1k
+Cld  ld 0 46p
+Bls  ls1 0 V = 0.5*(1+tanh((V(ld)-0.5)*20))
+
+* dead time: a ramp delays the turn-on edge only
+Cth  th 0 10p
+Rth  th 0 10meg
+Bth  0 th I = V(hs1)*(10p/(V(dtn)*1n))*0.5*(1-tanh((V(th)-1.2)*20)) - (1-V(hs1))*V(th)/50
+Ctl  tl 0 10p
+Rtl  tl 0 10meg
+Btl  0 tl I = V(ls1)*(10p/(V(dtn)*1n))*0.5*(1-tanh((V(tl)-1.2)*20)) - (1-V(ls1))*V(tl)/50
+Bho  gh 0 V = 0.5*(1+tanh((V(th)-1)*20))*V(buq)
+Blo  gl 0 V = 0.5*(1+tanh((V(tl)-1)*20))
+
+* output stages, current limited, supplied from their own rails
+Bhsrc HB HO I = V(gh)*1.2*tanh(V(HB,HO)/6)
+Bhsnk HO HS I = (1-V(gh))*1.8*tanh(V(HO,HS)/3.8)
+Blsrc VDD LO I = V(gl)*1.2*tanh(V(VDD,LO)/6)
+Blsnk LO VSS I = (1-V(gl))*1.8*tanh(V(LO,VSS)/3.8)
+Cho  HO HS 20p
+Clo  LO VSS 20p
+Rho  HO HS 200k
+Rlo  LO VSS 200k
+
+Bidd VDD VSS I = 0.34m*tanh(V(VDD,VSS))
+Bihb HB HS I = 0.06m*tanh(V(HB,HS))
+.ENDS LM5106_TRANS

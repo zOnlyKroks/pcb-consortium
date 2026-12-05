@@ -1,0 +1,26 @@
+* Behavioural TLV3502 (dual high speed comparator) for ngspice.
+* Modelled: 4.5 ns propagation delay, 6 mV hysteresis, rail-to-rail push-pull output,
+*           3.2 mA supply current per channel. No offset, bias current or input range limits.
+* Pins (TI SBOS321, SO-8 and SOT-23-8):
+*   1 +INA  2 -INA  3 +INB  4 -INB  5 V-  6 OUTB  7 OUTA  8 V+
+.SUBCKT TLV3502_CH INP INN OUT VN VP
+Cinp INP VN 2p
+Cinn INN VN 2p
+Rinp INP VN 1G
+Rinn INN VN 1G
+* decision with hysteresis, then an RC delay (about 4.5 ns total including the output stage)
+Bdec d 0 V = 0.5*(1+tanh((V(INP,INN) + 6m*(V(y)-0.5))/0.5m))
+Rd d y 1k
+Cd y 0 5p
+Bs s 0 V = 0.5*(1+tanh(10*(V(y)-0.5)))
+* output switches to either rail through 30 ohm
+Bhi VP OUT I = V(s)*V(VP,OUT)/30
+Blo OUT VN I = (1-V(s))*V(OUT,VN)/30
+Co OUT VN 2p
+Iq VP VN 3.2m
+.ENDS TLV3502_CH
+
+.SUBCKT TLV3502_SIMPLE INPA INNA INPB INNB VN OUTB OUTA VP
+XA INPA INNA OUTA VN VP TLV3502_CH
+XB INPB INNB OUTB VN VP TLV3502_CH
+.ENDS TLV3502_SIMPLE
