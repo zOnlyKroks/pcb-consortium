@@ -1,0 +1,6 @@
+(version 1)
+
+# Larger gap from the GND pours to the RF matching/filter nets, so the pours add little capacitance to them
+(rule "RF nets: 0.45 mm to GND pour"
+	(condition "A.Type == 'Zone' && A.NetName == 'GND' && (B.NetName == '/RADIO/RXN' || B.NetName == '/RADIO/RXP' || B.NetName == '/RADIO/RX_ANT' || B.NetName == '/RADIO/TX_RF' || B.NetName == '/RF/LNA_IN' || B.NetName == 'Net-(C10-Pad1)' || B.NetName == 'Net-(C11-Pad1)' || B.NetName == 'Net-(C12-Pad2)' || B.NetName == 'Net-(C14-Pad2)' || B.NetName == 'Net-(C15-Pad1)' || B.NetName == 'Net-(C17-Pad1)' || B.NetName == 'Net-(C18-Pad2)' || B.NetName == 'Net-(C20-Pad1)' || B.NetName == 'Net-(C21-Pad1)' || B.NetName == 'Net-(C22-Pad1)' || B.NetName == 'Net-(C29-Pad2)' || B.NetName == 'Net-(C33-Pad2)' || B.NetName == 'Net-(C47-Pad2)' || B.NetName == 'Net-(C49-Pad1)' || B.NetName == 'Net-(C55-Pad1)' || B.NetName == 'Net-(C9-Pad2)' || B.NetName == 'Net-(D3-A)' || B.NetName == 'Net-(D3-K)' || B.NetName == 'Net-(D4-A)' || B.NetName == 'Net-(D4-K)' || B.NetName == 'Net-(J2-In)' || B.NetName == 'Net-(Q1-D)' || B.NetName == 'Net-(Q1-G)' || B.NetName == 'Net-(U3-TX)' || B.NetName == 'Net-(U7-OUT)')")
+	(constraint clearance (min 0.45mm)))

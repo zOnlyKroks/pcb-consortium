@@ -4,13 +4,20 @@ Real-time ECG data acquisition and visualization using ADS1293CISQ and ESP32.
 
 ## Hardware Setup
 
-### Connections
-- **SCLK** (ESP32 Pin 11) → ADS1293 SCLK
-- **MISO** (ESP32 Pin 13) → ADS1293 SDO
-- **MOSI** (ESP32 Pin 12) → ADS1293 SDI
-- **CSB** (ESP32 Pin 10) → ADS1293 CSB
-- **3.3V** → ADS1293 VDD
-- **GND** → ADS1293 GND
+### Connections (pin 1 = square pad)
+
+| Header | Pin | Signal | ESP32-S3 |
+|---|---|---|---|
+| J6 | 1 | VIn | 3V3 (**3.3 V only**: VDD and VDDIO are tied together on the board) |
+| J6 | 2 | GND | GND |
+| J2 | 1 | SDO | GPIO13 (MISO) |
+| J2 | 2 | SDI | GPIO12 (MOSI) |
+| J2 | 3 | SCLK | GPIO11 |
+| J2 | 4 | ADS1293 CSB | GPIO10 |
+| J2 | 5 | Flash CS# | **3V3** (no pull-up on the board; if it floats, the flash fights on SDO) |
+| J7 | 1 | DRDYB | GPIO4 |
+| J7 | 2 | ALARMB | GPIO5 (optional) |
+| J7 | 3 | SYNCB | not connected |
 
 ### SPI Configuration
 - **Mode**: SPI_MODE0 (CPOL=0, CPHA=0)
@@ -19,24 +26,35 @@ Real-time ECG data acquisition and visualization using ADS1293CISQ and ESP32.
 
 ## Software Setup
 
-### 1. Arduino Firmware
+### Project layout (PlatformIO)
 
-Upload `ekg/ekg.ino` to your ESP32:
-1. Open in Arduino IDE
-2. Select ESP32 board
-3. Select correct COM port
-4. Upload
+```
+ekg/
+  platformio.ini     ESP32-S3 (esp32-s3-devkitc-1), Arduino core
+  src/main.cpp       firmware
+  tools/             Python viewer + logger (requirements.txt)
+```
+
+### 1. Firmware (PlatformIO)
+
+Open the `ekg` folder in VS Code with the PlatformIO extension, or from a shell in `ekg/`:
+```bash
+pio run -t upload
+pio device monitor
+```
+Serial goes out the DevKitC's UART ("COM") USB port. If you use the native "USB" port,
+uncomment the `build_flags` in `platformio.ini`.
 
 ### 2. Windows ECG Viewer
 
-Install Python dependencies:
+Install Python dependencies (use the same interpreter you run the viewer with):
 ```bash
-pip install -r requirements.txt
+python3 -m pip install -r tools/requirements.txt
 ```
 
 Run the viewer:
 ```bash
-python ekg_viewer.py
+python3 tools/ekg_viewer.py
 ```
 
 The application will:
@@ -45,69 +63,42 @@ The application will:
 - Display real-time ECG waveform
 - Show statistics (sample rate, min/max values)
 
-## Features
+## Firmware behaviour (src/main.cpp)
 
-### Arduino Firmware
-- ✅ SPI communication with ADS1293
-- ✅ Rev 1 chip detection
-- ✅ Channel configuration (CH1: IN2-IN1, CH2: IN3-IN1)
-- ✅ 24-bit ECG data acquisition
-- ✅ CSV streaming over serial (timestamp,value)
+- CH1 = Lead I (IN2-IN1), CH2 = Lead II (IN3-IN1), common mode = avg(IN1..IN3)
+- Right-leg drive ON by default, output to **IN5 = electrode 5 (J8 sleeve)**, which goes on the right lower belly.
+  RLD on IN4 never referenced the body on this board, even though the copper path has continuity.
+  Key `e` switches between IN4 and IN5. See `docs/electrode_pinout.png`.
+  Needs C6 = 1.5 nF; with the originally assembled 47 pF the RLD loop is unstable.
+- R2 = 5, R3 = 16 -> 320 SPS, 65 Hz bandwidth, ADCMAX = 0xC35000
+- Samples are read on each DRDYB falling edge (GPIO4), CH1 + CH2 in one burst
+- 0.5 Hz high-pass + 50 Hz notch on the mV columns (raw code column is untouched)
+- Status line every 2 s: sample rate, Lead I p-p, ERROR_STATUS flags
+  (CMOR = common mode out of range, RLDRAIL = RLD amp at a rail, CH1ERR/CH2ERR = out of range)
+- Re-initializes automatically if DRDYB stops or CONFIG no longer reads 0x01
 
-### Windows Viewer
-- ✅ Real-time waveform display
-- ✅ Auto-scaling Y-axis
-- ✅ Rolling window (last 1000 samples)
-- ✅ Sample rate calculation
-- ✅ Min/Max tracking
-- ✅ 20 FPS refresh rate
+Serial commands (single character, also forwarded from the viewer window):
+`r` toggle RLD, `n` toggle 50 Hz notch, `s` status now, `h` help.
 
 ## Data Format
 
-Serial output format:
+921600 baud, one line per sample:
 ```
-timestamp_ms,ecg_value
-1234,6075041
-1239,6047951
-1244,6532032
+t_ms,code_ch1,leadI_mV,leadII_mV
+41237,6400153,0.0123,-0.0441
 ```
 
-Where:
-- `timestamp_ms`: Milliseconds since ESP32 boot
-- `ecg_value`: 24-bit signed integer (-8388608 to 8388607)
+- `code_ch1`: raw CH1 code, **offset binary** (0 V differential = ADCMAX/2 = 6,400,000), not two's complement
+- `leadI_mV` / `leadII_mV`: input-referred mV after filtering
+- Conversion (datasheet eq. 13): `mV = (code / 0xC35000 - 0.5) * 2 * 2400 / 3.5`  (+-686 mV full scale, +-400 mV usable input range)
+- Lines starting with `#` are status messages
 
 ## Troubleshooting
 
-### No data displayed
-- Check COM port selection
-- Verify ESP32 is connected and programmed
-- Check serial monitor (115200 baud) for error messages
-
-### Noisy data
-- Check power supply (stable 3.3V)
-- Verify proper grounding
-- Check electrode connections
-- Consider adding RLD (Right Leg Drive) connection
-
-### SPI Communication Issues
-- Verify SPI_MODE0 is used
-- Check CSB is active LOW
-- Measure 3.3V on ADS1293 VDD pins
-- Verify all SPI signals with logic analyzer
-
-## Technical Details
-
-### ADS1293 Configuration
-- **Input**: Differential (IN2-IN1 for CH1)
-- **Sample Rate**: Configured via R2/R3 decimation
-- **Common-Mode Detection**: Enabled on IN1, IN2, IN3
-- **RLD**: Connected internally to IN4
-- **Oscillator**: External crystal mode
-
-### Performance
-- **Resolution**: 24-bit
-- **Typical Sample Rate**: ~200 Hz (configurable)
-- **Serial Baud**: 115200
+- `REVID` reads 0x00/0xFF: check J2.1-J2.4, and that J2.5 (flash CS#) is tied to 3V3
+- "no DRDYB edges": check J7.1 -> GPIO4
+- `CMOR` / clipping: the body is not referenced. Attach the RL electrode (J1 sleeve) and keep RLD on
+- Lots of 50 Hz: run the laptop on battery, keep lead wires together, check RL electrode contact
 
 ## License
 

@@ -1,0 +1,294 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-04T14:14:39",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.6",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/3e9a41d2-6b7c-4f08-8a15-2d4c9b7e5f60",
+            "violations": []
+        },
+        {
+            "path": "/POWER/",
+            "uuid_path": "/3e9a41d2-6b7c-4f08-8a15-2d4c9b7e5f60/6a1f0c10-0000-4000-8000-000000000001",
+            "violations": [
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR013 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 1.7272,
+                                "y": 0.4318
+                            },
+                            "uuid": "cac1ef28-059e-4907-883e-6c8053abfcd2"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR019 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 2.7432,
+                                "y": 1.2319
+                            },
+                            "uuid": "f760a1d3-ca46-4439-ae86-8b23c7d1f34c"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                }
+            ]
+        },
+        {
+            "path": "/ESP32/",
+            "uuid_path": "/3e9a41d2-6b7c-4f08-8a15-2d4c9b7e5f60/6a1f0c10-0000-4000-8000-000000000002",
+            "violations": []
+        },
+        {
+            "path": "/DSP/",
+            "uuid_path": "/3e9a41d2-6b7c-4f08-8a15-2d4c9b7e5f60/6a1f0c10-0000-4000-8000-000000000003",
+            "violations": [
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol C19 Pin 1 [Passive, Line]",
+                            "pos": {
+                                "x": 1.4478,
+                                "y": 0.5461
+                            },
+                            "uuid": "439da039-38e9-466e-9c04-9328709c8d63"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                }
+            ]
+        },
+        {
+            "path": "/AUDIO/",
+            "uuid_path": "/3e9a41d2-6b7c-4f08-8a15-2d4c9b7e5f60/6a1f0c10-0000-4000-8000-000000000004",
+            "violations": [
+                {
+                    "description": "Pins vom Typ Unspecified und Unspecified sind verbunden",
+                    "items": [
+                        {
+                            "description": "Symbol J8 Pin 2 [2, Unspecified, Line]",
+                            "pos": {
+                                "x": 0.3302,
+                                "y": 0.7493
+                            },
+                            "uuid": "961a58b0-e50e-4067-80e8-432fd5b18bbd"
+                        },
+                        {
+                            "description": "Symbol J8 Pin 3 [3, Unspecified, Line]",
+                            "pos": {
+                                "x": 0.3302,
+                                "y": 0.7747
+                            },
+                            "uuid": "1b91afcf-4495-4682-a789-eec7f2696853"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins vom Typ Unspecified und Power input sind verbunden",
+                    "items": [
+                        {
+                            "description": "Symbol J8 Pin 3 [3, Unspecified, Line]",
+                            "pos": {
+                                "x": 0.3302,
+                                "y": 0.7747
+                            },
+                            "uuid": "1b91afcf-4495-4682-a789-eec7f2696853"
+                        },
+                        {
+                            "description": "Symbol #PWR901 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 0.3556,
+                                "y": 0.7747
+                            },
+                            "uuid": "7158e258-6d43-45d6-a95f-b01bee9367f5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins vom Typ Unspecified und Passive sind verbunden",
+                    "items": [
+                        {
+                            "description": "Symbol J8 Pin 4 [4, Unspecified, Line]",
+                            "pos": {
+                                "x": 0.3302,
+                                "y": 0.8001
+                            },
+                            "uuid": "a5003c8a-79b9-435c-b9af-e80f58277645"
+                        },
+                        {
+                            "description": "Symbol C73 Pin 1 [Passive, Line]",
+                            "pos": {
+                                "x": 0.4064,
+                                "y": 0.3175
+                            },
+                            "uuid": "cfef6f00-1941-44c8-8fc2-bc32cafc1267"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins vom Typ Unspecified und Passive sind verbunden",
+                    "items": [
+                        {
+                            "description": "Symbol J8 Pin 6 [6, Unspecified, Line]",
+                            "pos": {
+                                "x": 0.3302,
+                                "y": 0.8509
+                            },
+                            "uuid": "a9f8a6a4-f053-42f8-9e1b-a1b41d570d91"
+                        },
+                        {
+                            "description": "Symbol C38 Pin 1 [Passive, Line]",
+                            "pos": {
+                                "x": 0.4064,
+                                "y": 0.762
+                            },
+                            "uuid": "e416d784-1bbc-4f29-9054-04cd5c233f70"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins vom Typ Unspecified und Passive sind verbunden",
+                    "items": [
+                        {
+                            "description": "Symbol J9 Pin 6 [6, Unspecified, Line]",
+                            "pos": {
+                                "x": 2.286,
+                                "y": 1.2065
+                            },
+                            "uuid": "bcd15624-75cc-43c7-a60f-36a48a6ecdba"
+                        },
+                        {
+                            "description": "Symbol R22 Pin 1 [Passive, Line]",
+                            "pos": {
+                                "x": 2.0574,
+                                "y": 1.1557
+                            },
+                            "uuid": "4f7fedc4-0508-4a4e-b8d5-4596c7cc95ee"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins vom Typ Unspecified und Passive sind verbunden",
+                    "items": [
+                        {
+                            "description": "Symbol J9 Pin 4 [4, Unspecified, Line]",
+                            "pos": {
+                                "x": 2.286,
+                                "y": 1.2573
+                            },
+                            "uuid": "8f1a1e66-2361-4f51-9182-d1eda5f93085"
+                        },
+                        {
+                            "description": "Symbol R39 Pin 1 [Passive, Line]",
+                            "pos": {
+                                "x": 2.0574,
+                                "y": 1.4605
+                            },
+                            "uuid": "dc75439e-2bdc-4690-ab20-75ecdbb1c67e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins vom Typ Unspecified und Power input sind verbunden",
+                    "items": [
+                        {
+                            "description": "Symbol J9 Pin 3 [3, Unspecified, Line]",
+                            "pos": {
+                                "x": 2.286,
+                                "y": 1.2827
+                            },
+                            "uuid": "a4680fe8-331d-488e-b2b1-b242cdae3217"
+                        },
+                        {
+                            "description": "Symbol #PWR902 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 2.2733,
+                                "y": 1.3081
+                            },
+                            "uuid": "8aa0b5b5-55e5-4377-8069-5be7808a1f63"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins vom Typ Unspecified und Power input sind verbunden",
+                    "items": [
+                        {
+                            "description": "Symbol J9 Pin 2 [2, Unspecified, Line]",
+                            "pos": {
+                                "x": 2.286,
+                                "y": 1.3081
+                            },
+                            "uuid": "88b13b8e-b5f3-4a51-8b4f-2f0e8c7a4f73"
+                        },
+                        {
+                            "description": "Symbol #PWR902 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 2.2733,
+                                "y": 1.3081
+                            },
+                            "uuid": "8aa0b5b5-55e5-4377-8069-5be7808a1f63"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                }
+            ]
+        },
+        {
+            "path": "/UI/",
+            "uuid_path": "/3e9a41d2-6b7c-4f08-8a15-2d4c9b7e5f60/6a1f0c10-0000-4000-8000-000000000005",
+            "violations": []
+        }
+    ],
+    "source": "FXV1.kicad_sch"
+}
