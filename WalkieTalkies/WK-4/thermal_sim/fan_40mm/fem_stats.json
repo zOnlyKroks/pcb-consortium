@@ -1,0 +1,81 @@
+{
+ "solver": "sparta",
+ "nodes": 454425,
+ "tets": 2286700,
+ "nnz": 6230311,
+ "read_s": 0.06099160001031123,
+ "assemble_s": 4.79286129999673,
+ "solve_s": 8.370718499994837,
+ "Tmax_C": 155.00872509184154,
+ "fixed_load_W": 0.0,
+ "backend": "gpu",
+ "analyze_s": 2.156702199979918,
+ "sparta_info": {
+  "n": 454425,
+  "supernodes": 41925,
+  "levels": 27,
+  "front_bytes": 808531464,
+  "max_front": 2979,
+  "large_fronts": 21394,
+  "factor_bytes": 872324928,
+  "upper_bytes": 0,
+  "path": "ldlt",
+  "gpu_bytes": 1845166076,
+  "cpu_bytes": 0
+ },
+ "gpu_solves": [
+  {
+   "verdict": "degraded",
+   "status": "CONVERGED",
+   "corrections": 7,
+   "residual": 9.587788761047336e-11,
+   "est_rel_error": 2.88515289251107e-11,
+   "factor_s": 0.24459924000000002,
+   "equilibrate": false,
+   "warnings": []
+  },
+  {
+   "verdict": "degraded",
+   "status": "STAGNATED (accepted)",
+   "corrections": 11,
+   "residual": 5.201999086866161e-10,
+   "est_rel_error": 1.027489274931481e-12,
+   "factor_s": 0.24428960000000002,
+   "equilibrate": false,
+   "warnings": [
+    "the solve did not reach the requested accuracy: relative residual 3.5e-10 against refinement_rtol 1e-10 (refinement stagnated after 11 corrections). The matrix is probably singular, or too ill-conditi"
+   ]
+  },
+  {
+   "verdict": "degraded",
+   "status": "STAGNATED (accepted)",
+   "corrections": 8,
+   "residual": 9.387623364493535e-10,
+   "est_rel_error": 9.008721545704077e-11,
+   "factor_s": 0.24404392000000003,
+   "equilibrate": false,
+   "warnings": [
+    "the solve did not reach the requested accuracy: relative residual 8.7e-10 against refinement_rtol 1e-10 (refinement stagnated after 8 corrections). The matrix is probably singular, or too ill-conditio"
+   ]
+  },
+  {
+   "verdict": "degraded",
+   "status": "STAGNATED (accepted)",
+   "corrections": 7,
+   "residual": 1.6472270722062868e-10,
+   "est_rel_error": 1.247305931786466e-09,
+   "factor_s": 0.24425668,
+   "equilibrate": false,
+   "warnings": [
+    "the solve did not reach the requested accuracy: relative residual 1.6e-10 against refinement_rtol 1e-10 (refinement stagnated after 7 corrections). The matrix is probably singular, or too ill-conditio"
+   ]
+  }
+ ],
+ "linear_s": [
+  3.4801520999753848,
+  1.3578281000081915,
+  1.1544604999944568,
+  1.0836861999996472
+ ],
+ "write_s": 4.431861399993068
+}

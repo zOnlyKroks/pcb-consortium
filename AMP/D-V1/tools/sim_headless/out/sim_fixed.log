@@ -1,0 +1,319 @@
+Warning: can't find the initialization file spinit.
+******
+** ngspice-46 shared library
+** Creation Date: Apr 14 2026   05:15:29
+******
+Note: gnd in a subcircuit is not set to 0 automatically
+Note: Compatibility modes selected: ps a
+Circuit: KiCad schematic
+Warning: Model issue on line 115 :
+.model xu1.xmn17:tlc55x_nmosd_hv nmos level=3 l=10u w=100u kp=    6.0000 ...
+unrecognized parameter (lambda) - ignored
+Warning: Model issue on line 115 :
+.model xu1.xmn16:tlc55x_nmosd_hv nmos level=3 l=10u w=100u kp=    6.0000 ...
+unrecognized parameter (lambda) - ignored
+Warning: Model issue on line 201 :
+.model xu1.xmp16:tlc55x_pmosd_hv pmos level=3 l=10u w=100u kp=    3.0000 ...
+unrecognized parameter (lambda) - ignored
+Reducing trtol to 1 for xspice 'A' devices
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+Using SPARSE 1.3 as Direct Linear Solver
+Note: Starting dynamic gmin stepping
+Warning: Dynamic gmin stepping failed
+Note: Starting true gmin stepping
+Warning: True gmin stepping failed
+Note: Starting source stepping
+Warning: source stepping failed
+Note: Transient op started
+Note: Transient op finished successfully
+Initial Transient Solution
+--------------------------
+Node                                   Voltage
+----                                   -------
++24v                                        28
++5v                                          5
++12v                                        12
+/in_l                                        0
+net-_d1-k_                             1.92433
+xu1.resi                                     5
+xu1.trgi                               1.92763
+xu1.thri                               1.92501
+xu1.conti                              1.80309
+/carrier/cont                          1.77345
+xu1.qff                              0.0381272
+xu1.gout                               4.99999
+xu1.trgo                            0.00312357
+xu1.xmn3.10                               0.14
+xu1.23                                0.183347
+xu1.thrs                               1.37856
+xu1.xmn5.10                               0.14
+xu1.25                                0.148727
+xu1.reso                           0.000575266
+xu1.15                               0.0354353
+xu1.xmp9.10                               4.15
+xu1.xmp6.10                               4.15
+xu1.trgs                               1.56641
+xu1.xmp5.10                               4.15
+xu1.thro                                3.6273
+xu1.xmp1.10                               4.86
+xu1.29                                 4.85979
+xu1.xib.gb_int1                    3.54304e-08
+xu1.xrsff.xu1.out_vmeas_0                    1
+xu1.xrsff.xu1.eout_int1                      1
+xu1.30                                       1
+xu1.xrsff.xu2.out_vmeas_2            0.0381272
+xu1.xrsff.xu2.eout_int1              0.0381272
+xu1.xrsff.xu2.1                       0.240964
+xu1.xrsff.xu2.e1_int1                 0.240964
+net-_d1-a_                           0.0355948
+net-_u1-out_                         0.0453017
+xu1.trgc                              0.901627
+xu1.32                                0.450812
+xu1.33                                 1.35236
+xu1.34                                 3.40155
+/en                                    2.41013
+/vbias                                 1.45335
+net-_u2--_                             2.82929
+xu2.on                                       1
+xu2.x                               -0.0149992
+xu2.mid                                    2.5
+/tri                                -0.0351268
+net-_c4-pad2_                          1.17578
+/channel_l/sw_a                    0.000305091
+net-_d101-k_                           11.1822
+net-_u104-in_                      0.000226955
+xu104.rdti                                   3
+net-_u104-rdt_                          2.9703
+xu104.rk                                    10
+xu104.dtn                                 82.8
+xu104.ind                                    0
+xu104.inq                          8.30783e-46
+xu104.end                                    1
+xu104.enq                                    1
+xu104.vud                                    1
+xu104.vuq                                    1
+xu104.bud                                    1
+xu104.buq                                    1
+xu104.hc                           8.30783e-46
+xu104.lc                                     1
+xu104.hd                              0.018127
+xu104.hs1                          4.25583e-09
+xu104.ld                              0.981873
+xu104.ls1                                    1
+xu104.th                           2.58397e-11
+xu104.tl                               1.27446
+xu104.gh                                     0
+xu104.gl                              0.999983
+net-_u104-ho_                        0.0132111
+net-_u104-lo_                          11.3426
+net-_q101-g_                         0.0741865
+net-_q102-g_                            10.038
+net-_c108-pad2_                        1.57677
+/channel_l/vref                        1.45327
+net-_u102-+_                           2.41663
+xu101.xa.x                             1.45435
+xu101.xa.mid                               2.5
+net-_u101b--_                          1.45225
+xu101.xb.x                             1.67195
+xu101.xb.mid                               2.5
+net-_c103-pad2_                        1.67362
+net-_u102-out_                      -0.0139614
+xu103.xa.d                                   0
+xu103.xa.y                         1.53984e-16
+xu103.xa.s                         4.53979e-05
+xu103.xb.d                                   1
+xu103.xb.y                                   1
+xu103.xb.s                            0.999955
+net-_u105-in_                          4.99902
+net-_c104-pad1_                         1.6785
+net-_u102--_                           3.01463
+q103_d                                      28
+/channel_l/sw_b                        27.9873
+xq103.s                                27.9874
+net-_q103-g_                           37.7218
+xq103.g                                37.7217
+xq103.d                                27.9998
+q104_d                                 27.9873
+xq104.s                           -2.41662e-07
+net-_q104-g_                         0.0909669
+xq104.g                              0.0909745
+xq104.d                                27.9873
+/channel_l/out_b                       20.5289
+net-_c118-pad1_                        15.2278
+q102_d                             0.000305091
+xq102.s                            4.89883e-06
+xq102.g                                10.0378
+xq102.d                            0.000303441
+/channel_l/out_a                       13.1359
+q101_d                                      28
+xq101.s                            0.000304895
+xq101.g                              0.0741926
+xq101.d                                     28
+net-_u105-ho_                          38.9664
+net-_u105-lo_                        0.0158906
+xu105.rdti                                   3
+net-_u105-rdt_                          2.9703
+xu105.rk                                    10
+xu105.dtn                                 82.8
+xu105.ind                                    1
+xu105.inq                                    1
+xu105.end                                    1
+xu105.enq                                    1
+xu105.vud                                    1
+xu105.vuq                                    1
+xu105.bud                                    1
+net-_d102-k_                           39.5933
+xu105.buq                                    1
+xu105.hc                                     1
+xu105.lc                             1.001e-09
+xu105.hd                              0.982076
+xu105.hs1                                    1
+xu105.ld                             0.0179235
+xu105.ls1                          4.22133e-09
+xu105.th                               1.27474
+xu105.tl                           2.56295e-11
+xu105.gh                              0.999983
+xu105.gl                                     0
+net-_c105-pad2_                        1.37497
+xu102.on                                     1
+xu102.x                                -0.0148
+xu102.mid                                  2.5
+net-_c102-pad2_                        1.31628
+net-_c102-pad1_                      0.0169959
+net-_c114-pad1_                        10.1444
+hctl                                         1
+b.xu102.bmid#branch               -5.26109e-06
+b.xu102.bon#branch                           0
+b.xu105.blo#branch                           0
+b.xu105.bho#branch                           0
+b.xu105.bls#branch                           0
+b.xu105.bhs#branch                           0
+b.xu105.blc#branch                 1.79235e-05
+b.xu105.bhc#branch                -1.79235e-05
+b.xu105.bbu#branch                      -1e-12
+b.xu105.bvu#branch                      -1e-12
+b.xu105.ben#branch                      -1e-12
+b.xu105.bin#branch                      -1e-12
+b.xu105.bdt#branch                           0
+b.xu105.brk#branch                           0
+b.xu105.brdt#branch                -0.00029703
+b.xu103.xb.bs#branch                         0
+b.xu103.xb.bdec#branch                  -1e-12
+b.xu103.xa.bs#branch                         0
+b.xu103.xa.bdec#branch             1.53984e-19
+b.xu101.xb.bmid#branch             -1.7251e-07
+b.xu101.xa.bmid#branch            -2.17843e-07
+b.xu104.blo#branch                           0
+b.xu104.bho#branch                           0
+b.xu104.bls#branch                           0
+b.xu104.bhs#branch                           0
+b.xu104.blc#branch                 -1.8127e-05
+b.xu104.bhc#branch                  1.8127e-05
+b.xu104.bbu#branch                      -1e-12
+b.xu104.bvu#branch                      -1e-12
+b.xu104.ben#branch                      -1e-12
+b.xu104.bin#branch                 8.30783e-49
+b.xu104.bdt#branch                           0
+b.xu104.brk#branch                           0
+b.xu104.brdt#branch                -0.00029703
+b.xu2.bmid#branch                  -5.2615e-06
+b.xu2.bon#branch                             0
+b.xu1.xrsff.xu2.be1#branch                   0
+b.xu1.xrsff.xu2.beout#branch                 0
+v.xu1.xrsff.xu2.v_eout#branch      0.000596383
+b.xu1.xrsff.xu1.beout#branch                 0
+v.xu1.xrsff.xu1.v_eout#branch                0
+b.xu1.xib.bgb#branch                         0
+v.xu1.xmp1.v1#branch               5.47745e-09
+v.xu1.xmn5.v1#branch               6.06278e-08
+v.xu1.xmn3.v1#branch               7.27377e-07
+l101#branch                          0.0522948
+l102#branch                             2.1747
+e.xu1.xrsff.xu2.e1#branch                    0
+e.xu1.xrsff.xu2.eout#branch        0.000596383
+e.xu1.xrsff.xu1.eout#branch                  0
+vhelp#branch                                 0
+vq101#branch                       0.000204614
+vq102#branch                         0.0165008
+vq104#branch                       0.000257767
+vq103#branch                           2.17508
+v.xu1.xmp5.v1#branch               3.58357e-12
+v.xu1.xmp6.v1#branch               5.00126e-12
+v.xu1.xmp9.v1#branch               5.14942e-12
+v4#branch                          3.39919e-06
+v2#branch                            -0.200214
+v3#branch                            -0.023704
+v1#branch                             -2.17529
+ Reference value :  0.00000e+00
+ Reference value :  2.37406e-06
+ Reference value :  4.04453e-06
+ Reference value :  5.73622e-06
+ Reference value :  7.22618e-06
+ Reference value :  9.45810e-06
+ Reference value :  1.12173e-05
+ Reference value :  1.33132e-05
+ Reference value :  1.50797e-05
+ Reference value :  1.66163e-05
+ Reference value :  1.87779e-05
+ Reference value :  2.04869e-05
+ Reference value :  2.26179e-05
+ Reference value :  2.40601e-05
+ Reference value :  2.57349e-05
+ Reference value :  2.78648e-05
+ Reference value :  2.97571e-05
+ Reference value :  3.11695e-05
+ Reference value :  3.32881e-05
+ Reference value :  3.52277e-05
+ Reference value :  3.73065e-05
+ Reference value :  3.90996e-05
+ Reference value :  4.05757e-05
+ Reference value :  4.24896e-05
+ Reference value :  4.39737e-05
+ Reference value :  4.57657e-05
+ Reference value :  4.72379e-05
+ Reference value :  4.92802e-05
+ Reference value :  5.11011e-05
+ Reference value :  5.30016e-05
+ Reference value :  5.45925e-05
+ Reference value :  5.64546e-05
+ Reference value :  5.84069e-05
+No. of Data Rows : 21827
+t1                  =  4.13140e-05
+out of interval
+meas tran t2 when v(net-_u1-out_)=2.5 rise=101 from=40u failed!
+net__u1_out__mx     =  4.67507e+00 at=  5.90656e-05
+net__u1_out__mn     =  -3.81981e-01 at=  4.13120e-05
+net__d1_k__mx       =  2.76070e+00 at=  5.77255e-05
+net__d1_k__mn       =  8.10239e-01 at=  4.13152e-05
+net__d1_a__mx       =  3.33584e+00 at=  5.77255e-05
+net__d1_a__mn       =  -5.88787e-01 at=  5.32682e-05
+_carrier_cont_mx    =  2.00474e+00 at=  6.00000e-05
+_carrier_cont_mn    =  1.93251e+00 at=  4.00015e-05
+_vbias_mx           =  1.93771e+00 at=  5.90667e-05
+_vbias_mn           =  1.81549e+00 at=  4.00015e-05
+_en_mx              =  2.68987e+00 at=  6.00000e-05
+_en_mn              =  2.60096e+00 at=  4.00015e-05
+_tri_mx             =  4.72916e-01 at=  5.99312e-05
+_tri_mn             =  -4.19661e-02 at=  5.77324e-05
+channel_l_sw_a_mx   =  2.81977e+01 at=  4.05245e-05
+channel_l_sw_a_mn   =  -3.50737e-01 at=  5.97221e-05
+channel_l_sw_b_mx   =  2.86907e+01 at=  5.96815e-05
+channel_l_sw_b_mn   =  8.04228e-05 at=  4.00015e-05
+net__u104_in__mx    =  5.00166e+00 at=  5.56452e-05
+net__u104_in__mn    =  1.86982e-04 at=  4.71202e-05
+net__u105_in__mx    =  4.99906e+00 at=  4.71202e-05
+net__u105_in__mn    =  -2.41015e-03 at=  5.56452e-05
+net__d101_k__mx     =  3.93336e+01 at=  4.05245e-05
+net__d101_k__mn     =  1.09692e+01 at=  5.92032e-05
+net__d102_k__mx     =  3.98397e+01 at=  5.96815e-05
+net__d102_k__mn     =  1.11403e+01 at=  4.12581e-05
+net__u102_out__mx   =  3.44301e-02 at=  5.91571e-05
+net__u102_out__mn   =  -1.60747e-02 at=  4.12544e-05
+hannel_l_out_a_mx   =  1.56082e+01 at=  5.94765e-05
+hannel_l_out_a_mn   =  1.30255e+01 at=  4.01630e-05
+hannel_l_out_b_mx   =  1.48177e+01 at=  4.00015e-05
+hannel_l_out_b_mn   =  1.26024e+01 at=  5.94765e-05
+length(time) = 2.182700e+04
+time[length(time)-1] = 6.000000e-05
+ngspice-46 done
+Note: 'quit' asks for resetting or detaching ngspice.dll.

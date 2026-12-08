@@ -1,0 +1,176 @@
+.title KiCad schematic
+.include "C:/Users/finnr/Desktop/pcb-consortium/AMP/D-V1/1N4148W.lib"
+.include "C:/Users/finnr/Desktop/pcb-consortium/AMP/D-V1/BSC066N06NS.lib"
+.include "C:/Users/finnr/Desktop/pcb-consortium/AMP/D-V1/LM5106_TRANS.LIB"
+.include "C:/Users/finnr/Desktop/pcb-consortium/AMP/D-V1/MCP6022_simple.lib"
+.include "C:/Users/finnr/Desktop/pcb-consortium/AMP/D-V1/OPA357_simple.lib"
+.include "C:/Users/finnr/Desktop/pcb-consortium/AMP/D-V1/TLC555_6.LIB"
+.include "C:/Users/finnr/Desktop/pcb-consortium/AMP/D-V1/TLV3502_simple.lib"
+.model __R101 potentiometer( r=10k position=0.5 )
+.model __R119 potentiometer( r=10k position=0.5 )
+V1 +24V GND DC 24 
+V3 +5V GND DC 5 
+V2 +12V GND DC 12 
+V4 /IN_L GND DC 0 SIN( 0 1 10k 0 0 0 ) AC 1  
+V5 /IN_R GND DC 0 SIN( 0 1 10k 0 0 0 ) AC 1  
+C3 Net-_D1-K_ GND 330p
+XU1 Net-_D1-K_ /Carrier/CONT Net-_D1-K_ +5V Net-_U1-OUT_ Net-_D1-A_ +5V GND TLC555_6
+R4 Net-_D1-A_ Net-_D1-K_ 2.2k
+R3 +5V Net-_D1-A_ 1.8k
+D1 Net-_D1-A_ Net-_D1-K_ D1N4148W
+C1 /Carrier/CONT GND 10n
+C2 +5V GND 100n
+C7 /EN GND 4.7n
+D2 /EN +5V D1N4148W
+R9 +5V /EN 10k
+XU2 /TRI GND /VBIAS Net-_U2--_ +5V +5V OPA357_SIMPLE
+R7 +5V /VBIAS 10k
+TP2 __TP2
+TP1 __TP1
+C4 Net-_U1-OUT_ Net-_C4-Pad2_ 100n
+R5 Net-_C4-Pad2_ Net-_U2--_ 820
+C6 /VBIAS GND 100n
+R8 /VBIAS GND 10k
+C5 Net-_U2--_ /TRI 1n
+R6 Net-_U2--_ /TRI 47k
+C112 /Channel_L/SW_A Net-_D101-K_ 220n
+C111 +12V GND 1u
+XU104 +12V Net-_D101-K_ Net-_U104-HO_ /Channel_L/SW_A Net-_U104-RDT_ /EN Net-_U104-IN_ GND Net-_U104-LO_ LM5106_TRANS
+R112 Net-_U104-HO_ Net-_Q101-G_ 10
+R113 Net-_U104-LO_ Net-_Q102-G_ 10
+TP103 __TP103
+R111 Net-_U104-RDT_ GND 10k
+C109 Net-_C108-Pad2_ /Channel_L/VREF 150p
+R110 Net-_C108-Pad2_ /Channel_L/VREF 4.7k
+R109 Net-_U102-+_ /Channel_L/VREF 24k
+XU101 /Channel_L/VREF /Channel_L/VREF /VBIAS GND /Channel_L/VREF Net-_U101B--_ Net-_C103-Pad2_ +5V MCP6022_SIMPLE
+C101 +5V GND 100n
+XU103 /TRI Net-_U102-OUT_ Net-_U102-OUT_ /TRI GND Net-_U105-IN_ Net-_U104-IN_ +5V TLV3502_SIMPLE
+C110 +5V GND 100n
+R104 Net-_C103-Pad2_ Net-_C104-Pad1_ 100
+TP101 __TP101
+R105 Net-_C104-Pad1_ Net-_U102--_ 24k
+C104 Net-_C104-Pad1_ GND 100p
+XQ103 /Channel_L/SW_B /Channel_L/SW_B /Channel_L/SW_B Net-_Q103-G_ +24V BSC066N06NS
+XQ104 GND GND GND Net-_Q104-G_ /Channel_L/SW_B BSC066N06NS
+TP107 __TP107
+L102 /Channel_L/SW_B /Channel_L/OUT_B 22u
+C124 +24V GND 10u
+C126 +24V GND 1u
+C131 +24V GND 100n
+C128 +24V GND 100n
+C117 /Channel_L/OUT_B GND 470n
+R118 /Channel_L/OUT_B Net-_C118-Pad1_ 6.8
+C118 Net-_C118-Pad1_ GND 470n
+TP108 __TP108
+TP105 __TP105
+C127 +24V GND 100n
+C129 +24V GND 100n
+D101 +12V Net-_D101-K_ D1N4148W
+C125 +24V GND 1u
+C123 +24V GND 10u
+XQ102 GND GND GND Net-_Q102-G_ /Channel_L/SW_A BSC066N06NS
+L101 /Channel_L/SW_A /Channel_L/OUT_A 22u
+XQ101 /Channel_L/SW_A /Channel_L/SW_A /Channel_L/SW_A Net-_Q101-G_ +24V BSC066N06NS
+C119 +24V GND 470u
+C121 +24V GND 10u
+R116 Net-_U105-HO_ Net-_Q103-G_ 10
+R117 Net-_U105-LO_ Net-_Q104-G_ 10
+XU105 +12V Net-_D102-K_ Net-_U105-HO_ /Channel_L/SW_B Net-_U105-RDT_ /EN Net-_U105-IN_ GND Net-_U105-LO_ LM5106_TRANS
+TP104 __TP104
+C115 +12V GND 1u
+D102 +12V Net-_D102-K_ D1N4148W
+C116 /Channel_L/SW_B Net-_D102-K_ 220n
+R115 Net-_U105-RDT_ GND 10k
+C105 Net-_U102--_ Net-_C105-Pad2_ 150p
+R107 /Channel_L/VREF Net-_C105-Pad2_ 4.7k
+C106 Net-_C105-Pad2_ Net-_U102-OUT_ 150p
+C108 Net-_U102-+_ Net-_C108-Pad2_ 150p
+R108 /Channel_L/SW_A Net-_U102-+_ 200k
+R106 /Channel_L/SW_B Net-_U102--_ 200k
+XU102 Net-_U102-OUT_ GND Net-_U102-+_ Net-_U102--_ +5V +5V OPA357_SIMPLE
+TP102 __TP102
+C107 +5V GND 100n
+R103 Net-_U101B--_ Net-_C103-Pad2_ 39k
+C103 Net-_U101B--_ Net-_C103-Pad2_ 47p
+R102 Net-_C102-Pad2_ Net-_U101B--_ 20k
+AR101 /IN_L Net-_C102-Pad1_ GND __R101
+C102 Net-_C102-Pad1_ Net-_C102-Pad2_ 22n
+C122 +24V GND 10u
+C120 +24V GND 470u
+Rload101 /Channel_L/OUT_A /Channel_L/OUT_B 8
+C113 /Channel_L/OUT_A GND 470n
+TP106 __TP106
+C114 Net-_C114-Pad1_ GND 470n
+R114 /Channel_L/OUT_A Net-_C114-Pad1_ 6.8
+C143 /Channel_R/SW_A Net-_D103-K_ 220n
+C141 +12V GND 1u
+XU109 +12V Net-_D103-K_ Net-_U109-HO_ /Channel_R/SW_A Net-_U109-RDT_ /EN Net-_U109-IN_ GND Net-_U109-LO_ LM5106_TRANS
+R131 Net-_U109-HO_ Net-_Q105-G_ 10
+R132 Net-_U109-LO_ Net-_Q106-G_ 10
+TP111 __TP111
+R129 Net-_U109-RDT_ GND 10k
+C138 Net-_C136-Pad2_ /Channel_R/VREF 150p
+R128 Net-_C136-Pad2_ /Channel_R/VREF 4.7k
+R126 Net-_U108-+_ /Channel_R/VREF 24k
+XU106 /Channel_R/VREF /Channel_R/VREF /VBIAS GND /Channel_R/VREF Net-_U106B--_ Net-_C132-Pad2_ +5V MCP6022_SIMPLE
+C134 +5V GND 100n
+XU107 /TRI Net-_U107A--_ Net-_U107A--_ /TRI GND Net-_U110-IN_ Net-_U109-IN_ +5V TLV3502_SIMPLE
+C135 +5V GND 100n
+R122 Net-_C132-Pad2_ Net-_C133-Pad1_ 100
+TP109 __TP109
+R123 Net-_C133-Pad1_ Net-_U108--_ 24k
+C133 Net-_C133-Pad1_ GND 100p
+XQ107 /Channel_R/SW_B /Channel_R/SW_B /Channel_R/SW_B Net-_Q107-G_ +24V BSC066N06NS
+XQ108 GND GND GND Net-_Q108-G_ /Channel_R/SW_B BSC066N06NS
+TP114 __TP114
+L104 /Channel_R/SW_B /Channel_R/OUT_B 22u
+C155 +24V GND 10u
+C149 +24V GND 1u
+C150 +24V GND 100n
+C156 +24V GND 100n
+C158 /Channel_R/OUT_B GND 470n
+R136 /Channel_R/OUT_B Net-_C160-Pad1_ 6.8
+C160 Net-_C160-Pad1_ GND 470n
+TP115 __TP115
+TP113 __TP113
+C153 +24V GND 100n
+C147 +24V GND 100n
+D103 +12V Net-_D103-K_ D1N4148W
+C146 +24V GND 1u
+C152 +24V GND 10u
+XQ106 GND GND GND Net-_Q106-G_ /Channel_R/SW_A BSC066N06NS
+L103 /Channel_R/SW_A /Channel_R/OUT_A 22u
+XQ105 /Channel_R/SW_A /Channel_R/SW_A /Channel_R/SW_A Net-_Q105-G_ +24V BSC066N06NS
+C151 +24V GND 470u
+C145 +24V GND 10u
+R133 Net-_U110-HO_ Net-_Q107-G_ 10
+R134 Net-_U110-LO_ Net-_Q108-G_ 10
+XU110 +12V Net-_D104-K_ Net-_U110-HO_ /Channel_R/SW_B Net-_U110-RDT_ /EN Net-_U110-IN_ GND Net-_U110-LO_ LM5106_TRANS
+TP112 __TP112
+C142 +12V GND 1u
+D104 +12V Net-_D104-K_ D1N4148W
+C144 /Channel_R/SW_B Net-_D104-K_ 220n
+R130 Net-_U110-RDT_ GND 10k
+C137 Net-_U108--_ Net-_C137-Pad2_ 150p
+R127 /Channel_R/VREF Net-_C137-Pad2_ 4.7k
+C139 Net-_C137-Pad2_ Net-_U107A--_ 150p
+C136 Net-_U108-+_ Net-_C136-Pad2_ 150p
+R125 /Channel_R/SW_A Net-_U108-+_ 200k
+R124 /Channel_R/SW_B Net-_U108--_ 200k
+XU108 Net-_U107A--_ GND Net-_U108-+_ Net-_U108--_ +5V +5V OPA357_SIMPLE
+TP110 __TP110
+C140 +5V GND 100n
+R121 Net-_U106B--_ Net-_C132-Pad2_ 39k
+C132 Net-_U106B--_ Net-_C132-Pad2_ 47p
+R120 Net-_C130-Pad2_ Net-_U106B--_ 20k
+AR119 /IN_R Net-_C130-Pad1_ GND __R119
+C130 Net-_C130-Pad1_ Net-_C130-Pad2_ 22n
+C148 +24V GND 10u
+C154 +24V GND 470u
+Rload102 /Channel_R/OUT_A /Channel_R/OUT_B 8
+C157 /Channel_R/OUT_A GND 470n
+TP116 __TP116
+C159 Net-_C159-Pad1_ GND 470n
+R135 /Channel_R/OUT_A Net-_C159-Pad1_ 6.8
+.end

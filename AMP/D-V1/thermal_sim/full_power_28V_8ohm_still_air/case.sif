@@ -1,0 +1,1866 @@
+Check Keywords Warn
+
+Header
+  Mesh DB "." "mesh"
+End
+
+Simulation
+  Coordinate System = Cartesian
+  Coordinate Scaling = Real 0.001
+  Simulation Type = Steady State
+  Steady State Max Iterations = 1
+  Output Intervals = 1
+  Use Mesh Names = Logical True
+End
+
+Constants
+  Stefan Boltzmann = Real 5.670374e-08
+End
+
+Initial Condition 1
+  Temperature = Real 298.15
+End
+
+Equation 1
+  Active Solvers(1) = 1
+End
+
+Material 1
+  Name = "cu_B_Cu"
+  Heat Conductivity = Real 398
+  Density = Real 1.0
+End
+
+Body 1
+  Name = "cu_B_Cu"
+  Target Bodies(1) = 1
+  Equation = 1
+  Material = 1
+  Initial Condition = 1
+End
+
+Material 2
+  Name = "cu_F_Cu"
+  Heat Conductivity = Real 398
+  Density = Real 1.0
+End
+
+Body 2
+  Name = "cu_F_Cu"
+  Target Bodies(1) = 2
+  Equation = 1
+  Material = 2
+  Initial Condition = 1
+End
+
+Material 3
+  Name = "att_Q101"
+  Heat Conductivity = Real 58
+  Density = Real 1.0
+End
+
+Body 3
+  Name = "att_Q101"
+  Target Bodies(1) = 3
+  Equation = 1
+  Material = 3
+  Initial Condition = 1
+End
+
+Material 4
+  Name = "src_Q101"
+  Heat Conductivity = Real 30
+  Density = Real 1.0
+End
+
+Body 4
+  Name = "src_Q101"
+  Target Bodies(1) = 4
+  Equation = 1
+  Material = 4
+  Initial Condition = 1
+  Body Force = 1
+End
+
+Material 5
+  Name = "att_Q102"
+  Heat Conductivity = Real 58
+  Density = Real 1.0
+End
+
+Body 5
+  Name = "att_Q102"
+  Target Bodies(1) = 5
+  Equation = 1
+  Material = 5
+  Initial Condition = 1
+End
+
+Material 6
+  Name = "src_Q102"
+  Heat Conductivity = Real 30
+  Density = Real 1.0
+End
+
+Body 6
+  Name = "src_Q102"
+  Target Bodies(1) = 6
+  Equation = 1
+  Material = 6
+  Initial Condition = 1
+  Body Force = 2
+End
+
+Material 7
+  Name = "att_Q103"
+  Heat Conductivity = Real 58
+  Density = Real 1.0
+End
+
+Body 7
+  Name = "att_Q103"
+  Target Bodies(1) = 7
+  Equation = 1
+  Material = 7
+  Initial Condition = 1
+End
+
+Material 8
+  Name = "src_Q103"
+  Heat Conductivity = Real 30
+  Density = Real 1.0
+End
+
+Body 8
+  Name = "src_Q103"
+  Target Bodies(1) = 8
+  Equation = 1
+  Material = 8
+  Initial Condition = 1
+  Body Force = 3
+End
+
+Material 9
+  Name = "att_Q104"
+  Heat Conductivity = Real 58
+  Density = Real 1.0
+End
+
+Body 9
+  Name = "att_Q104"
+  Target Bodies(1) = 9
+  Equation = 1
+  Material = 9
+  Initial Condition = 1
+End
+
+Material 10
+  Name = "src_Q104"
+  Heat Conductivity = Real 30
+  Density = Real 1.0
+End
+
+Body 10
+  Name = "src_Q104"
+  Target Bodies(1) = 10
+  Equation = 1
+  Material = 10
+  Initial Condition = 1
+  Body Force = 4
+End
+
+Material 11
+  Name = "att_Q105"
+  Heat Conductivity = Real 58
+  Density = Real 1.0
+End
+
+Body 11
+  Name = "att_Q105"
+  Target Bodies(1) = 11
+  Equation = 1
+  Material = 11
+  Initial Condition = 1
+End
+
+Material 12
+  Name = "src_Q105"
+  Heat Conductivity = Real 30
+  Density = Real 1.0
+End
+
+Body 12
+  Name = "src_Q105"
+  Target Bodies(1) = 12
+  Equation = 1
+  Material = 12
+  Initial Condition = 1
+  Body Force = 5
+End
+
+Material 13
+  Name = "att_Q106"
+  Heat Conductivity = Real 58
+  Density = Real 1.0
+End
+
+Body 13
+  Name = "att_Q106"
+  Target Bodies(1) = 13
+  Equation = 1
+  Material = 13
+  Initial Condition = 1
+End
+
+Material 14
+  Name = "src_Q106"
+  Heat Conductivity = Real 30
+  Density = Real 1.0
+End
+
+Body 14
+  Name = "src_Q106"
+  Target Bodies(1) = 14
+  Equation = 1
+  Material = 14
+  Initial Condition = 1
+  Body Force = 6
+End
+
+Material 15
+  Name = "att_Q107"
+  Heat Conductivity = Real 58
+  Density = Real 1.0
+End
+
+Body 15
+  Name = "att_Q107"
+  Target Bodies(1) = 15
+  Equation = 1
+  Material = 15
+  Initial Condition = 1
+End
+
+Material 16
+  Name = "src_Q107"
+  Heat Conductivity = Real 30
+  Density = Real 1.0
+End
+
+Body 16
+  Name = "src_Q107"
+  Target Bodies(1) = 16
+  Equation = 1
+  Material = 16
+  Initial Condition = 1
+  Body Force = 7
+End
+
+Material 17
+  Name = "att_Q108"
+  Heat Conductivity = Real 58
+  Density = Real 1.0
+End
+
+Body 17
+  Name = "att_Q108"
+  Target Bodies(1) = 17
+  Equation = 1
+  Material = 17
+  Initial Condition = 1
+End
+
+Material 18
+  Name = "src_Q108"
+  Heat Conductivity = Real 30
+  Density = Real 1.0
+End
+
+Body 18
+  Name = "src_Q108"
+  Target Bodies(1) = 18
+  Equation = 1
+  Material = 18
+  Initial Condition = 1
+  Body Force = 8
+End
+
+Material 19
+  Name = "att_L101"
+  Heat Conductivity = Real 58
+  Density = Real 1.0
+End
+
+Body 19
+  Name = "att_L101"
+  Target Bodies(1) = 19
+  Equation = 1
+  Material = 19
+  Initial Condition = 1
+End
+
+Material 20
+  Name = "src_L101"
+  Heat Conductivity = Real 5
+  Density = Real 1.0
+End
+
+Body 20
+  Name = "src_L101"
+  Target Bodies(1) = 20
+  Equation = 1
+  Material = 20
+  Initial Condition = 1
+  Body Force = 9
+End
+
+Material 21
+  Name = "att_L102"
+  Heat Conductivity = Real 58
+  Density = Real 1.0
+End
+
+Body 21
+  Name = "att_L102"
+  Target Bodies(1) = 21
+  Equation = 1
+  Material = 21
+  Initial Condition = 1
+End
+
+Material 22
+  Name = "src_L102"
+  Heat Conductivity = Real 5
+  Density = Real 1.0
+End
+
+Body 22
+  Name = "src_L102"
+  Target Bodies(1) = 22
+  Equation = 1
+  Material = 22
+  Initial Condition = 1
+  Body Force = 10
+End
+
+Material 23
+  Name = "att_L103"
+  Heat Conductivity = Real 58
+  Density = Real 1.0
+End
+
+Body 23
+  Name = "att_L103"
+  Target Bodies(1) = 23
+  Equation = 1
+  Material = 23
+  Initial Condition = 1
+End
+
+Material 24
+  Name = "src_L103"
+  Heat Conductivity = Real 5
+  Density = Real 1.0
+End
+
+Body 24
+  Name = "src_L103"
+  Target Bodies(1) = 24
+  Equation = 1
+  Material = 24
+  Initial Condition = 1
+  Body Force = 11
+End
+
+Material 25
+  Name = "att_L104"
+  Heat Conductivity = Real 58
+  Density = Real 1.0
+End
+
+Body 25
+  Name = "att_L104"
+  Target Bodies(1) = 25
+  Equation = 1
+  Material = 25
+  Initial Condition = 1
+End
+
+Material 26
+  Name = "src_L104"
+  Heat Conductivity = Real 5
+  Density = Real 1.0
+End
+
+Body 26
+  Name = "src_L104"
+  Target Bodies(1) = 26
+  Equation = 1
+  Material = 26
+  Initial Condition = 1
+  Body Force = 12
+End
+
+Material 27
+  Name = "att_U104"
+  Heat Conductivity = Real 58
+  Density = Real 1.0
+End
+
+Body 27
+  Name = "att_U104"
+  Target Bodies(1) = 27
+  Equation = 1
+  Material = 27
+  Initial Condition = 1
+End
+
+Material 28
+  Name = "src_U104"
+  Heat Conductivity = Real 30
+  Density = Real 1.0
+End
+
+Body 28
+  Name = "src_U104"
+  Target Bodies(1) = 28
+  Equation = 1
+  Material = 28
+  Initial Condition = 1
+  Body Force = 13
+End
+
+Material 29
+  Name = "att_U105"
+  Heat Conductivity = Real 58
+  Density = Real 1.0
+End
+
+Body 29
+  Name = "att_U105"
+  Target Bodies(1) = 29
+  Equation = 1
+  Material = 29
+  Initial Condition = 1
+End
+
+Material 30
+  Name = "src_U105"
+  Heat Conductivity = Real 30
+  Density = Real 1.0
+End
+
+Body 30
+  Name = "src_U105"
+  Target Bodies(1) = 30
+  Equation = 1
+  Material = 30
+  Initial Condition = 1
+  Body Force = 14
+End
+
+Material 31
+  Name = "att_U109"
+  Heat Conductivity = Real 58
+  Density = Real 1.0
+End
+
+Body 31
+  Name = "att_U109"
+  Target Bodies(1) = 31
+  Equation = 1
+  Material = 31
+  Initial Condition = 1
+End
+
+Material 32
+  Name = "src_U109"
+  Heat Conductivity = Real 30
+  Density = Real 1.0
+End
+
+Body 32
+  Name = "src_U109"
+  Target Bodies(1) = 32
+  Equation = 1
+  Material = 32
+  Initial Condition = 1
+  Body Force = 15
+End
+
+Material 33
+  Name = "att_U110"
+  Heat Conductivity = Real 58
+  Density = Real 1.0
+End
+
+Body 33
+  Name = "att_U110"
+  Target Bodies(1) = 33
+  Equation = 1
+  Material = 33
+  Initial Condition = 1
+End
+
+Material 34
+  Name = "src_U110"
+  Heat Conductivity = Real 30
+  Density = Real 1.0
+End
+
+Body 34
+  Name = "src_U110"
+  Target Bodies(1) = 34
+  Equation = 1
+  Material = 34
+  Initial Condition = 1
+  Body Force = 16
+End
+
+Material 35
+  Name = "att_R112"
+  Heat Conductivity = Real 58
+  Density = Real 1.0
+End
+
+Body 35
+  Name = "att_R112"
+  Target Bodies(1) = 35
+  Equation = 1
+  Material = 35
+  Initial Condition = 1
+End
+
+Material 36
+  Name = "src_R112"
+  Heat Conductivity = Real 25
+  Density = Real 1.0
+End
+
+Body 36
+  Name = "src_R112"
+  Target Bodies(1) = 36
+  Equation = 1
+  Material = 36
+  Initial Condition = 1
+  Body Force = 17
+End
+
+Material 37
+  Name = "att_R113"
+  Heat Conductivity = Real 58
+  Density = Real 1.0
+End
+
+Body 37
+  Name = "att_R113"
+  Target Bodies(1) = 37
+  Equation = 1
+  Material = 37
+  Initial Condition = 1
+End
+
+Material 38
+  Name = "src_R113"
+  Heat Conductivity = Real 25
+  Density = Real 1.0
+End
+
+Body 38
+  Name = "src_R113"
+  Target Bodies(1) = 38
+  Equation = 1
+  Material = 38
+  Initial Condition = 1
+  Body Force = 18
+End
+
+Material 39
+  Name = "att_R116"
+  Heat Conductivity = Real 58
+  Density = Real 1.0
+End
+
+Body 39
+  Name = "att_R116"
+  Target Bodies(1) = 39
+  Equation = 1
+  Material = 39
+  Initial Condition = 1
+End
+
+Material 40
+  Name = "src_R116"
+  Heat Conductivity = Real 25
+  Density = Real 1.0
+End
+
+Body 40
+  Name = "src_R116"
+  Target Bodies(1) = 40
+  Equation = 1
+  Material = 40
+  Initial Condition = 1
+  Body Force = 19
+End
+
+Material 41
+  Name = "att_R117"
+  Heat Conductivity = Real 58
+  Density = Real 1.0
+End
+
+Body 41
+  Name = "att_R117"
+  Target Bodies(1) = 41
+  Equation = 1
+  Material = 41
+  Initial Condition = 1
+End
+
+Material 42
+  Name = "src_R117"
+  Heat Conductivity = Real 25
+  Density = Real 1.0
+End
+
+Body 42
+  Name = "src_R117"
+  Target Bodies(1) = 42
+  Equation = 1
+  Material = 42
+  Initial Condition = 1
+  Body Force = 20
+End
+
+Material 43
+  Name = "att_R131"
+  Heat Conductivity = Real 58
+  Density = Real 1.0
+End
+
+Body 43
+  Name = "att_R131"
+  Target Bodies(1) = 43
+  Equation = 1
+  Material = 43
+  Initial Condition = 1
+End
+
+Material 44
+  Name = "src_R131"
+  Heat Conductivity = Real 25
+  Density = Real 1.0
+End
+
+Body 44
+  Name = "src_R131"
+  Target Bodies(1) = 44
+  Equation = 1
+  Material = 44
+  Initial Condition = 1
+  Body Force = 21
+End
+
+Material 45
+  Name = "att_R132"
+  Heat Conductivity = Real 58
+  Density = Real 1.0
+End
+
+Body 45
+  Name = "att_R132"
+  Target Bodies(1) = 45
+  Equation = 1
+  Material = 45
+  Initial Condition = 1
+End
+
+Material 46
+  Name = "src_R132"
+  Heat Conductivity = Real 25
+  Density = Real 1.0
+End
+
+Body 46
+  Name = "src_R132"
+  Target Bodies(1) = 46
+  Equation = 1
+  Material = 46
+  Initial Condition = 1
+  Body Force = 22
+End
+
+Material 47
+  Name = "att_R133"
+  Heat Conductivity = Real 58
+  Density = Real 1.0
+End
+
+Body 47
+  Name = "att_R133"
+  Target Bodies(1) = 47
+  Equation = 1
+  Material = 47
+  Initial Condition = 1
+End
+
+Material 48
+  Name = "src_R133"
+  Heat Conductivity = Real 25
+  Density = Real 1.0
+End
+
+Body 48
+  Name = "src_R133"
+  Target Bodies(1) = 48
+  Equation = 1
+  Material = 48
+  Initial Condition = 1
+  Body Force = 23
+End
+
+Material 49
+  Name = "att_R134"
+  Heat Conductivity = Real 58
+  Density = Real 1.0
+End
+
+Body 49
+  Name = "att_R134"
+  Target Bodies(1) = 49
+  Equation = 1
+  Material = 49
+  Initial Condition = 1
+End
+
+Material 50
+  Name = "src_R134"
+  Heat Conductivity = Real 25
+  Density = Real 1.0
+End
+
+Body 50
+  Name = "src_R134"
+  Target Bodies(1) = 50
+  Equation = 1
+  Material = 50
+  Initial Condition = 1
+  Body Force = 24
+End
+
+Material 51
+  Name = "att_U5"
+  Heat Conductivity = Real 58
+  Density = Real 1.0
+End
+
+Body 51
+  Name = "att_U5"
+  Target Bodies(1) = 51
+  Equation = 1
+  Material = 51
+  Initial Condition = 1
+End
+
+Material 52
+  Name = "src_U5"
+  Heat Conductivity = Real 30
+  Density = Real 1.0
+End
+
+Body 52
+  Name = "src_U5"
+  Target Bodies(1) = 52
+  Equation = 1
+  Material = 52
+  Initial Condition = 1
+  Body Force = 25
+End
+
+Material 53
+  Name = "att_U4"
+  Heat Conductivity = Real 58
+  Density = Real 1.0
+End
+
+Body 53
+  Name = "att_U4"
+  Target Bodies(1) = 53
+  Equation = 1
+  Material = 53
+  Initial Condition = 1
+End
+
+Material 54
+  Name = "src_U4"
+  Heat Conductivity = Real 20
+  Density = Real 1.0
+End
+
+Body 54
+  Name = "src_U4"
+  Target Bodies(1) = 54
+  Equation = 1
+  Material = 54
+  Initial Condition = 1
+  Body Force = 26
+End
+
+Material 55
+  Name = "att_L2"
+  Heat Conductivity = Real 58
+  Density = Real 1.0
+End
+
+Body 55
+  Name = "att_L2"
+  Target Bodies(1) = 55
+  Equation = 1
+  Material = 55
+  Initial Condition = 1
+End
+
+Material 56
+  Name = "src_L2"
+  Heat Conductivity = Real 5
+  Density = Real 1.0
+End
+
+Body 56
+  Name = "src_L2"
+  Target Bodies(1) = 56
+  Equation = 1
+  Material = 56
+  Initial Condition = 1
+  Body Force = 27
+End
+
+Material 57
+  Name = "att_Q1"
+  Heat Conductivity = Real 58
+  Density = Real 1.0
+End
+
+Body 57
+  Name = "att_Q1"
+  Target Bodies(1) = 57
+  Equation = 1
+  Material = 57
+  Initial Condition = 1
+End
+
+Material 58
+  Name = "src_Q1"
+  Heat Conductivity = Real 30
+  Density = Real 1.0
+End
+
+Body 58
+  Name = "src_Q1"
+  Target Bodies(1) = 58
+  Equation = 1
+  Material = 58
+  Initial Condition = 1
+  Body Force = 28
+End
+
+Material 59
+  Name = "diel_dielectric_3"
+  Heat Conductivity = Real 0.3
+  Density = Real 1.0
+End
+
+Body 59
+  Name = "diel_dielectric_3"
+  Target Bodies(1) = 59
+  Equation = 1
+  Material = 59
+  Initial Condition = 1
+End
+
+Material 60
+  Name = "via_1"
+  Heat Conductivity = Real 122.462
+  Density = Real 1.0
+End
+
+Body 60
+  Name = "via_1"
+  Target Bodies(1) = 60
+  Equation = 1
+  Material = 60
+  Initial Condition = 1
+End
+
+Material 61
+  Name = "via_2"
+  Heat Conductivity = Real 122.451
+  Density = Real 1.0
+End
+
+Body 61
+  Name = "via_2"
+  Target Bodies(1) = 61
+  Equation = 1
+  Material = 61
+  Initial Condition = 1
+End
+
+Material 62
+  Name = "cu_In2_Cu"
+  Heat Conductivity = Real 398
+  Density = Real 1.0
+End
+
+Body 62
+  Name = "cu_In2_Cu"
+  Target Bodies(1) = 62
+  Equation = 1
+  Material = 62
+  Initial Condition = 1
+End
+
+Material 63
+  Name = "via_3"
+  Heat Conductivity = Real 66.6947
+  Density = Real 1.0
+End
+
+Body 63
+  Name = "via_3"
+  Target Bodies(1) = 63
+  Equation = 1
+  Material = 63
+  Initial Condition = 1
+End
+
+Material 64
+  Name = "via_4"
+  Heat Conductivity = Real 41.8014
+  Density = Real 1.0
+End
+
+Body 64
+  Name = "via_4"
+  Target Bodies(1) = 64
+  Equation = 1
+  Material = 64
+  Initial Condition = 1
+End
+
+Material 65
+  Name = "via_5"
+  Heat Conductivity = Real 38.5293
+  Density = Real 1.0
+End
+
+Body 65
+  Name = "via_5"
+  Target Bodies(1) = 65
+  Equation = 1
+  Material = 65
+  Initial Condition = 1
+End
+
+Material 66
+  Name = "via_6"
+  Heat Conductivity = Real 32.9055
+  Density = Real 1.0
+End
+
+Body 66
+  Name = "via_6"
+  Target Bodies(1) = 66
+  Equation = 1
+  Material = 66
+  Initial Condition = 1
+End
+
+Material 67
+  Name = "via_7"
+  Heat Conductivity = Real 23.2695
+  Density = Real 1.0
+End
+
+Body 67
+  Name = "via_7"
+  Target Bodies(1) = 67
+  Equation = 1
+  Material = 67
+  Initial Condition = 1
+End
+
+Material 68
+  Name = "diel_dielectric_2"
+  Heat Conductivity = Real 0.3
+  Density = Real 1.0
+End
+
+Body 68
+  Name = "diel_dielectric_2"
+  Target Bodies(1) = 68
+  Equation = 1
+  Material = 68
+  Initial Condition = 1
+End
+
+Material 69
+  Name = "cu_In1_Cu"
+  Heat Conductivity = Real 398
+  Density = Real 1.0
+End
+
+Body 69
+  Name = "cu_In1_Cu"
+  Target Bodies(1) = 69
+  Equation = 1
+  Material = 69
+  Initial Condition = 1
+End
+
+Material 70
+  Name = "diel_dielectric_1"
+  Heat Conductivity = Real 0.3
+  Density = Real 1.0
+End
+
+Body 70
+  Name = "diel_dielectric_1"
+  Target Bodies(1) = 70
+  Equation = 1
+  Material = 70
+  Initial Condition = 1
+End
+
+Body Force 1
+  Name = "heat_src_Q101"
+  Heat Source = Real 1.21770610e+07
+End
+
+Body Force 2
+  Name = "heat_src_Q102"
+  Heat Source = Real 1.05315123e+07
+End
+
+Body Force 3
+  Name = "heat_src_Q103"
+  Heat Source = Real 1.21770610e+07
+End
+
+Body Force 4
+  Name = "heat_src_Q104"
+  Heat Source = Real 1.05315123e+07
+End
+
+Body Force 5
+  Name = "heat_src_Q105"
+  Heat Source = Real 1.21770610e+07
+End
+
+Body Force 6
+  Name = "heat_src_Q106"
+  Heat Source = Real 1.05315123e+07
+End
+
+Body Force 7
+  Name = "heat_src_Q107"
+  Heat Source = Real 1.21770610e+07
+End
+
+Body Force 8
+  Name = "heat_src_Q108"
+  Heat Source = Real 1.05315123e+07
+End
+
+Body Force 9
+  Name = "heat_src_L101"
+  Heat Source = Real 1.25570776e+06
+End
+
+Body Force 10
+  Name = "heat_src_L102"
+  Heat Source = Real 1.25570776e+06
+End
+
+Body Force 11
+  Name = "heat_src_L103"
+  Heat Source = Real 1.25570776e+06
+End
+
+Body Force 12
+  Name = "heat_src_L104"
+  Heat Source = Real 1.25570776e+06
+End
+
+Body Force 13
+  Name = "heat_src_U104"
+  Heat Source = Real 3.90625000e+06
+End
+
+Body Force 14
+  Name = "heat_src_U105"
+  Heat Source = Real 3.90625000e+06
+End
+
+Body Force 15
+  Name = "heat_src_U109"
+  Heat Source = Real 3.90625000e+06
+End
+
+Body Force 16
+  Name = "heat_src_U110"
+  Heat Source = Real 3.90625000e+06
+End
+
+Body Force 17
+  Name = "heat_src_R112"
+  Heat Source = Real 4.26136364e+07
+End
+
+Body Force 18
+  Name = "heat_src_R113"
+  Heat Source = Real 4.26136364e+07
+End
+
+Body Force 19
+  Name = "heat_src_R116"
+  Heat Source = Real 4.26136364e+07
+End
+
+Body Force 20
+  Name = "heat_src_R117"
+  Heat Source = Real 4.26136364e+07
+End
+
+Body Force 21
+  Name = "heat_src_R131"
+  Heat Source = Real 4.26136364e+07
+End
+
+Body Force 22
+  Name = "heat_src_R132"
+  Heat Source = Real 4.26136364e+07
+End
+
+Body Force 23
+  Name = "heat_src_R133"
+  Heat Source = Real 4.26136364e+07
+End
+
+Body Force 24
+  Name = "heat_src_R134"
+  Heat Source = Real 4.26136364e+07
+End
+
+Body Force 25
+  Name = "heat_src_U5"
+  Heat Source = Real 1.88801381e+06
+End
+
+Body Force 26
+  Name = "heat_src_U4"
+  Heat Source = Real 3.90189521e+07
+End
+
+Body Force 27
+  Name = "heat_src_L2"
+  Heat Source = Real 1.25000000e+06
+End
+
+Body Force 28
+  Name = "heat_src_Q1"
+  Heat Source = Real 2.69984233e+06
+End
+
+Boundary Condition 1
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 63
+  Heat Transfer Coefficient = Real 7.2770639889629924
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 2
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 15
+  Heat Transfer Coefficient = Real 17.28168202489985
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 3
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 17
+  Heat Transfer Coefficient = Real 16.753689500391296
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 4
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 19
+  Heat Transfer Coefficient = Real 17.240838923185578
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 5
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 21
+  Heat Transfer Coefficient = Real 16.80609563773649
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 6
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 23
+  Heat Transfer Coefficient = Real 17.233384982292936
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 7
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 25
+  Heat Transfer Coefficient = Real 17.10051971336524
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 8
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 27
+  Heat Transfer Coefficient = Real 16.918511950786844
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 9
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 29
+  Heat Transfer Coefficient = Real 16.86450380691549
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 10
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 5
+  Heat Transfer Coefficient = Real 14.637548198701346
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 11
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 7
+  Heat Transfer Coefficient = Real 14.713393238942917
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 12
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 9
+  Heat Transfer Coefficient = Real 14.732315444226119
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 13
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 11
+  Heat Transfer Coefficient = Real 14.604206761152456
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 14
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 49
+  Heat Transfer Coefficient = Real 16.83451763456237
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 15
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 51
+  Heat Transfer Coefficient = Real 16.98676960928591
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 16
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 53
+  Heat Transfer Coefficient = Real 17.7043358235801
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 17
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 55
+  Heat Transfer Coefficient = Real 16.92812432374492
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 18
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 33
+  Heat Transfer Coefficient = Real 21.902471363299117
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 19
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 35
+  Heat Transfer Coefficient = Real 21.602118820191794
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 20
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 37
+  Heat Transfer Coefficient = Real 21.924957307122487
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 21
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 39
+  Heat Transfer Coefficient = Real 21.681162418198163
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 22
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 41
+  Heat Transfer Coefficient = Real 22.435275677248576
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 23
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 43
+  Heat Transfer Coefficient = Real 22.289946449293954
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 24
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 45
+  Heat Transfer Coefficient = Real 22.01814204051986
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 25
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 47
+  Heat Transfer Coefficient = Real 22.041209503037706
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 26
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 59
+  Heat Transfer Coefficient = Real 14.186411335598427
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 27
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 57
+  Heat Transfer Coefficient = Real 19.04625797787675
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 28
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 13
+  Heat Transfer Coefficient = Real 15.77276693710513
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 29
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 31
+  Heat Transfer Coefficient = Real 15.044762980992799
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 30
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 14
+  Heat Transfer Coefficient = Real 39.486851151147214
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 31
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 16
+  Heat Transfer Coefficient = Real 38.8426731964007
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 32
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 18
+  Heat Transfer Coefficient = Real 39.437710921580376
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 33
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 20
+  Heat Transfer Coefficient = Real 38.904892258935256
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 34
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 22
+  Heat Transfer Coefficient = Real 39.434037591365694
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 35
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 24
+  Heat Transfer Coefficient = Real 39.263248804472816
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 36
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 26
+  Heat Transfer Coefficient = Real 39.04866043531208
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 37
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 28
+  Heat Transfer Coefficient = Real 38.97072848612102
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 38
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 4
+  Heat Transfer Coefficient = Real 16.997550968952854
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 39
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 6
+  Heat Transfer Coefficient = Real 17.062586087024147
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 40
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 8
+  Heat Transfer Coefficient = Real 17.077880312841334
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 41
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 10
+  Heat Transfer Coefficient = Real 16.968668995759337
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 42
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 48
+  Heat Transfer Coefficient = Real 43.84905439604377
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 43
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 50
+  Heat Transfer Coefficient = Real 44.03228646519318
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 44
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 52
+  Heat Transfer Coefficient = Real 44.89086739418683
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 45
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 54
+  Heat Transfer Coefficient = Real 43.96101475987565
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 46
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 32
+  Heat Transfer Coefficient = Real 60.517582966438546
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 47
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 34
+  Heat Transfer Coefficient = Real 60.12292747623864
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 48
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 36
+  Heat Transfer Coefficient = Real 60.54713444774301
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 49
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 38
+  Heat Transfer Coefficient = Real 60.22802623913634
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 50
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 40
+  Heat Transfer Coefficient = Real 61.22089910486041
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 51
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 42
+  Heat Transfer Coefficient = Real 61.02445426919896
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 52
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 44
+  Heat Transfer Coefficient = Real 60.66740624609959
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 53
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 46
+  Heat Transfer Coefficient = Real 60.69532167547499
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 54
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 58
+  Heat Transfer Coefficient = Real 21.7544348911609
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 55
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 56
+  Heat Transfer Coefficient = Real 54.10906861015986
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 56
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 12
+  Heat Transfer Coefficient = Real 22.870195268704936
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 57
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 30
+  Heat Transfer Coefficient = Real 21.728957232771215
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 58
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 62
+  Heat Transfer Coefficient = Real 7.13013518135433
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.1
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 59
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 61
+  Heat Transfer Coefficient = Real 7.155106140147016
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 60
+  Name = "Top + parts: natural convection + radiation"
+  Target Boundaries(1) = 60
+  Heat Transfer Coefficient = Real 7.252244395424848
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 61
+  Name = "Bottom + edges: natural convection + radiation"
+  Target Boundaries(1) = 65
+  Heat Transfer Coefficient = Real 3.4852465362864957
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 62
+  Name = "Bottom + edges: natural convection + radiation"
+  Target Boundaries(1) = 3
+  Heat Transfer Coefficient = Real 26.401896946251657
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 63
+  Name = "Bottom + edges: natural convection + radiation"
+  Target Boundaries(1) = 64
+  Heat Transfer Coefficient = Real 3.4825549973419716
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.1
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 64
+  Name = "Bottom + edges: natural convection + radiation"
+  Target Boundaries(1) = 2
+  Heat Transfer Coefficient = Real 3.589378472414554
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Boundary Condition 65
+  Name = "Bottom + edges: natural convection + radiation"
+  Target Boundaries(1) = 1
+  Heat Transfer Coefficient = Real 3.6103100342525707
+  External Temperature = Real 298.15
+  Radiation = String "Idealized"
+  Emissivity = Real 0.9
+  Radiation External Temperature = Real 298.15
+End
+
+Solver 1
+  Equation = "Heat Equation"
+  Procedure = "HeatSolve" "HeatSolver"
+  Variable = "Temperature"
+  Calculate Loads = Logical True
+  Stabilize = Logical True
+  Linear System Solver = Iterative
+  Linear System Iterative Method = BiCGStab
+  Linear System Preconditioning = Multigrid
+  MG Method = String "Cluster"
+  MG Levels = Integer 10
+  MG Smoother = String "SGS"
+  Linear System Max Iterations = 5000
+  Linear System Convergence Tolerance = 1.0e-07
+  Linear System Residual Output = 50
+  Nonlinear System Max Iterations = 30
+  Nonlinear System Convergence Tolerance = 1.0e-7
+  Nonlinear System Newton After Iterations = 3
+  Nonlinear System Newton After Tolerance = 1.0e-3
+  Steady State Convergence Tolerance = 1.0e-6
+End
+
+Solver 2
+  Exec Solver = "After Simulation"
+  Equation = "SaveScalars"
+  Procedure = "SaveData" "SaveScalars"
+  Filename = "scalars.dat"
+  Variable 1 = "Temperature"
+  Operator 1 = "max"
+End
+
+Solver 3
+  Exec Solver = "After Simulation"
+  Equation = "ResultOutput"
+  Procedure = "ResultOutputSolve" "ResultOutputSolver"
+  Output File Name = "case"
+  Vtu Format = Logical True
+  Ascii Output = Logical True
+  Save Geometry Ids = Logical True
+  Coordinate Scaling Revert = Logical True
+End

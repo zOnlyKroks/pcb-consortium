@@ -1,0 +1,20 @@
+* Infineon BSC066N06NS (OptiMOS 5), 60 V N-channel MOSFET, ngspice VDMOS model.
+* Fitted by hand to datasheet typical values (Rev. 2.1, 2019-11-13), not an Infineon model:
+*   Vth 2.8 V, Rds(on) 5.5 mohm at 10 V and 8.2 mohm at 6 V, Ciss 1200 pF, Coss 300 pF, Crss 19 pF
+*   (all at 30 V), Qoss 19 nC, Rg 1.2 ohm, Qg 17 nC, Qgd 3.6 nC, Qrr 52 nC at 40 A, Vsd 0.95 V at 40 A.
+* Coss grading (Cjo/Vj/M) is chosen so that Coss(30 V) and Qoss(30 V) both match.
+* No thermal or avalanche modelling beyond a simple breakdown.
+* Pins match the 5-pin symbol and package: 1 S, 2 S, 3 S, 4 G, 5 D
+* (use Sim.Pins "1=1 2=2 3=3 4=4 5=5")
+.SUBCKT BSC066N06NS 1 2 3 4 5
+* the three source pins are joined here
+Rs1 1 S 0.1m
+Rs2 2 S 0.1m
+Rs3 3 S 0.1m
+Rg4 4 G 1m
+Rd5 5 D 0.1m
+M1 D G S BSC066N06NS_M
+.MODEL BSC066N06NS_M VDMOS(NCHAN Vto=2.8 Kp=64 Rd=2.6m Rs=0.7m Rg=1.2
++ Cgs=1.18n Cgdmax=800p Cgdmin=19p A=0.5 Cjo=2.5n Vj=0.8 M=0.6
++ Is=10p N=1.1 Rb=3m TT=1.3n BV=66 IBV=250u)
+.ENDS BSC066N06NS

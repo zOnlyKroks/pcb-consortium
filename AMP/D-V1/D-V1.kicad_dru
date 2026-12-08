@@ -1,0 +1,19 @@
+(version 1)
+
+# Top-layer GND pour (zone TOP_GND): 0.3 mm base clearance ...
+(rule "top GND pour base"
+	(layer "F.Cu")
+	(condition "A.Type == 'Zone' && A.NetName == 'GND'")
+	(constraint clearance (min 0.3mm)))
+
+# ... 0.5 mm from the switch nodes and bootstrap/high-side gate nets (high dv/dt) ...
+(rule "top GND pour to switch nodes"
+	(layer "F.Cu")
+	(condition "A.Type == 'Zone' && A.NetName == 'GND' && (B.NetName == '*/SW_*' || B.NetName == 'Net-(U1??-HO)' || B.NetName == 'Net-(D10?-K)')")
+	(constraint clearance (min 0.5mm)))
+
+# ... and 1 mm from op-amp inverting inputs and the 555 timing node (stray C on these hurts)
+(rule "top GND pour to sensitive analog nodes"
+	(layer "F.Cu")
+	(condition "A.Type == 'Zone' && A.NetName == 'GND' && (B.NetName == 'Net-(U*--)' || B.NetName == 'Net-(D1-K)')")
+	(constraint clearance (min 1.0mm)))

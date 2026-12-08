@@ -2,7 +2,7 @@
   "version": 1,
   "board": "WK4.kicad_pcb",
   "output_dir": "thermal_sim",
-  "case": "fan_40mm",
+  "case": "hs1_14x14x6",
   "materials": {
     "copper_k": 398,
     "dielectric_k": {
@@ -11,7 +11,7 @@
       "dielectric 3": 0.3
     },
     "via_plating": 0.025,
-    "via_fill_k": 0,
+    "via_fill_k": 58,
     "finish": "hasl",
     "mask_k": 0.25,
     "via_model": "auto"
@@ -34,7 +34,7 @@
   "sources": [
     {
       "ref": "Q1",
-      "power": 4.4,
+      "power": 3.5,
       "preset": "smd_package",
       "contact": "pads",
       "body": {
@@ -49,33 +49,51 @@
         "t": 0.05,
         "k": 58
       }
+    },
+    {
+      "ref": "HS1",
+      "power": 0,
+      "preset": "custom",
+      "contact": "full",
+      "body": {
+        "w": 14,
+        "h": 14,
+        "cx": 0,
+        "cy": 0,
+        "t": 6,
+        "k": 200
+      },
+      "attach": {
+        "t": 0.25,
+        "k": 0.6
+      }
     }
   ],
   "boundaries": [
     {
-      "name": "Top + Q1: natural convection + 40 mm fan (mixed), radiation",
-      "type": "convection",
-      "h_mode": "natural",
-      "h": 25,
-      "h_forced": 25,
-      "emissivity": 0.9,
-      "surfaces": [
-        "top_cu",
-        "top_bare",
-        "sources_top",
-        "sources_sides"
-      ]
-    },
-    {
-      "name": "Bottom + edges: natural convection + radiation",
+      "name": "Natural convection + radiation",
       "type": "convection",
       "h_mode": "natural",
       "h": 10,
       "emissivity": 0.9,
       "surfaces": [
+        "top_cu",
+        "top_bare",
         "bottom_cu",
         "bottom_bare",
-        "edges"
+        "edges",
+        "src_Q1_top",
+        "src_Q1_sides"
+      ]
+    },
+    {
+      "name": "HS1 heatsink 14x14x6 Al, fins lumped: ~40 K/W to air -> h on its faces",
+      "type": "convection",
+      "h": 47,
+      "emissivity": 0,
+      "surfaces": [
+        "src_HS1_top",
+        "src_HS1_sides"
       ]
     }
   ],

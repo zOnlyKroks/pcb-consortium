@@ -1,0 +1,81 @@
+{
+ "solver": "sparta",
+ "nodes": 457882,
+ "tets": 2313507,
+ "nnz": 6290757,
+ "read_s": 0.06202479999046773,
+ "assemble_s": 4.832372200005921,
+ "solve_s": 12.808170600008452,
+ "Tmax_C": 131.4930576835825,
+ "fixed_load_W": 0.0,
+ "backend": "gpu",
+ "analyze_s": 2.2293500999803655,
+ "sparta_info": {
+  "n": 457882,
+  "supernodes": 41959,
+  "levels": 32,
+  "front_bytes": 706014536,
+  "max_front": 2713,
+  "large_fronts": 21648,
+  "factor_bytes": 884159816,
+  "upper_bytes": 0,
+  "path": "ldlt",
+  "gpu_bytes": 1755689068,
+  "cpu_bytes": 0
+ },
+ "gpu_solves": [
+  {
+   "verdict": "degraded",
+   "status": "STAGNATED (accepted)",
+   "corrections": 8,
+   "residual": 1.9852946369559806e-10,
+   "est_rel_error": 1.0848343077969124e-10,
+   "factor_s": 0.7704124800000001,
+   "equilibrate": false,
+   "warnings": [
+    "the solve did not reach the requested accuracy: relative residual 1.9e-10 against refinement_rtol 1e-10 (refinement stagnated after 8 corrections). The matrix is probably singular, or too ill-conditio"
+   ]
+  },
+  {
+   "verdict": "degraded",
+   "status": "STAGNATED (accepted)",
+   "corrections": 10,
+   "residual": 1.0163924621822344e-09,
+   "est_rel_error": 7.000624148185342e-12,
+   "factor_s": 0.7670513200000001,
+   "equilibrate": false,
+   "warnings": [
+    "the solve did not reach the requested accuracy: relative residual 7.2e-10 against refinement_rtol 1e-10 (refinement stagnated after 10 corrections). The matrix is probably singular, or too ill-conditi"
+   ]
+  },
+  {
+   "verdict": "degraded",
+   "status": "STAGNATED (accepted)",
+   "corrections": 10,
+   "residual": 8.274603962180315e-10,
+   "est_rel_error": 8.442184805773237e-12,
+   "factor_s": 0.76024806,
+   "equilibrate": false,
+   "warnings": [
+    "the solve did not reach the requested accuracy: relative residual 7.4e-10 against refinement_rtol 1e-10 (refinement stagnated after 10 corrections). The matrix is probably singular, or too ill-conditi"
+   ]
+  },
+  {
+   "verdict": "degraded",
+   "status": "CONVERGED",
+   "corrections": 6,
+   "residual": 2.4079256588994756e-11,
+   "est_rel_error": 4.43181697572122e-09,
+   "factor_s": 0.7807340500000001,
+   "equilibrate": false,
+   "warnings": []
+  }
+ ],
+ "linear_s": [
+  4.7807092999864835,
+  2.434539900015807,
+  2.4095971999922767,
+  1.8603738999809138
+ ],
+ "write_s": 4.382334599999012
+}

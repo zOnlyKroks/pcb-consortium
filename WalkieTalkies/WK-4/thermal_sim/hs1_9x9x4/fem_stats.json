@@ -1,0 +1,79 @@
+{
+ "solver": "sparta",
+ "nodes": 458929,
+ "tets": 2316286,
+ "nnz": 6301785,
+ "read_s": 0.06930780000402592,
+ "assemble_s": 6.0887453999894205,
+ "solve_s": 9.06706739999936,
+ "Tmax_C": 139.63225363596314,
+ "fixed_load_W": 0.0,
+ "backend": "gpu",
+ "analyze_s": 2.820823600020958,
+ "sparta_info": {
+  "n": 458929,
+  "supernodes": 41997,
+  "levels": 27,
+  "front_bytes": 818777536,
+  "max_front": 2960,
+  "large_fronts": 21779,
+  "factor_bytes": 888404656,
+  "upper_bytes": 0,
+  "path": "ldlt",
+  "gpu_bytes": 1873357544,
+  "cpu_bytes": 0
+ },
+ "gpu_solves": [
+  {
+   "verdict": "degraded",
+   "status": "CONVERGED",
+   "corrections": 8,
+   "residual": 9.541938195374755e-11,
+   "est_rel_error": 2.554692054652914e-12,
+   "factor_s": 0.24416274000000002,
+   "equilibrate": false,
+   "warnings": []
+  },
+  {
+   "verdict": "degraded",
+   "status": "STAGNATED (accepted)",
+   "corrections": 8,
+   "residual": 6.880609409508223e-10,
+   "est_rel_error": 3.260412352130337e-11,
+   "factor_s": 0.24180412,
+   "equilibrate": false,
+   "warnings": [
+    "the solve did not reach the requested accuracy: relative residual 5.4e-10 against refinement_rtol 1e-10 (refinement stagnated after 8 corrections). The matrix is probably singular, or too ill-conditio"
+   ]
+  },
+  {
+   "verdict": "degraded",
+   "status": "STAGNATED (accepted)",
+   "corrections": 9,
+   "residual": 6.301840708263875e-10,
+   "est_rel_error": 5.031341880507263e-12,
+   "factor_s": 0.24358076,
+   "equilibrate": false,
+   "warnings": [
+    "the solve did not reach the requested accuracy: relative residual 6.9e-10 against refinement_rtol 1e-10 (refinement stagnated after 9 corrections). The matrix is probably singular, or too ill-conditio"
+   ]
+  },
+  {
+   "verdict": "degraded",
+   "status": "CONVERGED",
+   "corrections": 6,
+   "residual": 4.103175883802876e-11,
+   "est_rel_error": 2.5117626250060773e-09,
+   "factor_s": 0.24259556000000002,
+   "equilibrate": false,
+   "warnings": []
+  }
+ ],
+ "linear_s": [
+  4.25047669999185,
+  1.1837158999987878,
+  1.2194232000038028,
+  0.9668942999851424
+ ],
+ "write_s": 4.4695446000259835
+}
