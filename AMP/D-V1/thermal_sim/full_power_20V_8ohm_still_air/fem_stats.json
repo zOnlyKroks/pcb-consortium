@@ -1,0 +1,63 @@
+{
+ "solver": "sparta",
+ "nodes": 548114,
+ "tets": 2819159,
+ "nnz": 7591170,
+ "read_s": 0.047715791035443544,
+ "assemble_s": 4.9846392089966685,
+ "solve_s": 25.586102875007782,
+ "Tmax_C": 60.307273690017496,
+ "fixed_load_W": 0.0,
+ "backend": "cpu (after GPU)",
+ "analyze_s": 3.0884992090286687,
+ "sparta_info": {
+  "n": 548114,
+  "supernodes": 49977,
+  "levels": 27,
+  "front_bytes": 1421190032,
+  "max_front": 2440,
+  "large_fronts": 26282,
+  "factor_bytes": 1747714176,
+  "upper_bytes": 0,
+  "path": "ldlt",
+  "gpu_bytes": 0,
+  "cpu_bytes": 1747714176
+ },
+ "gpu_solves": [
+  {
+   "verdict": "degraded",
+   "status": "STAGNATED",
+   "corrections": 24,
+   "residual": 7.512455120501701e-07,
+   "est_rel_error": 5.670574411973135e-09,
+   "factor_s": 0.7837730834144168,
+   "equilibrate": false,
+   "warnings": [
+    "the solve did not reach the requested accuracy: relative residual 7.5e-07 against refinement_rtol 1e-10 (refinement stagnated after 24 corrections). The matrix is probably singular, or too ill-conditi"
+   ]
+  },
+  {
+   "verdict": "good",
+   "status": "STAGNATED",
+   "corrections": 47,
+   "residual": 1.838222298797099e-08,
+   "est_rel_error": 2.056365952472465e-10,
+   "factor_s": 0.7992604166502133,
+   "equilibrate": true,
+   "warnings": [
+    "the solve did not reach the requested accuracy: relative residual 1.9e-08 against refinement_rtol 1e-10 (refinement stagnated after 47 corrections). The matrix is probably singular, or too ill-conditi"
+   ]
+  }
+ ],
+ "fallbacks": [
+  "refinement STAGNATED, residual 7.5e-07",
+  "refinement STAGNATED, residual 1.8e-08"
+ ],
+ "linear_s": [
+  21.11594041698845,
+  0.828590290970169,
+  0.8348991659586318,
+  0.8193247499875724
+ ],
+ "write_s": 3.538655624957755
+}
