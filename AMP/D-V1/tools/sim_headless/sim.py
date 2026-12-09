@@ -21,6 +21,8 @@ ap.add_argument("--opts", default="method=gear reltol=2e-3 abstol=1e-5 vntol=1e-
 ap.add_argument("--diag", action="store_true")
 ap.add_argument("--rload", default="8")
 ap.add_argument("--ramp", action="store_true")
+ap.add_argument("--only", default="", help="apply --opamp lib only to these refs, e.g. U2 or U102,U108")
+ap.add_argument("--opamp", default="", help="alt OPA357_SIMPLE .lib in this folder, e.g. OPA_10M.lib")
 a = ap.parse_args()
 
 import subprocess
@@ -32,6 +34,14 @@ subprocess.run([KI + "/bin/kicad-cli.exe", "sch", "export", "netlist", "--format
 src = open(os.path.join(OUT, "dv1.cir"), encoding="utf8").read()
 lib = PROJ.replace("\\", "/") + "/"
 fetlib = os.path.join(HERE, a.fet + ".lib").replace("\\", "/") if os.path.exists(os.path.join(HERE, a.fet + ".lib")) else lib + a.fet + ".lib"
+if a.opamp and not a.only:
+    src = src.replace(lib + "OPA357_simple.lib", HERE.replace("\\", "/") + "/" + a.opamp)
+elif a.opamp:
+    alt = open(os.path.join(HERE, a.opamp), encoding="utf8").read().replace("OPA357_SIMPLE", "OPA_ALT")
+    open(os.path.join(HERE, "alt_" + a.opamp), "w", encoding="utf8").write(alt)
+    src = src.replace(".include \"" + lib + "OPA357_simple.lib\"", ".include \"" + lib + "OPA357_simple.lib\"\n.include \"" + HERE.replace("\\", "/") + "/alt_" + a.opamp + "\"")
+    for _ref in a.only.split(","):
+        src = re.sub(rf"^(X{_ref} .*) OPA357_SIMPLE\s*$", r"\1 OPA_ALT", src, flags=re.M)
 src = re.sub(r'\.include "[^"]*(CSD18537NQ5A|BSC066N06NS)\.lib"', '.include "' + fetlib + '"', src)
 src = re.sub(r" (CSD18537NQ5A|BSC066N06NS)\s*$", " " + a.fet, src, flags=re.M)
 

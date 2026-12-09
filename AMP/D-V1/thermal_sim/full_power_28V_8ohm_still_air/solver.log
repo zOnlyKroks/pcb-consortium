@@ -1,7 +1,9 @@
-787843 nodes, 3939316 tets, 545252 boundary faces, 0 fixed nodes, 10787659 nonzeros; solver sparta
-  radiation Newton 1: max change 4.038e+01 K
-  radiation Newton 2: max change 1.271e+00 K
-  radiation Newton 3: max change 2.315e-03 K
-  radiation Newton 4: max change 7.176e-08 K
-  SPARTA backend: gpu; GPU refinement: STAGNATED (accepted), 17 correction(s), residual 2.8e-10
-  solver sparta, nodes 787843, tets 3939316, nnz 10787659, read_s 0.138, assemble_s 11.7, solve_s 23.7, Tmax_C 64.3, fixed_load_W 0, backend gpu, analyze_s 5.04, write_s 7.98
+787778 nodes, 3939270 tets, 545190 boundary faces, 0 fixed nodes, 10787308 nonzeros; solver sparta
+  radiation Newton 1: max change 4.142e+01 K
+  SPARTA GPU: refinement STAGNATED, residual 1.5e-08; trying again with equilibration
+  radiation Newton 2: max change 1.339e+00 K
+  SPARTA GPU: refinement STAGNATED, residual 1.3e-08; switching to the CPU (double precision)
+  radiation Newton 3: max change 2.586e-03 K
+  radiation Newton 4: max change 8.563e-08 K
+  SPARTA backend: cpu (after GPU); fallbacks: refinement STAGNATED, residual 1.5e-08; refinement STAGNATED, residual 1.3e-08
+  solver sparta, nodes 787778, tets 3939270, nnz 10787308, read_s 0.131, assemble_s 8.54, solve_s 35.8, Tmax_C 65.2, fixed_load_W 0, backend cpu (after GPU), analyze_s 4.76, write_s 8.06

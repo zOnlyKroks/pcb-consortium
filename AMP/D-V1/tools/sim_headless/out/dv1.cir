@@ -13,16 +13,16 @@ V3 +5V GND DC 5
 V2 +12V GND DC 12 
 V4 /IN_L GND DC 0 SIN( 0 1 10k 0 0 0 ) AC 1  
 V5 /IN_R GND DC 0 SIN( 0 1 10k 0 0 0 ) AC 1  
-C3 Net-_D1-K_ GND 330p
-XU1 Net-_D1-K_ /Carrier/CONT Net-_D1-K_ +5V Net-_U1-OUT_ Net-_D1-A_ +5V GND TLC555_6
-R4 Net-_D1-A_ Net-_D1-K_ 2.2k
-R3 +5V Net-_D1-A_ 1.8k
 D1 Net-_D1-A_ Net-_D1-K_ D1N4148W
-C1 /Carrier/CONT GND 10n
-C2 +5V GND 100n
+R3 +5V Net-_D1-A_ 1.8k
+R4 Net-_D1-A_ Net-_D1-K_ 2.2k
+XU1 Net-_D1-K_ /Carrier/CONT Net-_D1-K_ +5V Net-_U1-OUT_ Net-_D1-A_ +5V GND TLC555_6
+C3 Net-_D1-K_ GND 330p
 C7 /EN GND 4.7n
 D2 /EN +5V D1N4148W
 R9 +5V /EN 10k
+C1 /Carrier/CONT GND 10n
+C2 +5V GND 100n
 XU2 /TRI GND /VBIAS Net-_U2--_ +5V +5V OPA357_SIMPLE
 R7 +5V /VBIAS 10k
 TP2 __TP2

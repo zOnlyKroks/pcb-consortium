@@ -1,0 +1,126 @@
+.title KiCad schematic
+.include "C:/Users/finnr/Desktop/pcb-consortium/AMP/D-V1/1N4148W.lib"
+.include "C:/Users/finnr/Desktop/pcb-consortium/AMP/D-V1/tools/sim_headless/SP80N09GHNK.lib"
+.include "C:/Users/finnr/Desktop/pcb-consortium/AMP/D-V1/LM5106_TRANS.LIB"
+.include "C:/Users/finnr/Desktop/pcb-consortium/AMP/D-V1/MCP6022_simple.lib"
+.include "C:/Users/finnr/Desktop/pcb-consortium/AMP/D-V1/OPA357_simple.lib"
+.include "C:/Users/finnr/Desktop/pcb-consortium/AMP/D-V1/TLC555_6.LIB"
+.include "C:/Users/finnr/Desktop/pcb-consortium/AMP/D-V1/TLV3502_simple.lib"
+.model __R101 potentiometer( r=10k position=0.5 )
+V1 +24V GND DC 28 
+V3 +5V GND DC 5 
+V2 +12V GND DC 12 
+V4 /IN_L GND DC 0 SIN( 0 3.2 1000 0 0 0 ) AC 1  
+D1 Net-_D1-A_ Net-_D1-K_ D1N4148W
+R3 +5V Net-_D1-A_ 1.8k
+R4 Net-_D1-A_ Net-_D1-K_ 2.2k
+XU1 Net-_D1-K_ /Carrier/CONT Net-_D1-K_ +5V Net-_U1-OUT_ Net-_D1-A_ +5V GND TLC555_6
+C3 Net-_D1-K_ GND 330p
+C7 /EN GND 47n
+D2 /EN +5V D1N4148W
+R9 +5V /EN 10k
+C1 /Carrier/CONT GND 10n
+C2 +5V GND 100n
+XU2 /TRI GND /VBIAS Net-_U2--_ +5V +5V OPA357_SIMPLE
+R7 +5V /VBIAS 10k
+C4 Net-_U1-OUT_ Net-_C4-Pad2_ 100n
+R5 Net-_C4-Pad2_ Net-_U2--_ 820
+C6 /VBIAS GND 100n
+R8 /VBIAS GND 10k
+C5 Net-_U2--_ /TRI 1n
+R6 Net-_U2--_ /TRI 47k
+C112 /Channel_L/SW_A Net-_D101-K_ 220n
+C111 +12V GND 1u
+XU104 +12V Net-_D101-K_ gR112a /Channel_L/SW_A Net-_U104-RDT_ /EN Net-_U104-IN_ GND gR113a LM5106_TRANS
+R112 gR112a gR112b 10
+R113 gR113a gR113b 10
+R111 Net-_U104-RDT_ GND 10k
+C109 Net-_C108-Pad2_ /Channel_L/VREF 150p
+R110 Net-_C108-Pad2_ /Channel_L/VREF 4.7k
+R109 Net-_U102-+_ /Channel_L/VREF 24k
+XU101 /Channel_L/VREF /Channel_L/VREF /VBIAS GND /Channel_L/VREF Net-_U101B--_ Net-_C103-Pad2_ +5V MCP6022_SIMPLE
+C101 +5V GND 100n
+XU103 /TRI Net-_U102-OUT_ Net-_U102-OUT_ /TRI GND Net-_U105-IN_ Net-_U104-IN_ +5V TLV3502_SIMPLE
+C110 +5V GND 100n
+R104 Net-_C103-Pad2_ Net-_C104-Pad1_ 100
+R105 Net-_C104-Pad1_ Net-_U102--_ 24k
+C104 Net-_C104-Pad1_ GND 100p
+VQ103 +24V Q103_d DC 0
+XQ103 /Channel_L/SW_B /Channel_L/SW_B /Channel_L/SW_B gR116b Q103_d SP80N09GHNK
+VQ104 /Channel_L/SW_B Q104_d DC 0
+XQ104 GND GND GND gR117b Q104_d SP80N09GHNK
+L102 /Channel_L/SW_B /Channel_L/OUT_B 22u
+C117 /Channel_L/OUT_B GND 470n
+R118 /Channel_L/OUT_B Net-_C118-Pad1_ 6.8
+C118 Net-_C118-Pad1_ GND 470n
+D101 +12V Net-_D101-K_ D1N4148W
+VQ102 /Channel_L/SW_A Q102_d DC 0
+XQ102 GND GND GND gR113b Q102_d SP80N09GHNK
+L101 /Channel_L/SW_A /Channel_L/OUT_A 22u
+VQ101 +24V Q101_d DC 0
+XQ101 /Channel_L/SW_A /Channel_L/SW_A /Channel_L/SW_A gR112b Q101_d SP80N09GHNK
+R116 gR116a gR116b 10
+R117 gR117a gR117b 10
+XU105 +12V Net-_D102-K_ gR116a /Channel_L/SW_B Net-_U105-RDT_ /EN Net-_U105-IN_ GND gR117a LM5106_TRANS
+C115 +12V GND 1u
+D102 +12V Net-_D102-K_ D1N4148W
+C116 /Channel_L/SW_B Net-_D102-K_ 220n
+R115 Net-_U105-RDT_ GND 10k
+C105 Net-_U102--_ Net-_C105-Pad2_ 150p
+R107 /Channel_L/VREF Net-_C105-Pad2_ 4.7k
+C106 Net-_C105-Pad2_ Net-_U102-OUT_ 150p
+C108 Net-_U102-+_ Net-_C108-Pad2_ 150p
+R108 /Channel_L/SW_A Net-_U102-+_ 200k
+R106 /Channel_L/SW_B Net-_U102--_ 200k
+XU102 Net-_U102-OUT_ GND Net-_U102-+_ Net-_U102--_ +5V +5V OPA357_SIMPLE
+C107 +5V GND 100n
+R103 Net-_U101B--_ Net-_C103-Pad2_ 39k
+C103 Net-_U101B--_ Net-_C103-Pad2_ 47p
+R102 Net-_C102-Pad2_ Net-_U101B--_ 20k
+AR101 /IN_L Net-_C102-Pad1_ GND __R101
+C102 Net-_C102-Pad1_ Net-_C102-Pad2_ 22n
+Rload101 /Channel_L/OUT_A /Channel_L/OUT_B 8
+C113 /Channel_L/OUT_A GND 470n
+C114 Net-_C114-Pad1_ GND 470n
+R114 /Channel_L/OUT_A Net-_C114-Pad1_ 6.8
+SHELP Net-_C4-Pad2_ /VBIAS hctl 0 SWHELP
+.model SWHELP SW(vt=0.5 vh=0.1 ron=1k roff=1e12)
+VHELP hctl 0 PWL(0 1 1m 1 1.001m 0)
+IKICK 0 Net-_D1-K_ PULSE(0 5m 1u 10n 10n 200n)
+.options method=gear reltol=2e-3 abstol=1e-5 vntol=1e-4 chgtol=1e-12 itl4=200
+.tran 10n 5m 0 20n
+.control
+run
+let vout = v(/channel_l/out_a) - v(/channel_l/out_b)
+meas tran vrms RMS vout from=3m to=5m
+meas tran iin AVG i(v1) from=3m to=5m
+meas tran trimx MAX v(/tri) from=3m to=5m
+meas tran trimn MIN v(/tri) from=3m to=5m
+meas tran errmx MAX v(net-_u102-out_) from=3m to=5m
+meas tran errmn MIN v(net-_u102-out_) from=3m to=5m
+meas tran f1 WHEN v(net-_u1-out_)=2.5 RISE=1 from=3m
+meas tran f2 WHEN v(net-_u1-out_)=2.5 RISE=101 from=3m
+meas tran vinrms RMS v(/in_l) from=3m to=5m
+let pQ103 = (v(Q103_d) - v(/channel_l/sw_b)) * i(vQ103)
+meas tran P_Q103 AVG pQ103 from=3m to=5m
+let pQ104 = (v(Q104_d)) * i(vQ104)
+meas tran P_Q104 AVG pQ104 from=3m to=5m
+let pQ102 = (v(Q102_d)) * i(vQ102)
+meas tran P_Q102 AVG pQ102 from=3m to=5m
+let pQ101 = (v(Q101_d) - v(/channel_l/sw_a)) * i(vQ101)
+meas tran P_Q101 AVG pQ101 from=3m to=5m
+let pR112 = (v(gR112a) - v(gR112b)) * (v(gR112a) - v(gR112b)) / 10
+meas tran P_R112 AVG pR112 from=3m to=5m
+let pR113 = (v(gR113a) - v(gR113b)) * (v(gR113a) - v(gR113b)) / 10
+meas tran P_R113 AVG pR113 from=3m to=5m
+let pR116 = (v(gR116a) - v(gR116b)) * (v(gR116a) - v(gR116b)) / 10
+meas tran P_R116 AVG pR116 from=3m to=5m
+let pR117 = (v(gR117a) - v(gR117b)) * (v(gR117a) - v(gR117b)) / 10
+meas tran P_R117 AVG pR117 from=3m to=5m
+set wr_singlescale
+set wr_vecnames
+option numdgt=9
+wrdata sim_sp_3.2.dat v(/channel_l/out_a) v(/channel_l/out_b)
+quit
+.endc
+.end

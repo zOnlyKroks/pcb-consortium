@@ -1,0 +1,26 @@
+* Behavioural OPA357 for ngspice (replaces the TI PSpice model, which does not converge here).
+* Modelled: 100 MHz GBW, 150 V/us slew rate, 110 dB open loop gain, rail-to-rail output,
+*           about 100 mA output limit, 4.9 mA supply current, enable pin.
+* Not modelled: offset, bias current, noise, CMRR, PSRR, second pole.
+* Pins: OUT V- IN+ IN- EN V+
+.SUBCKT OPA_ALT OUT VN INP INN EN VP
+* inputs
+Cinp INP VN 2p
+Cinn INN VN 2p
+Rinp INP VN 1G
+Rinn INN VN 1G
+Ren  EN  VN 1G
+* enable: 0 = off, 1 = on
+Bon on 0 V = 0.5*(1+tanh(20*(V(EN,VN)-1.4)))
+* gain stage: Imax/C = slew rate, gm/(2*pi*C) = GBW, gm*R = open loop gain
+Bgm 0 x I = V(on)*0.0065*tanh(V(INP,INN)*0.062832/0.0065)
+R1  x mid 4.7746e+06
+C1  x 0 1n
+Bmid mid 0 V = 0.5*(V(VP)+V(VN))
+* keep the internal node between the rails
+Bclp x 0 I = 10*max(0, V(x)-V(VP)) - 10*max(0, V(VN)-V(x))
+* output stage: 10 ohm, current limited, current drawn from the rails
+Bsrc VP OUT I = V(on)*max(0,  0.1*tanh((V(x)-V(OUT))/1.0))
+Bsnk OUT VN I = V(on)*max(0, -0.1*tanh((V(x)-V(OUT))/1.0))
+Iq VP VN 4.9m
+.ENDS OPA_ALT

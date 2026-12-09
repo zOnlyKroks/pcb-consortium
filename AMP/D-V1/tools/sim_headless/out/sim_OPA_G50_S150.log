@@ -1,0 +1,62 @@
+Warning: can't find the initialization file spinit.
+******
+** ngspice-46 shared library
+** Creation Date: Apr 14 2026   05:15:29
+******
+Note: gnd in a subcircuit is not set to 0 automatically
+Note: Compatibility modes selected: ps a
+Circuit: shelp net-_c4-pad2_ /vbias hctl 0 swhelp
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+Using SPARSE 1.3 as Direct Linear Solver
+Initial Transient Solution
+--------------------------
+Node                                   Voltage
+----                                   -------
+hctl                                         1
+net-_d1-k_                                   0
+vhelp#branch                                 0
+ Reference value :  1.11801e-03
+ Reference value :  1.95813e-03
+ Reference value :  3.01677e-03
+ Reference value :  4.13819e-03
+No. of Data Rows : 250030
+Warning from checkvalid: vector /channel_l/out_a is not available or has zero length.
+Error: RHS "v("/channel_l/out_a") - v("/channel_l/out_b")" invalid
+no such vector as 'vout'
+meas tran vrms rms vout from=3m to=5m failed!
+no such vector as 'i(v1)'
+meas tran iin avg i(v1) from=3m to=5m failed!
+no such vector as 'v(/tri)'
+meas tran trimx max v(/tri) from=3m to=5m failed!
+no such vector as 'v(/tri)'
+meas tran trimn min v(/tri) from=3m to=5m failed!
+no such vector as 'v(net-_u102-out_)'
+meas tran errmx max v(net-_u102-out_) from=3m to=5m failed!
+no such vector as 'v(net-_u102-out_)'
+meas tran errmn min v(net-_u102-out_) from=3m to=5m failed!
+no such vector as 'v(net-_u1-out_)'
+meas tran f1 when v(net-_u1-out_)=2.5 rise=1 from=3m failed!
+no such vector as 'v(net-_u1-out_)'
+meas tran f2 when v(net-_u1-out_)=2.5 rise=101 from=3m failed!
+no such vector as 'v(/in_l)'
+meas tran vinrms rms v(/in_l) from=3m to=5m failed!
+Warning from checkvalid: vector gr112a is not available or has zero length.
+Error: RHS "(v(gr112a) - v(gr112b)) * (v(gr112a) - v(gr112b)) / 10" invalid
+no such vector as 'pr112'
+meas tran p_r112 avg pr112 from=3m to=5m failed!
+Warning from checkvalid: vector gr113a is not available or has zero length.
+Error: RHS "(v(gr113a) - v(gr113b)) * (v(gr113a) - v(gr113b)) / 10" invalid
+no such vector as 'pr113'
+meas tran p_r113 avg pr113 from=3m to=5m failed!
+Warning from checkvalid: vector gr116a is not available or has zero length.
+Error: RHS "(v(gr116a) - v(gr116b)) * (v(gr116a) - v(gr116b)) / 10" invalid
+no such vector as 'pr116'
+meas tran p_r116 avg pr116 from=3m to=5m failed!
+Warning from checkvalid: vector gr117a is not available or has zero length.
+Error: RHS "(v(gr117a) - v(gr117b)) * (v(gr117a) - v(gr117b)) / 10" invalid
+no such vector as 'pr117'
+meas tran p_r117 avg pr117 from=3m to=5m failed!
+Error: no such vector /channel_l/out_a
+in term: v(/channel_l/out_a)
+ngspice-46 done
+Note: 'quit' asks for resetting or detaching ngspice.dll.

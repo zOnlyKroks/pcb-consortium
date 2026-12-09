@@ -1,0 +1,30 @@
+Warning from checkvalid: vector /channel_l/out_a is not available or has zero length.
+Error: RHS "v("/channel_l/out_a") - v("/channel_l/out_b")" invalid
+Warning from checkvalid: vector gr112a is not available or has zero length.
+Error: RHS "(v(gr112a) - v(gr112b)) * (v(gr112a) - v(gr112b)) / 10" invalid
+Warning from checkvalid: vector gr113a is not available or has zero length.
+Error: RHS "(v(gr113a) - v(gr113b)) * (v(gr113a) - v(gr113b)) / 10" invalid
+Warning from checkvalid: vector gr116a is not available or has zero length.
+Error: RHS "(v(gr116a) - v(gr116b)) * (v(gr116a) - v(gr116b)) / 10" invalid
+Warning from checkvalid: vector gr117a is not available or has zero length.
+Error: RHS "(v(gr117a) - v(gr117b)) * (v(gr117a) - v(gr117b)) / 10" invalid
+Error: no such vector /channel_l/out_a
+Traceback (most recent call last):
+  File "C:\Users\finnr\Desktop\pcb-consortium\AMP\D-V1\tools\sim_headless\sim.py", line 143, in <module>
+    print(thd_report(os.path.join(OUT, f"sim_{a.tag}.dat"), a.f, sec(a.tstart), sec(a.tstop), float(a.rload)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\finnr\Desktop\pcb-consortium\AMP\D-V1\tools\sim_headless\thd.py", line 6, in thd_report
+    d = np.loadtxt(path, skiprows=1)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\site-packages\numpy\lib\_npyio_impl.py", line 1384, in loadtxt
+    arr = _read(fname, dtype=dtype, comment=comment, delimiter=delimiter,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\site-packages\numpy\lib\_npyio_impl.py", line 1011, in _read
+    fh = np.lib._datasource.open(fname, 'rt', encoding=encoding)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\site-packages\numpy\lib\_datasource.py", line 192, in open
+    return ds.open(path, mode, encoding=encoding, newline=newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\site-packages\numpy\lib\_datasource.py", line 529, in open
+    raise FileNotFoundError(f"{path} not found.")
+FileNotFoundError: C:\Users\finnr\Desktop\pcb-consortium\AMP\D-V1\tools\sim_headless\out\sim_sp_0.2.dat not found.
