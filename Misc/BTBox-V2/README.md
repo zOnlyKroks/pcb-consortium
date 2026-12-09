@@ -7,10 +7,10 @@ Input 12-24 V DC (barrel, 5.5x2.1), no boost converter.  Schematic only so far (
 | file | content |
 |---|---|
 | `BTBox-V2.kicad_sch` | root: 5 sheet blocks, signals on a wired bus, no labels |
-| `power` | 12-24 V in, 7 A fuse, AOD409 reverse FET (15 V gate zener), SMBJ24A, AP63205 5 V, AP2112K 3.3 V, LP5907 3.3 V quiet (ADAU analog) |
+| `power` | 12-24 V in, 7 A fuse, AOD409 reverse FET (15 V gate zener), SMBJ24A, AP63205 5 V, AMS1117-3.3 (JLC basic) 3.3 V, XC6206P332MR 3.3 V (ADAU analog, separate LDO from 5 V; JLC basic) |
 | `esp32` | ESP32-WROOM-32E-N4, USB-C + CH340C + auto-reset (the only local labels), buttons PLAY / VOL+ / VOL-, LED |
 | `dsp` | ADAU1701, 11.2896 MHz crystal, aux jack (10 uF + 18 k per channel), 1.8 V PNP regulator |
-| `amp` | TAS5825M, bootstrap + 10 uH / 0.68 uF LC filters, 2 speaker terminals, 2 x 470 uF |
+| `amp` | TAS5825M, bootstrap + 10 uH / 1 uF (JLC basic) LC filters, 2 speaker terminals, 2 x 470 uF |
 | `ui` | pots header (4 x aux ADC), source-select jumper, USBi header |
 
 Rails are global power symbols (PVDD, +5V, +3V3, +3V3A, +1V8); everything else crosses sheets as a hierarchical pin.
