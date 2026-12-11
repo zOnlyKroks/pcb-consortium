@@ -1,0 +1,137 @@
+(footprint "Antenna_MA5532-AE"
+	(version 20260206)
+	(generator "pcb-consortium")
+	(layer "F.Cu")
+	(descr "AS3935 100uH ferrite bar antenna, body 11.7 x 3.5 x 2.6 mm (Coilcraft MA5532-AE). UNVERIFIED land pattern: check against the Coilcraft drawing. No copper (all layers) between the pads.")
+	(tags "inductor antenna ferrite AS3935")
+	(property "Reference" "REF**"
+		(at 0 -3.2 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Antenna_MA5532-AE"
+		(at 0 3.2 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -5.85 -1.75)
+		(end 5.85 -1.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 5.85 -1.75)
+		(end 5.85 1.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 5.85 1.75)
+		(end -5.85 1.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -5.85 1.75)
+		(end -5.85 -1.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -3.6 -2.1)
+		(end 3.6 -2.1)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -3.6 2.1)
+		(end 3.6 2.1)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_rect
+		(start -6.6 -2.3)
+		(end 6.6 2.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+	(pad "1" smd roundrect
+		(at -4.85 0)
+		(size 2.0 3.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+	)
+	(pad "2" smd roundrect
+		(at 4.85 0)
+		(size 2.0 3.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+	)
+	(zone
+		(layers "*.Cu")
+		(uuid "7a0e4f6e-6a3a-4a0b-9c1e-0d6f3b2a1c01")
+		(name "antenna_keepout")
+		(hatch full 0.508)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.254)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads not_allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.508)
+			(thermal_bridge_width 0.508)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy -3.7 -2.3) (xy 3.7 -2.3) (xy 3.7 2.3) (xy -3.7 2.3)
+			)
+		)
+	)
+	(embedded_fonts no)
+)

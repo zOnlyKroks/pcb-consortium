@@ -1,0 +1,159 @@
+This product, formerly sold by ams AG, and before that optionally by either
+Applied Sensors GmbH, acam-messelectronic GmbH or Cambridge CMOS Sensors,
+is now owned and sold by
+
+
+
+
+                  ScioSense
+The technical content of this document under ams / Applied Sensors / acam-
+messelectronic / Cambridge CMOS Sensors is still valid.
+
+
+
+
+Contact information
+Headquarters:
+Sciosense B.V.
+High Tech Campus 10
+5656 AE Eindhoven
+The Netherlands
+info@sciosense.com
+www.sciosense.com
+Application Note: AS3935-AN04 – Hardware Design Guide
+
+
+
+
+AS3935
+Hardware Design Guide
+
+
+
+
+www.ams.com             Revision 1.2 / 17/06/13   page 1/4
+AS3935-AN04
+Hardware Design Guide
+
+
+
+Table of Contents
+
+1          Hardware Recommendations .............................................................................................. 3
+1.1        Antenna ................................................................................................................................ 3
+1.2        Layout .................................................................................................................................. 3
+
+
+Revision History
+
+Revision             Date                     Owner                   Description
+1.0                  06.06.2012               JPE                     Initial release
+1.1                  20.02.2013               JRY                     Update to corporate format
+1.2                  17.06.2013               JRY                     Correction of Antenna values for Premo antenna;
+                                                                      removal of Sumida antenna (antenna not in
+                                                                      production).
+
+
+
+
+www.ams.com                                               Revision 1.2 / 17/06/13                                                          page 2/4
+AS3935-AN04
+Hardware Design Guide
+
+
+
+1          Hardware Recommendations
+
+1.1        Antenna
+The antenna is specified to have an inductance of 100uH since the sensitivity of the antenna needs
+to correlate with the statistical analysis of Lightning done by ams in cooperation with the FIT (Florida
+institute of technology). The following table will give an overview of recommended antennas:
+Figure 1: Recommended Antennas
+
+Supplier                   Part number                                    Properties
+Coilcraft                  MA5532-AE                                      100uH, Q=34
+Premo                      SDTR1103-HF1-0100J                             100uH, Q=45
+
+
+Once the antenna has been chosen the next step is to calculate the parallel capacitor of the
+resonance circuit to tune it to a frequency of 500 kHz:
+
+Figure 2: Resonance Frequency Calculation
+
+Resonance              Capacitance             Measured         Calculated   Assembled
+frequency              calculation             inductance       capacitanc   Capacitance
+                                                                e
+              1                   1            L = 100uH        CR =         CA = 1013pF –
+ f RES              CR 
+           2 L  CR      2  f RES 2  L                    1.013nF      60pF = 953pF
+
+
+Since the internal tuning algorithm provides in total 120pF that can be put additionally in parallel to
+the external capacitance, it is recommended to subtract 60pF from the calculated value. It is
+recommended to centre the internal capacitor array of the AS3935 to 60pF in order to allow
+plus/minus balancing of the resonance frequency. The resonance frequency can be balanced
+between 485 to 515 kHz (±60pF). Therefore, a variation of ±15kHz of the external components can
+be compensated with the tuning. This feature allows assembling external components with lower
+precision which leads to a benefit in price. Furthermore it is possible to exclude soldering issues in
+production.
+Finally, the Q-factor of the antenna needs to be matched to a typical value of 15. Especially for the
+higher Q antennas it is necessary to place a resistor in parallel to the antenna. A typical value of
+10kOhm is sufficient to decreases the Q from 34 to approximately 15.
+
+1.2        Layout
+     Do not cross the SPI lines with the sensitive inputs of the antenna.
+     Below the 500 kHz LF antenna there should not be a GND plane, to avoid Eddy currents that
+      influence the sensitivity of the antenna.
+     Long wires between the antenna and the AS3935 should be avoided, since those wires could
+      catch up interferer that can lead to disturbers or false positives.
+     It is recommended to have the antenna close to the input of the AS3935 (within ~1-2cm) and to
+      keep the parasitic capacitance as low as possible.
+     Orientation of the antenna: Since lightning is not discharging straight, but in a zigzag pattern
+      and the distance is very far away, the orientation should not matter.
+
+www.ams.com                               Revision 1.2 / 17/06/13                                page 3/4
+AS3935-AN04
+Hardware Design Guide
+
+
+
+   Make sure that the GND plane is routed carefully.
+   Do not run SPI or any other interface on 500 kHz clock speed, in order to avoid any cross-
+    coupling that leads to disturbers or detected noise on the antenna.
+   Do not place any disturber or noise sources operating at 500 kHz close to the antenna (e.g.
+    DCDC converters, oscillators, interfaces etc.)
+
+
+Copyright
+Copyright © 1997-2012, ams AG, Tobelbader Strasse 30, 8141 Unterpremstaetten, Austria-Europe.
+Trademarks Registered ®. All rights reserved. The material herein may not be reproduced, adapted,
+merged, translated, stored, or used without the prior written consent of the copyright owner.
+All products and companies mentioned are trademarks or registered trademarks of their respective
+companies.
+
+
+Disclaimer
+Devices sold by ams AG are covered by the warranty and patent indemnification provisions
+appearing in its Term of Sale. ams AG makes no warranty, express, statutory, implied, or by
+description regarding the information set forth herein or regarding the freedom of the described
+devices from patent infringement. ams AG reserves the right to change specifications and prices at
+any time and without notice. Therefore, prior to designing this product into a system, it is necessary
+to check with ams AG for current information.
+This product is intended for use in normal commercial applications. Applications requiring extended
+temperature range, unusual environmental requirements, or high reliability applications, such as
+military, medical life-support or lifesustaining equipment are specifically not recommended without
+additional processing by ams AG for each application. For shipments of less than 100 parts the
+manufacturing flow might show deviations from the standard production flow, such as test flow or
+test location.
+The information furnished here by ams AG is believed to be correct and accurate. However, ams
+AG shall not be liable to recipient or any third party for any damages, including but not limited to
+personal injury, property damage, loss of profits, loss of use, interruption of business or indirect,
+special, incidental or consequential damages, of any kind, in connection with or arising out of the
+furnishing, performance or use of the technical data herein. No obligation or liability to recipient or
+any third party shall arise or flow out of ams AG rendering of technical or other services.
+
+
+
+
+www.ams.com                               Revision 1.2 / 17/06/13                                 page 4/4
+
