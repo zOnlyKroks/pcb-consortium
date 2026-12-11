@@ -1,0 +1,2354 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>C:\Users\finnr\Desktop\pcb-consortium\Sensor\LightningWeather\LightningWeather.kicad_sch</source>
+    <date>2026-12-11T13:58:12</date>
+    <tool>Eeschema 10.0.6</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>LightningWeather</title>
+        <company/>
+        <rev/>
+        <date/>
+        <source>LightningWeather.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="2" name="/USB-C and power/" tstamps="/188347d9-e88b-4168-931b-d97c6aaa47aa/">
+      <title_block>
+        <title>LightningWeather - USB-C, IP5306 charger + 5 V boost, 3V3</title>
+        <company/>
+        <rev/>
+        <date/>
+        <source>power.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="3" name="/ESP32-S3 + screen/" tstamps="/99976ac8-4f70-478f-8838-038065a9a146/">
+      <title_block>
+        <title>LightningWeather - ESP32-S3-WROOM-1-N16R8, 4.3in RGB screen (C7380512)</title>
+        <company/>
+        <rev/>
+        <date/>
+        <source>mcu.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="4" name="/Weather sensors/" tstamps="/007a9b76-e7d6-4dfc-8a6d-71711d51f515/">
+      <title_block>
+        <title>LightningWeather - BME280, BMP581, VEML6030, LIS2DW12 (I2C)</title>
+        <company/>
+        <rev/>
+        <date/>
+        <source>sensors.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="5" name="/AS3935/" tstamps="/3339826e-d58d-4354-a406-e8d664e63a2d/">
+      <title_block>
+        <title>LightningWeather - AS3935 lightning sensor (I2C, 3V3 direct)</title>
+        <company/>
+        <rev/>
+        <date/>
+        <source>lightning.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>10uF</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="LCSC Part #">C19702</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC Part #" value="C19702"/>
+      <property name="Sheetname" value="USB-C and power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/USB-C and power/" tstamps="/188347d9-e88b-4168-931b-d97c6aaa47aa/"/>
+      <tstamps>2183b97f-00fc-44ff-9345-d1c80649f115</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>22uF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="LCSC Part #">C45783</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC Part #" value="C45783"/>
+      <property name="Sheetname" value="USB-C and power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/USB-C and power/" tstamps="/188347d9-e88b-4168-931b-d97c6aaa47aa/"/>
+      <tstamps>ea89d7cf-8327-48cb-8ce9-f9fdd62d7c17</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>22uF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="LCSC Part #">C45783</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC Part #" value="C45783"/>
+      <property name="Sheetname" value="USB-C and power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/USB-C and power/" tstamps="/188347d9-e88b-4168-931b-d97c6aaa47aa/"/>
+      <tstamps>bac23187-d580-4f07-9d36-9752da03c736</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C4">
+      <value>22uF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="LCSC Part #">C45783</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC Part #" value="C45783"/>
+      <property name="Sheetname" value="USB-C and power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/USB-C and power/" tstamps="/188347d9-e88b-4168-931b-d97c6aaa47aa/"/>
+      <tstamps>aac9e7c9-462b-4600-b49d-ce2a9e1882e8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C5">
+      <value>22uF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="LCSC Part #">C45783</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC Part #" value="C45783"/>
+      <property name="Sheetname" value="USB-C and power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/USB-C and power/" tstamps="/188347d9-e88b-4168-931b-d97c6aaa47aa/"/>
+      <tstamps>ec9f28dd-bc9d-44e4-a849-e14e817d310e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C6">
+      <value>10uF</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="LCSC Part #">C19702</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC Part #" value="C19702"/>
+      <property name="Sheetname" value="USB-C and power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/USB-C and power/" tstamps="/188347d9-e88b-4168-931b-d97c6aaa47aa/"/>
+      <tstamps>6a5ef048-3cfe-4f15-84f3-9e9f7025c264</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C7">
+      <value>10uF</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="LCSC Part #">C19702</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC Part #" value="C19702"/>
+      <property name="Sheetname" value="USB-C and power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/USB-C and power/" tstamps="/188347d9-e88b-4168-931b-d97c6aaa47aa/"/>
+      <tstamps>b233d20d-05ab-4323-9d04-be701ce38025</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C8">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="LCSC Part #">C49678</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC Part #" value="C49678"/>
+      <property name="Sheetname" value="USB-C and power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/USB-C and power/" tstamps="/188347d9-e88b-4168-931b-d97c6aaa47aa/"/>
+      <tstamps>ea5d3a3e-3cc7-482f-a464-ca07d7544d4d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C9">
+      <value>22uF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="LCSC Part #">C45783</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC Part #" value="C45783"/>
+      <property name="Sheetname" value="USB-C and power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/USB-C and power/" tstamps="/188347d9-e88b-4168-931b-d97c6aaa47aa/"/>
+      <tstamps>f9f5cc37-6960-4805-a6b0-dd11b570ddb9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C10">
+      <value>22uF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="LCSC Part #">C45783</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC Part #" value="C45783"/>
+      <property name="Sheetname" value="USB-C and power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/USB-C and power/" tstamps="/188347d9-e88b-4168-931b-d97c6aaa47aa/"/>
+      <tstamps>7a5ad9c8-4f8a-4328-98bb-c3c5cd6f0e0e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>USB-C</value>
+      <footprint>Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12</footprint>
+      <datasheet>https://www.usb.org/sites/default/files/documents/usb_type-c.zip</datasheet>
+      <fields>
+        <field name="LCSC Part #">C165948</field>
+        <field name="Footprint">Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12</field>
+        <field name="Datasheet">https://www.usb.org/sites/default/files/documents/usb_type-c.zip</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="USB_C_Receptacle_USB2.0_16P" description="USB 2.0-only 16P Type-C Receptacle connector"/>
+      <property name="LCSC Part #" value="C165948"/>
+      <property name="Sheetname" value="USB-C and power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_keywords" value="usb universal serial bus type-C USB2.0"/>
+      <property name="ki_fp_filters" value="USB*C*Receptacle*"/>
+      <sheetpath names="/USB-C and power/" tstamps="/188347d9-e88b-4168-931b-d97c6aaa47aa/"/>
+      <tstamps>9123d730-e80e-499c-b06e-23ec64d0d871</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="SH"/>
+            <pin num="A1"/>
+            <pin num="A12"/>
+            <pin num="B1"/>
+            <pin num="B12"/>
+            <pin num="A4"/>
+            <pin num="A9"/>
+            <pin num="B4"/>
+            <pin num="B9"/>
+            <pin num="A5"/>
+            <pin num="B5"/>
+            <pin num="A7"/>
+            <pin num="B7"/>
+            <pin num="A6"/>
+            <pin num="B6"/>
+            <pin num="A8"/>
+            <pin num="B8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>LiPo 1S</value>
+      <footprint>Connector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal</footprint>
+      <fields>
+        <field name="Note">1 = BAT+, 2 = GND. No reverse-battery protection: check the cell's JST pinout before connecting</field>
+        <field name="Footprint">Connector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Note" value="1 = BAT+, 2 = GND. No reverse-battery protection: check the cell's JST pinout before connecting"/>
+      <property name="Sheetname" value="USB-C and power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/USB-C and power/" tstamps="/188347d9-e88b-4168-931b-d97c6aaa47aa/"/>
+      <tstamps>3ebe0b25-c1b1-4889-bbf2-3500a362c398</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L1">
+      <value>1uH</value>
+      <footprint>LightningWeather:IND-SMD_L5.8-W5.2</footprint>
+      <fields>
+        <field name="LCSC Part #">C5289411</field>
+        <field name="Note">XR XRCD54-1R0M, 5.9 A; datasheet asks for 1 uH</field>
+        <field name="Footprint">LightningWeather:IND-SMD_L5.8-W5.2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="L" description="Inductor"/>
+      <property name="LCSC Part #" value="C5289411"/>
+      <property name="Note" value="XR XRCD54-1R0M, 5.9 A; datasheet asks for 1 uH"/>
+      <property name="Sheetname" value="USB-C and power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
+      <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
+      <sheetpath names="/USB-C and power/" tstamps="/188347d9-e88b-4168-931b-d97c6aaa47aa/"/>
+      <tstamps>4d47d1d1-b164-40b7-a43f-84af5e015e23</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>5.1k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="LCSC Part #">C23186</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC Part #" value="C23186"/>
+      <property name="Sheetname" value="USB-C and power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/USB-C and power/" tstamps="/188347d9-e88b-4168-931b-d97c6aaa47aa/"/>
+      <tstamps>5fd21cdd-b15a-416d-8856-7e23bad04708</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>5.1k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="LCSC Part #">C23186</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC Part #" value="C23186"/>
+      <property name="Sheetname" value="USB-C and power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/USB-C and power/" tstamps="/188347d9-e88b-4168-931b-d97c6aaa47aa/"/>
+      <tstamps>db463be5-c038-4ed7-8699-b5d671f4f047</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>2R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="USB-C and power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/USB-C and power/" tstamps="/188347d9-e88b-4168-931b-d97c6aaa47aa/"/>
+      <tstamps>72c69d9f-a7d8-431b-a3a6-5e6b831789d9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R4">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="LCSC Part #">C25804</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC Part #" value="C25804"/>
+      <property name="Sheetname" value="USB-C and power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/USB-C and power/" tstamps="/188347d9-e88b-4168-931b-d97c6aaa47aa/"/>
+      <tstamps>49ba4edf-1536-486a-ab01-bc5263bb4911</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>2R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="USB-C and power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/USB-C and power/" tstamps="/188347d9-e88b-4168-931b-d97c6aaa47aa/"/>
+      <tstamps>3bbda3cb-80c1-4fd5-a096-b88956f2d527</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R6">
+      <value>220k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="USB-C and power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/USB-C and power/" tstamps="/188347d9-e88b-4168-931b-d97c6aaa47aa/"/>
+      <tstamps>dd5d584f-38c4-41af-99ea-076655354932</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R7">
+      <value>220k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="USB-C and power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/USB-C and power/" tstamps="/188347d9-e88b-4168-931b-d97c6aaa47aa/"/>
+      <tstamps>bbddb322-2581-47c2-98bd-508fc23071e7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW1">
+      <value>PWR</value>
+      <footprint>LightningWeather:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5</footprint>
+      <fields>
+        <field name="LCSC Part #">C318884</field>
+        <field name="Footprint">LightningWeather:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LightningWeather" part="SW_Tact_4P" description="Tactile switch, 4 pads: 1-2 and 3-4 internally connected (TS-1187A)"/>
+      <property name="LCSC Part #" value="C318884"/>
+      <property name="Sheetname" value="USB-C and power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/USB-C and power/" tstamps="/188347d9-e88b-4168-931b-d97c6aaa47aa/"/>
+      <tstamps>350b335d-7350-490a-a6fd-69e684357dae</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>USBLC6-2SC6</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-6</footprint>
+      <datasheet>https://www.st.com/resource/en/datasheet/usblc6-2.pdf</datasheet>
+      <fields>
+        <field name="LCSC Part #">C2687116</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-6</field>
+        <field name="Datasheet">https://www.st.com/resource/en/datasheet/usblc6-2.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Power_Protection" part="USBLC6-2SC6" description="Very low capacitance ESD protection diode, 2 data-line, SOT-23-6"/>
+      <property name="LCSC Part #" value="C2687116"/>
+      <property name="Sheetname" value="USB-C and power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_keywords" value="usb ethernet video"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/USB-C and power/" tstamps="/188347d9-e88b-4168-931b-d97c6aaa47aa/"/>
+      <tstamps>5848e2f3-edb2-48f5-a3e3-d46b5cceccc9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="5"/>
+            <pin num="2"/>
+            <pin num="6"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U2">
+      <value>IP5306</value>
+      <footprint>LightningWeather:ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP</footprint>
+      <datasheet>http://www.injoinic.com/</datasheet>
+      <fields>
+        <field name="LCSC Part #">C181692</field>
+        <field name="Note">Injoinic IP5306 (4.20 V battery version), eSOP-8. Needs a KEY press to start from battery only.</field>
+        <field name="Footprint">LightningWeather:ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP</field>
+        <field name="Datasheet">http://www.injoinic.com/</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LightningWeather" part="IP5306" description="Power bank SoC: 2.1 A charger + 5 V 2.1 A boost, LCSC C181692"/>
+      <property name="LCSC Part #" value="C181692"/>
+      <property name="Note" value="Injoinic IP5306 (4.20 V battery version), eSOP-8. Needs a KEY press to start from battery only."/>
+      <property name="Sheetname" value="USB-C and power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <sheetpath names="/USB-C and power/" tstamps="/188347d9-e88b-4168-931b-d97c6aaa47aa/"/>
+      <tstamps>090deed5-70c1-4abe-b8b3-373ada0acdff</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="5"/>
+            <pin num="8"/>
+            <pin num="7"/>
+            <pin num="9"/>
+            <pin num="6"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U3">
+      <value>AMS1117-3.3</value>
+      <footprint>Package_TO_SOT_SMD:SOT-223-3_TabPin2</footprint>
+      <datasheet>http://www.advanced-monolithic.com/pdf/ds1117.pdf</datasheet>
+      <fields>
+        <field name="LCSC Part #">C6186</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-223-3_TabPin2</field>
+        <field name="Datasheet">http://www.advanced-monolithic.com/pdf/ds1117.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Regulator_Linear" part="AMS1117-3.3" description="1A Low Dropout regulator, positive, 3.3V fixed output, SOT-223"/>
+      <property name="LCSC Part #" value="C6186"/>
+      <property name="Sheetname" value="USB-C and power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="ki_keywords" value="linear regulator ldo fixed positive"/>
+      <property name="ki_fp_filters" value="SOT?223*TabPin2*"/>
+      <sheetpath names="/USB-C and power/" tstamps="/188347d9-e88b-4168-931b-d97c6aaa47aa/"/>
+      <tstamps>4b5246a6-a136-4f47-9e62-9cab62b4a816</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C11">
+      <value>10uF</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="LCSC Part #">C19702</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC Part #" value="C19702"/>
+      <property name="Sheetname" value="ESP32-S3 + screen"/>
+      <property name="Sheetfile" value="mcu.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/ESP32-S3 + screen/" tstamps="/99976ac8-4f70-478f-8838-038065a9a146/"/>
+      <tstamps>7c789e0a-eaa7-40dd-8f7b-d38283c2c5ef</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C12">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="LCSC Part #">C49678</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC Part #" value="C49678"/>
+      <property name="Sheetname" value="ESP32-S3 + screen"/>
+      <property name="Sheetfile" value="mcu.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/ESP32-S3 + screen/" tstamps="/99976ac8-4f70-478f-8838-038065a9a146/"/>
+      <tstamps>f989c818-faba-4d52-86f3-9941b07a7129</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C13">
+      <value>1uF</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="LCSC Part #">C15849</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC Part #" value="C15849"/>
+      <property name="Sheetname" value="ESP32-S3 + screen"/>
+      <property name="Sheetfile" value="mcu.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/ESP32-S3 + screen/" tstamps="/99976ac8-4f70-478f-8838-038065a9a146/"/>
+      <tstamps>efeff05f-dd22-4946-9195-7afc3ae39312</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>FPC 40P RGB</value>
+      <footprint>LightningWeather:FPC-40P-0.5mm-MLD-FPC-0.5RG-H20</footprint>
+      <fields>
+        <field name="LCSC Part #">C54525347</field>
+        <field name="Note">straight FFC to the LCKFB module RGB_FPC, pin N to pin N; module needs 5 V only</field>
+        <field name="Footprint">LightningWeather:FPC-40P-0.5mm-MLD-FPC-0.5RG-H20</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LightningWeather" part="FPC_40P_RGB" description="40-pin 0.5 mm FPC to the LCKFB 4.3in RGB screen module C7380512 (LCSC C54525347)"/>
+      <property name="LCSC Part #" value="C54525347"/>
+      <property name="Note" value="straight FFC to the LCKFB module RGB_FPC, pin N to pin N; module needs 5 V only"/>
+      <property name="Sheetname" value="ESP32-S3 + screen"/>
+      <property name="Sheetfile" value="mcu.kicad_sch"/>
+      <sheetpath names="/ESP32-S3 + screen/" tstamps="/99976ac8-4f70-478f-8838-038065a9a146/"/>
+      <tstamps>516a5d27-b05f-4fb0-a8cf-2d16e273f825</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="19"/>
+            <pin num="20"/>
+            <pin num="21"/>
+            <pin num="22"/>
+            <pin num="23"/>
+            <pin num="24"/>
+            <pin num="25"/>
+            <pin num="26"/>
+            <pin num="27"/>
+            <pin num="28"/>
+            <pin num="29"/>
+            <pin num="30"/>
+            <pin num="31"/>
+            <pin num="32"/>
+            <pin num="33"/>
+            <pin num="34"/>
+            <pin num="35"/>
+            <pin num="36"/>
+            <pin num="37"/>
+            <pin num="38"/>
+            <pin num="39"/>
+            <pin num="40"/>
+            <pin num="41"/>
+            <pin num="42"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R8">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="LCSC Part #">C25804</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC Part #" value="C25804"/>
+      <property name="Sheetname" value="ESP32-S3 + screen"/>
+      <property name="Sheetfile" value="mcu.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/ESP32-S3 + screen/" tstamps="/99976ac8-4f70-478f-8838-038065a9a146/"/>
+      <tstamps>dad31ab9-9ab3-440d-ac92-d3314efbe8b4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R9">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="LCSC Part #">C25804</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC Part #" value="C25804"/>
+      <property name="Sheetname" value="ESP32-S3 + screen"/>
+      <property name="Sheetfile" value="mcu.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/ESP32-S3 + screen/" tstamps="/99976ac8-4f70-478f-8838-038065a9a146/"/>
+      <tstamps>f865f13c-625d-460d-9243-84755919b7e5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW2">
+      <value>RESET</value>
+      <footprint>LightningWeather:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5</footprint>
+      <fields>
+        <field name="LCSC Part #">C318884</field>
+        <field name="Footprint">LightningWeather:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LightningWeather" part="SW_Tact_4P" description="Tactile switch, 4 pads: 1-2 and 3-4 internally connected (TS-1187A)"/>
+      <property name="LCSC Part #" value="C318884"/>
+      <property name="Sheetname" value="ESP32-S3 + screen"/>
+      <property name="Sheetfile" value="mcu.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/ESP32-S3 + screen/" tstamps="/99976ac8-4f70-478f-8838-038065a9a146/"/>
+      <tstamps>83d534ff-74a2-423a-80eb-bf3e76e9a723</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW3">
+      <value>BOOT</value>
+      <footprint>LightningWeather:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5</footprint>
+      <fields>
+        <field name="LCSC Part #">C318884</field>
+        <field name="Footprint">LightningWeather:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LightningWeather" part="SW_Tact_4P" description="Tactile switch, 4 pads: 1-2 and 3-4 internally connected (TS-1187A)"/>
+      <property name="LCSC Part #" value="C318884"/>
+      <property name="Sheetname" value="ESP32-S3 + screen"/>
+      <property name="Sheetfile" value="mcu.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/ESP32-S3 + screen/" tstamps="/99976ac8-4f70-478f-8838-038065a9a146/"/>
+      <tstamps>bcc82691-8fd3-48c8-9dc3-921cd9236cb4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U4">
+      <value>ESP32-S3-WROOM-1-N16R8</value>
+      <footprint>RF_Module:ESP32-S3-WROOM-1</footprint>
+      <datasheet>https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf</datasheet>
+      <fields>
+        <field name="LCSC Part #">C2913202</field>
+        <field name="Footprint">RF_Module:ESP32-S3-WROOM-1</field>
+        <field name="Datasheet">https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RF_Module" part="ESP32-S3-WROOM-1" description="RF Module, ESP32-S3 SoC, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 3.3V, onboard antenna, SMD"/>
+      <property name="LCSC Part #" value="C2913202"/>
+      <property name="Sheetname" value="ESP32-S3 + screen"/>
+      <property name="Sheetfile" value="mcu.kicad_sch"/>
+      <property name="ki_keywords" value="RF Radio BT ESP ESP32-S3 Espressif onboard PCB antenna"/>
+      <property name="ki_fp_filters" value="ESP32?S3?WROOM?1*"/>
+      <sheetpath names="/ESP32-S3 + screen/" tstamps="/99976ac8-4f70-478f-8838-038065a9a146/"/>
+      <tstamps>61ed3711-dfa5-4cc6-9dff-03121ae32c30</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="27"/>
+            <pin num="39"/>
+            <pin num="38"/>
+            <pin num="15"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="12"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="19"/>
+            <pin num="20"/>
+            <pin num="21"/>
+            <pin num="22"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="2"/>
+            <pin num="41"/>
+            <pin num="1"/>
+            <pin num="40"/>
+            <pin num="37"/>
+            <pin num="36"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="23"/>
+            <pin num="28"/>
+            <pin num="29"/>
+            <pin num="30"/>
+            <pin num="31"/>
+            <pin num="32"/>
+            <pin num="33"/>
+            <pin num="34"/>
+            <pin num="35"/>
+            <pin num="26"/>
+            <pin num="16"/>
+            <pin num="24"/>
+            <pin num="25"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C14">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="LCSC Part #">C49678</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC Part #" value="C49678"/>
+      <property name="Sheetname" value="Weather sensors"/>
+      <property name="Sheetfile" value="sensors.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Weather sensors/" tstamps="/007a9b76-e7d6-4dfc-8a6d-71711d51f515/"/>
+      <tstamps>5982d754-43ea-4733-b87b-e846c2dbac8e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C15">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="LCSC Part #">C49678</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC Part #" value="C49678"/>
+      <property name="Sheetname" value="Weather sensors"/>
+      <property name="Sheetfile" value="sensors.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Weather sensors/" tstamps="/007a9b76-e7d6-4dfc-8a6d-71711d51f515/"/>
+      <tstamps>8f86eb92-c1c0-44eb-b77b-5cd504a07fa5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C16">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="LCSC Part #">C49678</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC Part #" value="C49678"/>
+      <property name="Sheetname" value="Weather sensors"/>
+      <property name="Sheetfile" value="sensors.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Weather sensors/" tstamps="/007a9b76-e7d6-4dfc-8a6d-71711d51f515/"/>
+      <tstamps>8cbf0e31-31f0-40b0-8b61-671a22497ac6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C17">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="LCSC Part #">C49678</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC Part #" value="C49678"/>
+      <property name="Sheetname" value="Weather sensors"/>
+      <property name="Sheetfile" value="sensors.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Weather sensors/" tstamps="/007a9b76-e7d6-4dfc-8a6d-71711d51f515/"/>
+      <tstamps>f2139328-30d5-425a-a256-8b3c1a3604f2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U6">
+      <value>BME280</value>
+      <footprint>Package_LGA:Bosch_LGA-8_2.5x2.5mm_P0.65mm_ClockwisePinNumbering</footprint>
+      <datasheet>https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf</datasheet>
+      <fields>
+        <field name="LCSC Part #">C92489</field>
+        <field name="Note">SDO low = 0x76; CSB high = I2C. Keep away from heat (LiPo, LDO, backlight): edge + slot on the board</field>
+        <field name="Footprint">Package_LGA:Bosch_LGA-8_2.5x2.5mm_P0.65mm_ClockwisePinNumbering</field>
+        <field name="Datasheet">https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Sensor" part="BME280" description="3-in-1 sensor, humidity, pressure, temperature, I2C and SPI interface, 1.71-3.6V, LGA-8"/>
+      <property name="LCSC Part #" value="C92489"/>
+      <property name="Note" value="SDO low = 0x76; CSB high = I2C. Keep away from heat (LiPo, LDO, backlight): edge + slot on the board"/>
+      <property name="Sheetname" value="Weather sensors"/>
+      <property name="Sheetfile" value="sensors.kicad_sch"/>
+      <property name="ki_keywords" value="Bosch pressure humidity temperature environment environmental measurement digital"/>
+      <property name="ki_fp_filters" value="*LGA*2.5x2.5mm*P0.65mm*Clockwise*"/>
+      <sheetpath names="/Weather sensors/" tstamps="/007a9b76-e7d6-4dfc-8a6d-71711d51f515/"/>
+      <tstamps>4eafd52e-cdd7-46af-adcd-11e3e9fe65e3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="6"/>
+            <pin num="1"/>
+            <pin num="8"/>
+            <pin num="7"/>
+            <pin num="5"/>
+            <pin num="4"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U7">
+      <value>BMP581</value>
+      <footprint>LightningWeather:LGA-10_2x2mm_P0.5mm_BMP581</footprint>
+      <fields>
+        <field name="LCSC Part #">C5362283</field>
+        <field name="Note">SDO low = 0x46, CSB high = I2C, VDD = VDDIO = 3V3, INT tied to GND as the datasheet suggests</field>
+        <field name="Footprint">LightningWeather:LGA-10_2x2mm_P0.5mm_BMP581</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LightningWeather" part="BMP581" description="Pressure sensor, I2C 0x46 (SDO low), CSB high = I2C (LCSC C5362283)"/>
+      <property name="LCSC Part #" value="C5362283"/>
+      <property name="Note" value="SDO low = 0x46, CSB high = I2C, VDD = VDDIO = 3V3, INT tied to GND as the datasheet suggests"/>
+      <property name="Sheetname" value="Weather sensors"/>
+      <property name="Sheetfile" value="sensors.kicad_sch"/>
+      <sheetpath names="/Weather sensors/" tstamps="/007a9b76-e7d6-4dfc-8a6d-71711d51f515/"/>
+      <tstamps>b25e24e3-8436-404d-bf75-75cc28832984</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="10"/>
+            <pin num="3"/>
+            <pin num="1"/>
+            <pin num="8"/>
+            <pin num="6"/>
+            <pin num="9"/>
+            <pin num="5"/>
+            <pin num="7"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U8">
+      <value>VEML6030</value>
+      <footprint>LightningWeather:SENSORS-SMD_VEML6030</footprint>
+      <datasheet>https://lcsc.com/product-detail/Ambient-Light-Sensors_VISHAY_VEML6030_VEML6030_C132182.html</datasheet>
+      <fields>
+        <field name="LCSC Part #">C132182</field>
+        <field name="Note">ADDR low = 0x10; INT open-drain, unused</field>
+        <field name="Footprint">LightningWeather:SENSORS-SMD_VEML6030</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Ambient-Light-Sensors_VISHAY_VEML6030_VEML6030_C132182.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LightningWeather" part="VEML6030" description=""/>
+      <property name="LCSC Part #" value="C132182"/>
+      <property name="Note" value="ADDR low = 0x10; INT open-drain, unused"/>
+      <property name="Sheetname" value="Weather sensors"/>
+      <property name="Sheetfile" value="sensors.kicad_sch"/>
+      <property name="ki_keywords" value="Ambient Light Sensors"/>
+      <sheetpath names="/Weather sensors/" tstamps="/007a9b76-e7d6-4dfc-8a6d-71711d51f515/"/>
+      <tstamps>27bde221-89b3-4cf9-b6c6-ef01b2b11d46</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="6"/>
+            <pin num="5"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U9">
+      <value>LIS2DW12</value>
+      <footprint>LightningWeather:LGA-12_2x2mm_P0.5mm_LIS2DW12</footprint>
+      <fields>
+        <field name="LCSC Part #">C189624</field>
+        <field name="Note">SA0 low = 0x18, CS high = I2C, RES to GND; INT1 -&gt; IMU_INT (tilt / tap-to-wake)</field>
+        <field name="Footprint">LightningWeather:LGA-12_2x2mm_P0.5mm_LIS2DW12</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LightningWeather" part="LIS2DW12" description="3-axis accelerometer, I2C 0x18 (SA0 low), CS high = I2C (LCSC C189624)"/>
+      <property name="LCSC Part #" value="C189624"/>
+      <property name="Note" value="SA0 low = 0x18, CS high = I2C, RES to GND; INT1 -&gt; IMU_INT (tilt / tap-to-wake)"/>
+      <property name="Sheetname" value="Weather sensors"/>
+      <property name="Sheetfile" value="sensors.kicad_sch"/>
+      <sheetpath names="/Weather sensors/" tstamps="/007a9b76-e7d6-4dfc-8a6d-71711d51f515/"/>
+      <tstamps>79c30903-ce62-4456-ad51-a2c1d5dba891</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="4"/>
+            <pin num="1"/>
+            <pin num="6"/>
+            <pin num="9"/>
+            <pin num="8"/>
+            <pin num="10"/>
+            <pin num="7"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="12"/>
+            <pin num="11"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C18">
+      <value>1uF</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="LCSC Part #">C15849</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC Part #" value="C15849"/>
+      <property name="Sheetname" value="AS3935"/>
+      <property name="Sheetfile" value="lightning.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/AS3935/" tstamps="/3339826e-d58d-4354-a406-e8d664e63a2d/"/>
+      <tstamps>d70bf684-60f1-496d-b68d-42719cb0bf97</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C20">
+      <value>10uF</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="LCSC Part #">C19702</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC Part #" value="C19702"/>
+      <property name="Sheetname" value="AS3935"/>
+      <property name="Sheetfile" value="lightning.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/AS3935/" tstamps="/3339826e-d58d-4354-a406-e8d664e63a2d/"/>
+      <tstamps>f5feacf1-52e5-4495-9049-8629711be8cb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C21">
+      <value>953pF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Note">C0G 1 %; 1 nF is the nearest standard value (+/- internal trim)</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Note" value="C0G 1 %; 1 nF is the nearest standard value (+/- internal trim)"/>
+      <property name="Sheetname" value="AS3935"/>
+      <property name="Sheetfile" value="lightning.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/AS3935/" tstamps="/3339826e-d58d-4354-a406-e8d664e63a2d/"/>
+      <tstamps>35e779a4-752c-4162-9558-a4ad310c2f92</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="FB1">
+      <value>600R@100MHz</value>
+      <footprint>Inductor_SMD:L_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Inductor_SMD:L_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="FerriteBead" description="Ferrite bead"/>
+      <property name="Sheetname" value="AS3935"/>
+      <property name="Sheetfile" value="lightning.kicad_sch"/>
+      <property name="ki_keywords" value="L ferrite bead inductor filter"/>
+      <property name="ki_fp_filters" value="Inductor_* L_* *Ferrite*"/>
+      <sheetpath names="/AS3935/" tstamps="/3339826e-d58d-4354-a406-e8d664e63a2d/"/>
+      <tstamps>e9303acd-59fe-4481-a0c9-a918373ef96f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L2">
+      <value>100uH</value>
+      <footprint>LightningWeather:Antenna_MA5532-AE</footprint>
+      <fields>
+        <field name="Note">Coilcraft MA5532-AE or Premo SDTR1103-HF1-0100J, 100 uH</field>
+        <field name="Footprint">LightningWeather:Antenna_MA5532-AE</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="L" description="Inductor"/>
+      <property name="Note" value="Coilcraft MA5532-AE or Premo SDTR1103-HF1-0100J, 100 uH"/>
+      <property name="Sheetname" value="AS3935"/>
+      <property name="Sheetfile" value="lightning.kicad_sch"/>
+      <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
+      <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
+      <sheetpath names="/AS3935/" tstamps="/3339826e-d58d-4354-a406-e8d664e63a2d/"/>
+      <tstamps>7d94c82a-17fe-4b24-a549-b10e35c6eaa0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R10">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="LCSC Part #">C25804</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC Part #" value="C25804"/>
+      <property name="Sheetname" value="AS3935"/>
+      <property name="Sheetfile" value="lightning.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/AS3935/" tstamps="/3339826e-d58d-4354-a406-e8d664e63a2d/"/>
+      <tstamps>3762fd03-1ae4-436c-84a3-18b93cd7a06b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U5">
+      <value>AS3935</value>
+      <footprint>Package_DFN_QFN:QFN-16-1EP_4x4mm_P0.65mm_EP2.7x2.7mm</footprint>
+      <datasheet>datasheets/AS3935.pdf</datasheet>
+      <fields>
+        <field name="Note">ScioSense/ams AS3935-BQFT (C3178344, NOT in stock at LCSC), MLPQ-16 4x4</field>
+        <field name="Footprint">Package_DFN_QFN:QFN-16-1EP_4x4mm_P0.65mm_EP2.7x2.7mm</field>
+        <field name="Datasheet">datasheets/AS3935.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LightningWeather" part="AS3935" description="Franklin lightning sensor, 16LD MLPQ 4x4, SPI/I2C, 500 kHz antenna"/>
+      <property name="Note" value="ScioSense/ams AS3935-BQFT (C3178344, NOT in stock at LCSC), MLPQ-16 4x4"/>
+      <property name="Sheetname" value="AS3935"/>
+      <property name="Sheetfile" value="lightning.kicad_sch"/>
+      <sheetpath names="/AS3935/" tstamps="/3339826e-d58d-4354-a406-e8d664e63a2d/"/>
+      <tstamps>04988634-915a-491d-84b4-ce4009014a40</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="1"/>
+            <pin num="7"/>
+            <pin num="5"/>
+            <pin num="15"/>
+            <pin num="6"/>
+            <pin num="4"/>
+            <pin num="17"/>
+            <pin num="14"/>
+            <pin num="16"/>
+            <pin num="9"/>
+            <pin num="8"/>
+            <pin num="11"/>
+            <pin num="13"/>
+            <pin num="12"/>
+            <pin num="10"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Connector" part="USB_C_Receptacle_USB2.0_16P">
+      <description>USB 2.0-only 16P Type-C Receptacle connector</description>
+      <docs>https://www.usb.org/sites/default/files/documents/usb_type-c.zip</docs>
+      <footprints>
+        <fp>USB*C*Receptacle*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">USB_C_Receptacle_USB2.0_16P</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://www.usb.org/sites/default/files/documents/usb_type-c.zip</field>
+        <field name="Description">USB 2.0-only 16P Type-C Receptacle connector</field>
+      </fields>
+      <pins>
+        <pin num="A1" name="GND" type="passive"/>
+        <pin num="A4" name="VBUS" type="passive"/>
+        <pin num="A5" name="CC1" type="bidirectional"/>
+        <pin num="A6" name="D+" type="bidirectional"/>
+        <pin num="A7" name="D-" type="bidirectional"/>
+        <pin num="A8" name="SBU1" type="bidirectional"/>
+        <pin num="A9" name="VBUS" type="passive"/>
+        <pin num="A12" name="GND" type="passive"/>
+        <pin num="B1" name="GND" type="passive"/>
+        <pin num="B4" name="VBUS" type="passive"/>
+        <pin num="B5" name="CC2" type="bidirectional"/>
+        <pin num="B6" name="D+" type="bidirectional"/>
+        <pin num="B7" name="D-" type="bidirectional"/>
+        <pin num="B8" name="SBU2" type="bidirectional"/>
+        <pin num="B9" name="VBUS" type="passive"/>
+        <pin num="B12" name="GND" type="passive"/>
+        <pin num="SH" name="SHIELD" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x02">
+      <description>Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x02</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="C">
+      <description>Unpolarized capacitor</description>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="FerriteBead">
+      <description>Ferrite bead</description>
+      <footprints>
+        <fp>Inductor_*</fp>
+        <fp>L_*</fp>
+        <fp>*Ferrite*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">FB</field>
+        <field name="Value">FerriteBead</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Ferrite bead</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="L">
+      <description>Inductor</description>
+      <footprints>
+        <fp>Choke_*</fp>
+        <fp>*Coil*</fp>
+        <fp>Inductor_*</fp>
+        <fp>L_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">L</field>
+        <field name="Value">L</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Inductor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="R">
+      <description>Resistor</description>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="LightningWeather" part="AS3935">
+      <description>Franklin lightning sensor, 16LD MLPQ 4x4, SPI/I2C, 500 kHz antenna</description>
+      <docs>datasheets/AS3935.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">AS3935</field>
+        <field name="Footprint">Package_DFN_QFN:QFN-16-1EP_4x4mm_P0.65mm_EP2.7x2.7mm</field>
+        <field name="Datasheet">datasheets/AS3935.pdf</field>
+        <field name="Description">Franklin lightning sensor, 16LD MLPQ 4x4, SPI/I2C, 500 kHz antenna</field>
+      </fields>
+      <pins>
+        <pin num="1" name="ACG" type="passive"/>
+        <pin num="2" name="INN" type="passive"/>
+        <pin num="3" name="INP" type="passive"/>
+        <pin num="4" name="GND" type="power_in"/>
+        <pin num="5" name="VDD" type="power_in"/>
+        <pin num="6" name="VREG" type="power_in"/>
+        <pin num="7" name="EN_VREG" type="input"/>
+        <pin num="8" name="~{CS}" type="input"/>
+        <pin num="9" name="SI" type="input"/>
+        <pin num="10" name="IRQ" type="output"/>
+        <pin num="11" name="SCL" type="input"/>
+        <pin num="12" name="MISO" type="tri_state"/>
+        <pin num="13" name="MOSI" type="input"/>
+        <pin num="14" name="NC" type="no_connect"/>
+        <pin num="15" name="ADD0" type="input"/>
+        <pin num="16" name="ADD1" type="input"/>
+        <pin num="17" name="GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="LightningWeather" part="BMP581">
+      <description>Pressure sensor, I2C 0x46 (SDO low), CSB high = I2C (LCSC C5362283)</description>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">BMP581</field>
+        <field name="Footprint">LightningWeather:LGA-10_2x2mm_P0.5mm_BMP581</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pressure sensor, I2C 0x46 (SDO low), CSB high = I2C (LCSC C5362283)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VDDIO" type="power_in"/>
+        <pin num="2" name="SCK/SCL" type="input"/>
+        <pin num="3" name="VSS" type="power_in"/>
+        <pin num="4" name="SDI/SDA" type="bidirectional"/>
+        <pin num="5" name="SDO" type="input"/>
+        <pin num="6" name="CSB" type="input"/>
+        <pin num="7" name="INT" type="passive"/>
+        <pin num="8" name="VSS" type="power_in"/>
+        <pin num="9" name="VSS" type="power_in"/>
+        <pin num="10" name="VDD" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="LightningWeather" part="FPC_40P_RGB">
+      <description>40-pin 0.5 mm FPC to the LCKFB 4.3in RGB screen module C7380512 (LCSC C54525347)</description>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">FPC_40P_RGB</field>
+        <field name="Footprint">LightningWeather:FPC-40P-0.5mm-MLD-FPC-0.5RG-H20</field>
+        <field name="Datasheet"/>
+        <field name="Description">40-pin 0.5 mm FPC to the LCKFB 4.3in RGB screen module C7380512 (LCSC C54525347)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="CT_SDA" type="bidirectional"/>
+        <pin num="2" name="CT_SCL" type="bidirectional"/>
+        <pin num="3" name="CT_INT" type="bidirectional"/>
+        <pin num="4" name="CT_RST" type="bidirectional"/>
+        <pin num="5" name="MOSI" type="bidirectional"/>
+        <pin num="6" name="MISO" type="bidirectional"/>
+        <pin num="7" name="SCK" type="bidirectional"/>
+        <pin num="8" name="CS" type="bidirectional"/>
+        <pin num="9" name="DE" type="bidirectional"/>
+        <pin num="10" name="VSYNC" type="bidirectional"/>
+        <pin num="11" name="HSYNC" type="bidirectional"/>
+        <pin num="12" name="PCLK" type="bidirectional"/>
+        <pin num="13" name="B7" type="bidirectional"/>
+        <pin num="14" name="B6" type="bidirectional"/>
+        <pin num="15" name="B5" type="bidirectional"/>
+        <pin num="16" name="B4" type="bidirectional"/>
+        <pin num="17" name="B3" type="bidirectional"/>
+        <pin num="18" name="GND" type="passive"/>
+        <pin num="19" name="GND" type="passive"/>
+        <pin num="20" name="GND" type="passive"/>
+        <pin num="21" name="G7" type="bidirectional"/>
+        <pin num="22" name="G6" type="bidirectional"/>
+        <pin num="23" name="G5" type="bidirectional"/>
+        <pin num="24" name="G4" type="bidirectional"/>
+        <pin num="25" name="G3" type="bidirectional"/>
+        <pin num="26" name="G2" type="bidirectional"/>
+        <pin num="27" name="GND" type="passive"/>
+        <pin num="28" name="GND" type="passive"/>
+        <pin num="29" name="R7" type="bidirectional"/>
+        <pin num="30" name="R6" type="bidirectional"/>
+        <pin num="31" name="R5" type="bidirectional"/>
+        <pin num="32" name="R4" type="bidirectional"/>
+        <pin num="33" name="R3" type="bidirectional"/>
+        <pin num="34" name="GND" type="passive"/>
+        <pin num="35" name="GND" type="passive"/>
+        <pin num="36" name="GND" type="passive"/>
+        <pin num="37" name="GND" type="passive"/>
+        <pin num="38" name="BLK" type="bidirectional"/>
+        <pin num="39" name="GND" type="passive"/>
+        <pin num="40" name="5V" type="power_in"/>
+        <pin num="41" name="SH" type="passive"/>
+        <pin num="42" name="SH" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="LightningWeather" part="IP5306">
+      <description>Power bank SoC: 2.1 A charger + 5 V 2.1 A boost, LCSC C181692</description>
+      <docs>http://www.injoinic.com/</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">IP5306</field>
+        <field name="Footprint">LightningWeather:ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP</field>
+        <field name="Datasheet">http://www.injoinic.com/</field>
+        <field name="Description">Power bank SoC: 2.1 A charger + 5 V 2.1 A boost, LCSC C181692</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN" type="power_in"/>
+        <pin num="2" name="LED1" type="output"/>
+        <pin num="3" name="LED2" type="output"/>
+        <pin num="4" name="LED3" type="output"/>
+        <pin num="5" name="KEY" type="input"/>
+        <pin num="6" name="BAT" type="bidirectional"/>
+        <pin num="7" name="SW" type="passive"/>
+        <pin num="8" name="VOUT" type="power_out"/>
+        <pin num="9" name="GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="LightningWeather" part="LIS2DW12">
+      <description>3-axis accelerometer, I2C 0x18 (SA0 low), CS high = I2C (LCSC C189624)</description>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">LIS2DW12</field>
+        <field name="Footprint">LightningWeather:LGA-12_2x2mm_P0.5mm_LIS2DW12</field>
+        <field name="Datasheet"/>
+        <field name="Description">3-axis accelerometer, I2C 0x18 (SA0 low), CS high = I2C (LCSC C189624)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="SCL" type="input"/>
+        <pin num="2" name="CS" type="input"/>
+        <pin num="3" name="SDO/SA0" type="input"/>
+        <pin num="4" name="SDA" type="bidirectional"/>
+        <pin num="5" name="NC" type="no_connect"/>
+        <pin num="6" name="GND" type="power_in"/>
+        <pin num="7" name="RES" type="input"/>
+        <pin num="8" name="GND" type="power_in"/>
+        <pin num="9" name="VDD" type="power_in"/>
+        <pin num="10" name="VDDIO" type="power_in"/>
+        <pin num="11" name="INT2" type="output"/>
+        <pin num="12" name="INT1" type="output"/>
+      </pins>
+    </libpart>
+    <libpart lib="LightningWeather" part="SW_Tact_4P">
+      <description>Tactile switch, 4 pads: 1-2 and 3-4 internally connected (TS-1187A)</description>
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">SW_Push</field>
+        <field name="Footprint">LightningWeather:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5</field>
+        <field name="Datasheet"/>
+        <field name="Description">Tactile switch, 4 pads: 1-2 and 3-4 internally connected (TS-1187A)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="1" type="passive"/>
+        <pin num="3" name="2" type="passive"/>
+        <pin num="4" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="LightningWeather" part="VEML6030">
+      <docs>https://lcsc.com/product-detail/Ambient-Light-Sensors_VISHAY_VEML6030_VEML6030_C132182.html</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">VEML6030</field>
+        <field name="Footprint">LightningWeather:SENSORS-SMD_VEML6030</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Ambient-Light-Sensors_VISHAY_VEML6030_VEML6030_C132182.html</field>
+        <field name="Description"/>
+        <field name="Manufacturer">VISHAY(威世)</field>
+        <field name="MPN">VEML6030</field>
+        <field name="LCSC Part">C132182</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="unspecified"/>
+        <pin num="2" name="SDA" type="unspecified"/>
+        <pin num="3" name="INT" type="unspecified"/>
+        <pin num="4" name="ADD" type="unspecified"/>
+        <pin num="5" name="SCL" type="unspecified"/>
+        <pin num="6" name="VDD" type="unspecified"/>
+      </pins>
+    </libpart>
+    <libpart lib="Power_Protection" part="USBLC6-2SC6">
+      <description>Very low capacitance ESD protection diode, 2 data-line, SOT-23-6</description>
+      <docs>https://www.st.com/resource/en/datasheet/usblc6-2.pdf</docs>
+      <footprints>
+        <fp>SOT?23*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">USBLC6-2SC6</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-6</field>
+        <field name="Datasheet">https://www.st.com/resource/en/datasheet/usblc6-2.pdf</field>
+        <field name="Description">Very low capacitance ESD protection diode, 2 data-line, SOT-23-6</field>
+      </fields>
+      <pins>
+        <pin num="1" name="I/O1" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="I/O2" type="passive"/>
+        <pin num="4" name="I/O2" type="passive"/>
+        <pin num="5" name="VBUS" type="passive"/>
+        <pin num="6" name="I/O1" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="RF_Module" part="ESP32-S3-WROOM-1">
+      <description>RF Module, ESP32-S3 SoC, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 3.3V, onboard antenna, SMD</description>
+      <docs>https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf</docs>
+      <footprints>
+        <fp>ESP32?S3?WROOM?1*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">ESP32-S3-WROOM-1</field>
+        <field name="Footprint">RF_Module:ESP32-S3-WROOM-1</field>
+        <field name="Datasheet">https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf</field>
+        <field name="Description">RF Module, ESP32-S3 SoC, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 3.3V, onboard antenna, SMD</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="power_in"/>
+        <pin num="2" name="3V3" type="power_in"/>
+        <pin num="3" name="EN" type="input"/>
+        <pin num="4" name="IO4" type="bidirectional"/>
+        <pin num="5" name="IO5" type="bidirectional"/>
+        <pin num="6" name="IO6" type="bidirectional"/>
+        <pin num="7" name="IO7" type="bidirectional"/>
+        <pin num="8" name="IO15" type="bidirectional"/>
+        <pin num="9" name="IO16" type="bidirectional"/>
+        <pin num="10" name="IO17" type="bidirectional"/>
+        <pin num="11" name="IO18" type="bidirectional"/>
+        <pin num="12" name="IO8" type="bidirectional"/>
+        <pin num="13" name="USB_D-" type="bidirectional"/>
+        <pin num="14" name="USB_D+" type="bidirectional"/>
+        <pin num="15" name="IO3" type="bidirectional"/>
+        <pin num="16" name="IO46" type="bidirectional"/>
+        <pin num="17" name="IO9" type="bidirectional"/>
+        <pin num="18" name="IO10" type="bidirectional"/>
+        <pin num="19" name="IO11" type="bidirectional"/>
+        <pin num="20" name="IO12" type="bidirectional"/>
+        <pin num="21" name="IO13" type="bidirectional"/>
+        <pin num="22" name="IO14" type="bidirectional"/>
+        <pin num="23" name="IO21" type="bidirectional"/>
+        <pin num="24" name="IO47" type="bidirectional"/>
+        <pin num="25" name="IO48" type="bidirectional"/>
+        <pin num="26" name="IO45" type="bidirectional"/>
+        <pin num="27" name="IO0" type="bidirectional"/>
+        <pin num="28" name="IO35" type="bidirectional"/>
+        <pin num="29" name="IO36" type="bidirectional"/>
+        <pin num="30" name="IO37" type="bidirectional"/>
+        <pin num="31" name="IO38" type="bidirectional"/>
+        <pin num="32" name="IO39" type="bidirectional"/>
+        <pin num="33" name="IO40" type="bidirectional"/>
+        <pin num="34" name="IO41" type="bidirectional"/>
+        <pin num="35" name="IO42" type="bidirectional"/>
+        <pin num="36" name="RXD0" type="bidirectional"/>
+        <pin num="37" name="TXD0" type="bidirectional"/>
+        <pin num="38" name="IO2" type="bidirectional"/>
+        <pin num="39" name="IO1" type="bidirectional"/>
+        <pin num="40" name="GND" type="passive"/>
+        <pin num="41" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Regulator_Linear" part="AMS1117-3.3">
+      <description>1A Low Dropout regulator, positive, 3.3V fixed output, SOT-223</description>
+      <docs>http://www.advanced-monolithic.com/pdf/ds1117.pdf</docs>
+      <footprints>
+        <fp>SOT?223*TabPin2*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">AMS1117-3.3</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-223-3_TabPin2</field>
+        <field name="Datasheet">http://www.advanced-monolithic.com/pdf/ds1117.pdf</field>
+        <field name="Description">1A Low Dropout regulator, positive, 3.3V fixed output, SOT-223</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="power_in"/>
+        <pin num="2" name="VO" type="power_out"/>
+        <pin num="3" name="VI" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Sensor" part="BME280">
+      <description>3-in-1 sensor, humidity, pressure, temperature, I2C and SPI interface, 1.71-3.6V, LGA-8</description>
+      <docs>https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf</docs>
+      <footprints>
+        <fp>*LGA*2.5x2.5mm*P0.65mm*Clockwise*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">BME280</field>
+        <field name="Footprint">Package_LGA:Bosch_LGA-8_2.5x2.5mm_P0.65mm_ClockwisePinNumbering</field>
+        <field name="Datasheet">https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf</field>
+        <field name="Description">3-in-1 sensor, humidity, pressure, temperature, I2C and SPI interface, 1.71-3.6V, LGA-8</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="power_in"/>
+        <pin num="2" name="CSB" type="input"/>
+        <pin num="3" name="SDI" type="bidirectional"/>
+        <pin num="4" name="SCK" type="input"/>
+        <pin num="5" name="SDO" type="bidirectional"/>
+        <pin num="6" name="VDDIO" type="power_in"/>
+        <pin num="7" name="GND" type="power_in"/>
+        <pin num="8" name="VDD" type="power_in"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Connector">
+      <uri>${KICAD10_SYMBOL_DIR}/Connector.kicad_sym</uri>
+    </library>
+    <library logical="Connector_Generic">
+      <uri>${KICAD10_SYMBOL_DIR}/Connector_Generic.kicad_sym</uri>
+    </library>
+    <library logical="Device">
+      <uri>${KICAD10_SYMBOL_DIR}/Device.kicad_sym</uri>
+    </library>
+    <library logical="LightningWeather">
+      <uri>${KIPRJMOD}/lib/LightningWeather.kicad_sym</uri>
+    </library>
+    <library logical="Power_Protection">
+      <uri>${KICAD10_SYMBOL_DIR}/Power_Protection.kicad_sym</uri>
+    </library>
+    <library logical="RF_Module">
+      <uri>${KICAD10_SYMBOL_DIR}/RF_Module.kicad_sym</uri>
+    </library>
+    <library logical="Regulator_Linear">
+      <uri>${KICAD10_SYMBOL_DIR}/Regulator_Linear.kicad_sym</uri>
+    </library>
+    <library logical="Sensor">
+      <uri>${KICAD10_SYMBOL_DIR}/Sensor.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="+3.3VA" class="Default">
+      <node ref="C18" pin="1" pintype="passive"/>
+      <node ref="FB1" pin="2" pintype="passive"/>
+      <node ref="U5" pin="15" pinfunction="ADD0_15" pintype="input"/>
+      <node ref="U5" pin="5" pinfunction="VDD_5" pintype="power_in"/>
+      <node ref="U5" pin="6" pinfunction="VREG_6" pintype="power_in"/>
+      <node ref="U5" pin="8" pinfunction="~{CS}_8" pintype="input"/>
+      <node ref="U5" pin="9" pinfunction="SI_9" pintype="input"/>
+    </net>
+    <net code="2" name="+3V3" class="Default">
+      <node ref="C10" pin="1" pintype="passive"/>
+      <node ref="C11" pin="1" pintype="passive"/>
+      <node ref="C12" pin="1" pintype="passive"/>
+      <node ref="C14" pin="1" pintype="passive"/>
+      <node ref="C15" pin="1" pintype="passive"/>
+      <node ref="C16" pin="1" pintype="passive"/>
+      <node ref="C17" pin="1" pintype="passive"/>
+      <node ref="FB1" pin="1" pintype="passive"/>
+      <node ref="R8" pin="1" pintype="passive"/>
+      <node ref="R9" pin="1" pintype="passive"/>
+      <node ref="U3" pin="2" pinfunction="VO_2" pintype="power_out"/>
+      <node ref="U4" pin="2" pinfunction="3V3_2" pintype="power_in"/>
+      <node ref="U6" pin="2" pinfunction="CSB_2" pintype="input"/>
+      <node ref="U6" pin="6" pinfunction="VDDIO_6" pintype="power_in"/>
+      <node ref="U6" pin="8" pinfunction="VDD_8" pintype="power_in"/>
+      <node ref="U7" pin="1" pinfunction="VDDIO_1" pintype="power_in"/>
+      <node ref="U7" pin="10" pinfunction="VDD_10" pintype="power_in"/>
+      <node ref="U7" pin="6" pinfunction="CSB_6" pintype="input"/>
+      <node ref="U8" pin="6" pinfunction="VDD_6" pintype="unspecified"/>
+      <node ref="U9" pin="10" pinfunction="VDDIO_10" pintype="power_in"/>
+      <node ref="U9" pin="2" pinfunction="CS_2" pintype="input"/>
+      <node ref="U9" pin="9" pinfunction="VDD_9" pintype="power_in"/>
+    </net>
+    <net code="3" name="+5V" class="Default">
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="C9" pin="1" pintype="passive"/>
+      <node ref="J3" pin="40" pinfunction="5V_40" pintype="power_in"/>
+      <node ref="U2" pin="8" pinfunction="VOUT_8" pintype="power_out"/>
+      <node ref="U3" pin="3" pinfunction="VI_3" pintype="power_in"/>
+    </net>
+    <net code="4" name="/AS3935/AS_IRQ" class="Default">
+      <node ref="U4" pin="26" pinfunction="IO45_26" pintype="bidirectional"/>
+      <node ref="U5" pin="10" pinfunction="IRQ_10" pintype="output"/>
+    </net>
+    <net code="5" name="/ESP32-S3 + screen/BOOT" class="Default">
+      <node ref="R9" pin="2" pintype="passive"/>
+      <node ref="SW3" pin="3" pinfunction="2_3" pintype="passive"/>
+      <node ref="SW3" pin="4" pinfunction="2_4" pintype="passive"/>
+      <node ref="U4" pin="27" pinfunction="IO0_27" pintype="bidirectional"/>
+    </net>
+    <net code="6" name="/ESP32-S3 + screen/EN" class="Default">
+      <node ref="C13" pin="1" pintype="passive"/>
+      <node ref="R8" pin="2" pintype="passive"/>
+      <node ref="SW2" pin="3" pinfunction="2_3" pintype="passive"/>
+      <node ref="SW2" pin="4" pinfunction="2_4" pintype="passive"/>
+      <node ref="U4" pin="3" pinfunction="EN_3" pintype="input"/>
+    </net>
+    <net code="7" name="/ESP32-S3 + screen/IMU_INT" class="Default">
+      <node ref="U4" pin="16" pinfunction="IO46_16" pintype="bidirectional"/>
+      <node ref="U9" pin="12" pinfunction="INT1_12" pintype="output"/>
+    </net>
+    <net code="8" name="/ESP32-S3 + screen/USB_DN" class="Default">
+      <node ref="U1" pin="6" pinfunction="I/O1_6" pintype="passive"/>
+      <node ref="U4" pin="13" pinfunction="USB_D-_13" pintype="bidirectional"/>
+    </net>
+    <net code="9" name="/ESP32-S3 + screen/USB_DP" class="Default">
+      <node ref="U1" pin="4" pinfunction="I/O2_4" pintype="passive"/>
+      <node ref="U4" pin="14" pinfunction="USB_D+_14" pintype="bidirectional"/>
+    </net>
+    <net code="10" name="/ESP32-S3 + screen/VBAT_SENSE" class="Default">
+      <node ref="C8" pin="1" pintype="passive"/>
+      <node ref="R6" pin="2" pintype="passive"/>
+      <node ref="R7" pin="1" pintype="passive"/>
+      <node ref="U4" pin="15" pinfunction="IO3_15" pintype="bidirectional"/>
+    </net>
+    <net code="11" name="/Weather sensors/I2C_SCL" class="Default">
+      <node ref="J3" pin="2" pinfunction="CT_SCL_2" pintype="bidirectional"/>
+      <node ref="U4" pin="5" pinfunction="IO5_5" pintype="bidirectional"/>
+      <node ref="U5" pin="11" pinfunction="SCL_11" pintype="input"/>
+      <node ref="U6" pin="4" pinfunction="SCK_4" pintype="input"/>
+      <node ref="U7" pin="2" pinfunction="SCK/SCL_2" pintype="input"/>
+      <node ref="U8" pin="5" pinfunction="SCL_5" pintype="unspecified"/>
+      <node ref="U9" pin="1" pinfunction="SCL_1" pintype="input"/>
+    </net>
+    <net code="12" name="/Weather sensors/I2C_SDA" class="Default">
+      <node ref="J3" pin="1" pinfunction="CT_SDA_1" pintype="bidirectional"/>
+      <node ref="U4" pin="4" pinfunction="IO4_4" pintype="bidirectional"/>
+      <node ref="U5" pin="13" pinfunction="MOSI_13" pintype="input"/>
+      <node ref="U6" pin="3" pinfunction="SDI_3" pintype="bidirectional"/>
+      <node ref="U7" pin="4" pinfunction="SDI/SDA_4" pintype="bidirectional"/>
+      <node ref="U8" pin="2" pinfunction="SDA_2" pintype="unspecified"/>
+      <node ref="U9" pin="4" pinfunction="SDA_4" pintype="bidirectional"/>
+    </net>
+    <net code="13" name="GND" class="Default">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C10" pin="2" pintype="passive"/>
+      <node ref="C11" pin="2" pintype="passive"/>
+      <node ref="C12" pin="2" pintype="passive"/>
+      <node ref="C13" pin="2" pintype="passive"/>
+      <node ref="C14" pin="2" pintype="passive"/>
+      <node ref="C15" pin="2" pintype="passive"/>
+      <node ref="C16" pin="2" pintype="passive"/>
+      <node ref="C17" pin="2" pintype="passive"/>
+      <node ref="C18" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C20" pin="2" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="C4" pin="2" pintype="passive"/>
+      <node ref="C5" pin="2" pintype="passive"/>
+      <node ref="C6" pin="2" pintype="passive"/>
+      <node ref="C7" pin="2" pintype="passive"/>
+      <node ref="C8" pin="2" pintype="passive"/>
+      <node ref="C9" pin="2" pintype="passive"/>
+      <node ref="J1" pin="A1" pinfunction="GND_A1" pintype="passive"/>
+      <node ref="J1" pin="A12" pinfunction="GND_A12" pintype="passive"/>
+      <node ref="J1" pin="B1" pinfunction="GND_B1" pintype="passive"/>
+      <node ref="J1" pin="B12" pinfunction="GND_B12" pintype="passive"/>
+      <node ref="J1" pin="SH" pinfunction="SHIELD_SH" pintype="passive"/>
+      <node ref="J2" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="J3" pin="18" pinfunction="GND_18" pintype="passive"/>
+      <node ref="J3" pin="19" pinfunction="GND_19" pintype="passive"/>
+      <node ref="J3" pin="20" pinfunction="GND_20" pintype="passive"/>
+      <node ref="J3" pin="27" pinfunction="GND_27" pintype="passive"/>
+      <node ref="J3" pin="28" pinfunction="GND_28" pintype="passive"/>
+      <node ref="J3" pin="34" pinfunction="GND_34" pintype="passive"/>
+      <node ref="J3" pin="35" pinfunction="GND_35" pintype="passive"/>
+      <node ref="J3" pin="36" pinfunction="GND_36" pintype="passive"/>
+      <node ref="J3" pin="37" pinfunction="GND_37" pintype="passive"/>
+      <node ref="J3" pin="39" pinfunction="GND_39" pintype="passive"/>
+      <node ref="J3" pin="41" pinfunction="SH_41" pintype="passive"/>
+      <node ref="J3" pin="42" pinfunction="SH_42" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="R7" pin="2" pintype="passive"/>
+      <node ref="SW1" pin="3" pinfunction="2_3" pintype="passive"/>
+      <node ref="SW1" pin="4" pinfunction="2_4" pintype="passive"/>
+      <node ref="SW2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW2" pin="2" pinfunction="1_2" pintype="passive"/>
+      <node ref="SW3" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW3" pin="2" pinfunction="1_2" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="U2" pin="9" pinfunction="GND_9" pintype="power_in"/>
+      <node ref="U3" pin="1" pinfunction="GND_1" pintype="power_in"/>
+      <node ref="U4" pin="1" pinfunction="GND_1" pintype="power_in"/>
+      <node ref="U4" pin="40" pinfunction="GND_40" pintype="passive"/>
+      <node ref="U4" pin="41" pinfunction="GND_41" pintype="passive"/>
+      <node ref="U5" pin="16" pinfunction="ADD1_16" pintype="input"/>
+      <node ref="U5" pin="17" pinfunction="GND_17" pintype="power_in"/>
+      <node ref="U5" pin="4" pinfunction="GND_4" pintype="power_in"/>
+      <node ref="U5" pin="7" pinfunction="EN_VREG_7" pintype="input"/>
+      <node ref="U6" pin="1" pinfunction="GND_1" pintype="power_in"/>
+      <node ref="U6" pin="5" pinfunction="SDO_5" pintype="bidirectional"/>
+      <node ref="U6" pin="7" pinfunction="GND_7" pintype="power_in"/>
+      <node ref="U7" pin="3" pinfunction="VSS_3" pintype="power_in"/>
+      <node ref="U7" pin="5" pinfunction="SDO_5" pintype="input"/>
+      <node ref="U7" pin="7" pinfunction="INT_7" pintype="passive"/>
+      <node ref="U7" pin="8" pinfunction="VSS_8" pintype="power_in"/>
+      <node ref="U7" pin="9" pinfunction="VSS_9" pintype="power_in"/>
+      <node ref="U8" pin="1" pinfunction="GND_1" pintype="unspecified"/>
+      <node ref="U8" pin="4" pinfunction="ADD_4" pintype="unspecified"/>
+      <node ref="U9" pin="3" pinfunction="SDO/SA0_3" pintype="input"/>
+      <node ref="U9" pin="6" pinfunction="GND_6" pintype="power_in"/>
+      <node ref="U9" pin="7" pinfunction="RES_7" pintype="input"/>
+      <node ref="U9" pin="8" pinfunction="GND_8" pintype="power_in"/>
+    </net>
+    <net code="14" name="Net-(C6-Pad1)" class="Default">
+      <node ref="C6" pin="1" pintype="passive"/>
+      <node ref="R3" pin="2" pintype="passive"/>
+    </net>
+    <net code="15" name="Net-(C7-Pad1)" class="Default">
+      <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+    </net>
+    <net code="16" name="Net-(J1-CC1)" class="Default">
+      <node ref="J1" pin="A5" pinfunction="CC1_A5" pintype="bidirectional"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+    </net>
+    <net code="17" name="Net-(J1-CC2)" class="Default">
+      <node ref="J1" pin="B5" pinfunction="CC2_B5" pintype="bidirectional"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+    </net>
+    <net code="18" name="Net-(J1-D+-PadA6)" class="Default">
+      <node ref="J1" pin="A6" pinfunction="D+_A6" pintype="bidirectional"/>
+      <node ref="J1" pin="B6" pinfunction="D+_B6" pintype="bidirectional"/>
+      <node ref="U1" pin="3" pinfunction="I/O2_3" pintype="passive"/>
+    </net>
+    <net code="19" name="Net-(J1-D--PadA7)" class="Default">
+      <node ref="J1" pin="A7" pinfunction="D-_A7" pintype="bidirectional"/>
+      <node ref="J1" pin="B7" pinfunction="D-_B7" pintype="bidirectional"/>
+      <node ref="U1" pin="1" pinfunction="I/O1_1" pintype="passive"/>
+    </net>
+    <net code="20" name="Net-(J3-B3)" class="Default">
+      <node ref="J3" pin="17" pinfunction="B3_17" pintype="bidirectional"/>
+      <node ref="U4" pin="20" pinfunction="IO12_20" pintype="bidirectional"/>
+    </net>
+    <net code="21" name="Net-(J3-B4)" class="Default">
+      <node ref="J3" pin="16" pinfunction="B4_16" pintype="bidirectional"/>
+      <node ref="U4" pin="19" pinfunction="IO11_19" pintype="bidirectional"/>
+    </net>
+    <net code="22" name="Net-(J3-B5)" class="Default">
+      <node ref="J3" pin="15" pinfunction="B5_15" pintype="bidirectional"/>
+      <node ref="U4" pin="18" pinfunction="IO10_18" pintype="bidirectional"/>
+    </net>
+    <net code="23" name="Net-(J3-B6)" class="Default">
+      <node ref="J3" pin="14" pinfunction="B6_14" pintype="bidirectional"/>
+      <node ref="U4" pin="17" pinfunction="IO9_17" pintype="bidirectional"/>
+    </net>
+    <net code="24" name="Net-(J3-B7)" class="Default">
+      <node ref="J3" pin="13" pinfunction="B7_13" pintype="bidirectional"/>
+      <node ref="U4" pin="12" pinfunction="IO8_12" pintype="bidirectional"/>
+    </net>
+    <net code="25" name="Net-(J3-BLK)" class="Default">
+      <node ref="J3" pin="38" pinfunction="BLK_38" pintype="bidirectional"/>
+      <node ref="U4" pin="39" pinfunction="IO1_39" pintype="bidirectional"/>
+    </net>
+    <net code="26" name="Net-(J3-CT_INT)" class="Default">
+      <node ref="J3" pin="3" pinfunction="CT_INT_3" pintype="bidirectional"/>
+      <node ref="U4" pin="6" pinfunction="IO6_6" pintype="bidirectional"/>
+    </net>
+    <net code="27" name="Net-(J3-CT_RST)" class="Default">
+      <node ref="J3" pin="4" pinfunction="CT_RST_4" pintype="bidirectional"/>
+      <node ref="U4" pin="7" pinfunction="IO7_7" pintype="bidirectional"/>
+    </net>
+    <net code="28" name="Net-(J3-DE)" class="Default">
+      <node ref="J3" pin="9" pinfunction="DE_9" pintype="bidirectional"/>
+      <node ref="U4" pin="8" pinfunction="IO15_8" pintype="bidirectional"/>
+    </net>
+    <net code="29" name="Net-(J3-G2)" class="Default">
+      <node ref="J3" pin="26" pinfunction="G2_26" pintype="bidirectional"/>
+      <node ref="U4" pin="31" pinfunction="IO38_31" pintype="bidirectional"/>
+    </net>
+    <net code="30" name="Net-(J3-G3)" class="Default">
+      <node ref="J3" pin="25" pinfunction="G3_25" pintype="bidirectional"/>
+      <node ref="U4" pin="25" pinfunction="IO48_25" pintype="bidirectional"/>
+    </net>
+    <net code="31" name="Net-(J3-G4)" class="Default">
+      <node ref="J3" pin="24" pinfunction="G4_24" pintype="bidirectional"/>
+      <node ref="U4" pin="24" pinfunction="IO47_24" pintype="bidirectional"/>
+    </net>
+    <net code="32" name="Net-(J3-G5)" class="Default">
+      <node ref="J3" pin="23" pinfunction="G5_23" pintype="bidirectional"/>
+      <node ref="U4" pin="23" pinfunction="IO21_23" pintype="bidirectional"/>
+    </net>
+    <net code="33" name="Net-(J3-G6)" class="Default">
+      <node ref="J3" pin="22" pinfunction="G6_22" pintype="bidirectional"/>
+      <node ref="U4" pin="22" pinfunction="IO14_22" pintype="bidirectional"/>
+    </net>
+    <net code="34" name="Net-(J3-G7)" class="Default">
+      <node ref="J3" pin="21" pinfunction="G7_21" pintype="bidirectional"/>
+      <node ref="U4" pin="21" pinfunction="IO13_21" pintype="bidirectional"/>
+    </net>
+    <net code="35" name="Net-(J3-HSYNC)" class="Default">
+      <node ref="J3" pin="11" pinfunction="HSYNC_11" pintype="bidirectional"/>
+      <node ref="U4" pin="10" pinfunction="IO17_10" pintype="bidirectional"/>
+    </net>
+    <net code="36" name="Net-(J3-PCLK)" class="Default">
+      <node ref="J3" pin="12" pinfunction="PCLK_12" pintype="bidirectional"/>
+      <node ref="U4" pin="11" pinfunction="IO18_11" pintype="bidirectional"/>
+    </net>
+    <net code="37" name="Net-(J3-R3)" class="Default">
+      <node ref="J3" pin="33" pinfunction="R3_33" pintype="bidirectional"/>
+      <node ref="U4" pin="38" pinfunction="IO2_38" pintype="bidirectional"/>
+    </net>
+    <net code="38" name="Net-(J3-R4)" class="Default">
+      <node ref="J3" pin="32" pinfunction="R4_32" pintype="bidirectional"/>
+      <node ref="U4" pin="35" pinfunction="IO42_35" pintype="bidirectional"/>
+    </net>
+    <net code="39" name="Net-(J3-R5)" class="Default">
+      <node ref="J3" pin="31" pinfunction="R5_31" pintype="bidirectional"/>
+      <node ref="U4" pin="34" pinfunction="IO41_34" pintype="bidirectional"/>
+    </net>
+    <net code="40" name="Net-(J3-R6)" class="Default">
+      <node ref="J3" pin="30" pinfunction="R6_30" pintype="bidirectional"/>
+      <node ref="U4" pin="33" pinfunction="IO40_33" pintype="bidirectional"/>
+    </net>
+    <net code="41" name="Net-(J3-R7)" class="Default">
+      <node ref="J3" pin="29" pinfunction="R7_29" pintype="bidirectional"/>
+      <node ref="U4" pin="32" pinfunction="IO39_32" pintype="bidirectional"/>
+    </net>
+    <net code="42" name="Net-(J3-VSYNC)" class="Default">
+      <node ref="J3" pin="10" pinfunction="VSYNC_10" pintype="bidirectional"/>
+      <node ref="U4" pin="9" pinfunction="IO16_9" pintype="bidirectional"/>
+    </net>
+    <net code="43" name="Net-(R4-Pad2)" class="Default">
+      <node ref="R4" pin="2" pintype="passive"/>
+      <node ref="SW1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW1" pin="2" pinfunction="1_2" pintype="passive"/>
+    </net>
+    <net code="44" name="Net-(U2-KEY)" class="Default">
+      <node ref="R4" pin="1" pintype="passive"/>
+      <node ref="U2" pin="5" pinfunction="KEY_5" pintype="input"/>
+    </net>
+    <net code="45" name="Net-(U2-SW)" class="Default">
+      <node ref="L1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U2" pin="7" pinfunction="SW_7" pintype="passive"/>
+    </net>
+    <net code="46" name="Net-(U5-ACG)" class="Default">
+      <node ref="C20" pin="1" pintype="passive"/>
+      <node ref="U5" pin="1" pinfunction="ACG_1" pintype="passive"/>
+    </net>
+    <net code="47" name="Net-(U5-INN)" class="Default">
+      <node ref="C21" pin="2" pintype="passive"/>
+      <node ref="L2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R10" pin="2" pintype="passive"/>
+      <node ref="U5" pin="2" pinfunction="INN_2" pintype="passive"/>
+    </net>
+    <net code="48" name="Net-(U5-INP)" class="Default">
+      <node ref="C21" pin="1" pintype="passive"/>
+      <node ref="L2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R10" pin="1" pintype="passive"/>
+      <node ref="U5" pin="3" pinfunction="INP_3" pintype="passive"/>
+    </net>
+    <net code="49" name="VBAT" class="Default">
+      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="L1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R5" pin="1" pintype="passive"/>
+      <node ref="R6" pin="1" pintype="passive"/>
+      <node ref="U2" pin="6" pinfunction="BAT_6" pintype="bidirectional"/>
+    </net>
+    <net code="50" name="VBUS" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="J1" pin="A4" pinfunction="VBUS_A4" pintype="passive"/>
+      <node ref="J1" pin="A9" pinfunction="VBUS_A9" pintype="passive"/>
+      <node ref="J1" pin="B4" pinfunction="VBUS_B4" pintype="passive"/>
+      <node ref="J1" pin="B9" pinfunction="VBUS_B9" pintype="passive"/>
+      <node ref="R3" pin="1" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="VBUS_5" pintype="passive"/>
+      <node ref="U2" pin="1" pinfunction="VIN_1" pintype="power_in"/>
+    </net>
+    <net code="51" name="unconnected-(J1-SBU1-PadA8)" class="Default">
+      <node ref="J1" pin="A8" pinfunction="SBU1_A8" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="52" name="unconnected-(J1-SBU2-PadB8)" class="Default">
+      <node ref="J1" pin="B8" pinfunction="SBU2_B8" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="53" name="unconnected-(J3-CS-Pad8)" class="Default">
+      <node ref="J3" pin="8" pinfunction="CS_8" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="54" name="unconnected-(J3-MISO-Pad6)" class="Default">
+      <node ref="J3" pin="6" pinfunction="MISO_6" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="55" name="unconnected-(J3-MOSI-Pad5)" class="Default">
+      <node ref="J3" pin="5" pinfunction="MOSI_5" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="56" name="unconnected-(J3-SCK-Pad7)" class="Default">
+      <node ref="J3" pin="7" pinfunction="SCK_7" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="57" name="unconnected-(U2-LED1-Pad2)" class="Default">
+      <node ref="U2" pin="2" pinfunction="LED1_2" pintype="output+no_connect"/>
+    </net>
+    <net code="58" name="unconnected-(U2-LED2-Pad3)" class="Default">
+      <node ref="U2" pin="3" pinfunction="LED2_3" pintype="output+no_connect"/>
+    </net>
+    <net code="59" name="unconnected-(U2-LED3-Pad4)" class="Default">
+      <node ref="U2" pin="4" pinfunction="LED3_4" pintype="output+no_connect"/>
+    </net>
+    <net code="60" name="unconnected-(U4-IO35-Pad28)" class="Default">
+      <node ref="U4" pin="28" pinfunction="IO35_28" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="61" name="unconnected-(U4-IO36-Pad29)" class="Default">
+      <node ref="U4" pin="29" pinfunction="IO36_29" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="62" name="unconnected-(U4-IO37-Pad30)" class="Default">
+      <node ref="U4" pin="30" pinfunction="IO37_30" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="63" name="unconnected-(U4-RXD0-Pad36)" class="Default">
+      <node ref="U4" pin="36" pinfunction="RXD0_36" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="64" name="unconnected-(U4-TXD0-Pad37)" class="Default">
+      <node ref="U4" pin="37" pinfunction="TXD0_37" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="65" name="unconnected-(U5-MISO-Pad12)" class="Default">
+      <node ref="U5" pin="12" pinfunction="MISO_12" pintype="tri_state+no_connect"/>
+    </net>
+    <net code="66" name="unconnected-(U5-NC-Pad14)" class="Default">
+      <node ref="U5" pin="14" pinfunction="NC_14" pintype="no_connect"/>
+    </net>
+    <net code="67" name="unconnected-(U8-INT-Pad3)" class="Default">
+      <node ref="U8" pin="3" pinfunction="INT_3" pintype="unspecified+no_connect"/>
+    </net>
+    <net code="68" name="unconnected-(U9-INT2-Pad11)" class="Default">
+      <node ref="U9" pin="11" pinfunction="INT2_11" pintype="output+no_connect"/>
+    </net>
+    <net code="69" name="unconnected-(U9-NC-Pad5)" class="Default">
+      <node ref="U9" pin="5" pinfunction="NC_5" pintype="no_connect"/>
+    </net>
+  </nets>
+</export>
