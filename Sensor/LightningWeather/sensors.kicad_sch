@@ -2,10 +2,10 @@
 	(version 20260306)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "efc5582c-41c5-443f-9fcf-986c226039b8")
+	(uuid "85adcad2-cf88-43cf-a62a-842b8c8354eb")
 	(paper "A3")
 	(title_block
-		(title "LightningWeather - BME280, BMP581, VEML6030, LIS2DW12 (I2C)")
+		(title "LightningWeather - DPS368, SHT40, VEML6030 (I2C)")
 	)
 	(lib_symbols
 		(symbol "Device:C"
@@ -163,14 +163,14 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "LightningWeather:BMP581"
+		(symbol "LightningWeather:DPS368"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at 0 10.16 0)
+				(at 0 8.89 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -179,8 +179,8 @@
 					)
 				)
 			)
-			(property "Value" "BMP581"
-				(at 0 -10.16 0)
+			(property "Value" "DPS368"
+				(at 0 -8.89 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -189,7 +189,29 @@
 					)
 				)
 			)
-			(property "Footprint" "LightningWeather:LGA-10_2x2mm_P0.5mm_BMP581"
+			(property "Footprint" "LightningWeather:LGA-8_L2.5-W2.0-P0.65-TR_DPS368"
+				(at 0 -11.43 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.lcsc.com/datasheet/C55090144.pdf"
+				(at 0 -13.97 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -200,8 +222,8 @@
 					)
 				)
 			)
-			(property "Datasheet" ""
-				(at 0 0 0)
+			(property "Manufacturer" "Tokmas(托克马斯)"
+				(at 0 -16.51 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -211,8 +233,8 @@
 					)
 				)
 			)
-			(property "Description" "Pressure sensor, I2C 0x46 (SDO low), CSB high = I2C (LCSC C5362283)"
-				(at 0 0 0)
+			(property "MPN" "DPS368(TOKMAS)"
+				(at 0 -19.05 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -222,22 +244,44 @@
 					)
 				)
 			)
-			(symbol "BMP581_1_1"
+			(property "LCSC Part" "C55090144"
+				(at 0 -21.59 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "DPS368_0_1"
 				(rectangle
-					(start -6.35 3.81)
-					(end 6.35 -3.81)
+					(start -8.89 6.35)
+					(end 8.89 -6.35)
 					(stroke
-						(width 0.254)
+						(width 0)
 						(type default)
 					)
 					(fill
 						(type background)
 					)
 				)
-				(pin power_in line
-					(at 0 6.35 270)
+				(circle
+					(center -7.62 5.08)
+					(radius 0.38)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin unspecified line
+					(at -11.43 3.81 0)
 					(length 2.54)
-					(name "VDDIO"
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -252,10 +296,10 @@
 						)
 					)
 				)
-				(pin input line
-					(at -8.89 -1.27 0)
+				(pin unspecified line
+					(at -11.43 1.27 0)
 					(length 2.54)
-					(name "SCK/SCL"
+					(name "CSB"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -270,10 +314,10 @@
 						)
 					)
 				)
-				(pin power_in line
-					(at -2.54 -6.35 90)
+				(pin unspecified line
+					(at -11.43 -1.27 0)
 					(length 2.54)
-					(name "VSS"
+					(name "SDI"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -288,10 +332,10 @@
 						)
 					)
 				)
-				(pin bidirectional line
-					(at -8.89 1.27 0)
+				(pin unspecified line
+					(at -11.43 -3.81 0)
 					(length 2.54)
-					(name "SDI/SDA"
+					(name "SCK"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -306,8 +350,8 @@
 						)
 					)
 				)
-				(pin input line
-					(at 8.89 1.27 180)
+				(pin unspecified line
+					(at 11.43 -3.81 180)
 					(length 2.54)
 					(name "SDO"
 						(effects
@@ -324,334 +368,8 @@
 						)
 					)
 				)
-				(pin input line
-					(at 2.54 6.35 270)
-					(length 2.54)
-					(name "CSB"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 8.89 -1.27 180)
-					(length 2.54)
-					(name "INT"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 -6.35 90)
-					(length 2.54)
-					(name "VSS"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 2.54 -6.35 90)
-					(length 2.54)
-					(name "VSS"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -2.54 6.35 270)
-					(length 2.54)
-					(name "VDD"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "10"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "LightningWeather:LIS2DW12"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at 0 11.43 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "LIS2DW12"
-				(at 0 -11.43 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "LightningWeather:LGA-12_2x2mm_P0.5mm_LIS2DW12"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "3-axis accelerometer, I2C 0x18 (SA0 low), CS high = I2C (LCSC C189624)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "LIS2DW12_1_1"
-				(rectangle
-					(start -6.35 5.08)
-					(end 6.35 -5.08)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(pin input line
-					(at -8.89 0 0)
-					(length 2.54)
-					(name "SCL"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 2.54 7.62 270)
-					(length 2.54)
-					(name "CS"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 3.81 -7.62 90)
-					(length 2.54)
-					(name "SDO/SA0"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -8.89 2.54 0)
-					(length 2.54)
-					(name "SDA"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin no_connect line
-					(at 8.89 -2.54 180)
-					(length 2.54)
-					(name "NC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -3.81 -7.62 90)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 1.27 -7.62 90)
-					(length 2.54)
-					(name "RES"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -1.27 -7.62 90)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -2.54 7.62 270)
-					(length 2.54)
-					(name "VDD"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 7.62 270)
+				(pin unspecified line
+					(at 11.43 -1.27 180)
 					(length 2.54)
 					(name "VDDIO"
 						(effects
@@ -660,7 +378,7 @@
 							)
 						)
 					)
-					(number "10"
+					(number "6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -668,17 +386,17 @@
 						)
 					)
 				)
-				(pin output line
-					(at 8.89 0 180)
+				(pin unspecified line
+					(at 11.43 1.27 180)
 					(length 2.54)
-					(name "INT2"
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "11"
+					(number "7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -686,17 +404,17 @@
 						)
 					)
 				)
-				(pin output line
-					(at 8.89 2.54 180)
+				(pin unspecified line
+					(at 11.43 3.81 180)
 					(length 2.54)
-					(name "INT1"
+					(name "VDD"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "12"
+					(number "8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -955,45 +673,36 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Sensor:BME280"
+		(symbol "Sensor_Humidity:SHT4x"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at -8.89 11.43 0)
+				(at 0 8.89 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify right)
 				)
 			)
-			(property "Value" "BME280"
-				(at 7.62 11.43 0)
+			(property "Value" "SHT4x"
+				(at 0 6.35 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify right)
 				)
 			)
-			(property "Footprint" "Package_LGA:Bosch_LGA-8_2.5x2.5mm_P0.65mm_ClockwisePinNumbering"
-				(at 38.1 -11.43 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf"
-				(at 0 -5.08 0)
+			(property "Footprint" "Sensor_Humidity:Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad"
+				(at 3.81 -6.35 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -1001,9 +710,22 @@
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
 				)
 			)
-			(property "Description" "3-in-1 sensor, humidity, pressure, temperature, I2C and SPI interface, 1.71-3.6V, LGA-8"
+			(property "Datasheet" "https://sensirion.com/media/documents/33FD6951/624C4357/Datasheet_SHT4x.pdf"
+				(at 3.81 -8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Description" "Digital Humidity and Temperature Sensor, ±1%RH, ±0.1°C, I2C, 1.08-3.6V, 16bit, DFN-4"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1014,7 +736,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "Bosch pressure humidity temperature environment environmental measurement digital"
+			(property "ki_keywords" "Sensirion environment environmental measurement digital SHT40 SHT41 SHT45"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1025,7 +747,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "*LGA*2.5x2.5mm*P0.65mm*Clockwise*"
+			(property "ki_fp_filters" "Sensirion?DFN*1.5x1.5mm*P0.8mm*SHT4x*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1036,10 +758,10 @@
 					)
 				)
 			)
-			(symbol "BME280_0_1"
+			(symbol "SHT4x_1_1"
 				(rectangle
-					(start -10.16 10.16)
-					(end 10.16 -10.16)
+					(start -5.08 5.08)
+					(end 5.08 -5.08)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -1048,12 +770,10 @@
 						(type background)
 					)
 				)
-			)
-			(symbol "BME280_1_1"
-				(pin power_in line
-					(at -2.54 -15.24 90)
-					(length 5.08)
-					(name "GND"
+				(pin bidirectional line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "SDA"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1069,9 +789,9 @@
 					)
 				)
 				(pin input line
-					(at 15.24 -7.62 180)
-					(length 5.08)
-					(name "CSB"
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "SCL"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1086,10 +806,10 @@
 						)
 					)
 				)
-				(pin bidirectional line
-					(at 15.24 -2.54 180)
-					(length 5.08)
-					(name "SDI"
+				(pin power_in line
+					(at 2.54 7.62 270)
+					(length 2.54)
+					(name "VDD"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1104,10 +824,10 @@
 						)
 					)
 				)
-				(pin input line
-					(at 15.24 2.54 180)
-					(length 5.08)
-					(name "SCK"
+				(pin power_in line
+					(at 2.54 -7.62 90)
+					(length 2.54)
+					(name "VSS"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1115,78 +835,6 @@
 						)
 					)
 					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 15.24 7.62 180)
-					(length 5.08)
-					(name "SDO"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -2.54 15.24 270)
-					(length 5.08)
-					(name "VDDIO"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 2.54 -15.24 90)
-					(length 5.08)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 2.54 15.24 270)
-					(length 5.08)
-					(name "VDD"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1453,172 +1101,62 @@
 		)
 	)
 	(junction
-		(at 200.66 95.25)
+		(at 213.36 160.02)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "27c8e673-0573-4e42-bbee-04869e7bff4a")
+		(uuid "04da36bd-d155-4778-8718-2a70f640dd72")
 	)
 	(junction
-		(at 200.66 140.97)
+		(at 115.57 92.71)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "6e0e9a1a-9b4d-4d67-b40b-bb86d293278a")
+		(uuid "08b9ca5b-9c49-4484-a055-356d11555346")
 	)
 	(junction
-		(at 200.66 154.94)
+		(at 104.14 132.08)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "83516d2d-9a26-49b0-bc47-64888a75f339")
+		(uuid "a5199ac0-46f8-47a8-a52a-7eb4ab183bd0")
 	)
 	(junction
-		(at 201.93 170.18)
+		(at 119.38 85.09)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "8ade8bb7-e058-46ae-bd2a-8b0ee23bfc54")
-	)
-	(junction
-		(at 209.55 88.9)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "9bf4b3e3-f0ce-4f76-8ca0-88a9c43ecc18")
-	)
-	(junction
-		(at 199.39 170.18)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a822d54d-d37f-427d-a929-af0c3e5ac47b")
-	)
-	(junction
-		(at 119.38 96.52)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "bbfda606-1880-4b47-958b-f1df8be22841")
-	)
-	(junction
-		(at 200.66 170.18)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "cedef26a-ece9-4666-989c-8cbade9c46d6")
-	)
-	(junction
-		(at 200.66 82.55)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "d1489e24-b92c-4153-94e7-48daf8506949")
-	)
-	(junction
-		(at 114.3 160.02)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "d1b564f4-ee62-47e0-b358-5383f54929af")
-	)
-	(junction
-		(at 200.66 71.12)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "d88b70dc-839f-4fbb-83d6-f413d4aa7495")
+		(uuid "e73dd79e-c4c7-4373-94fb-f9fb3d4d6ac9")
 	)
 	(no_connect
-		(at 91.44 165.1)
-		(uuid "05328122-e468-4cb1-8633-3ba1bd23ede9")
-	)
-	(no_connect
-		(at 209.55 165.1)
-		(uuid "1e1ad74b-9c74-4a01-9639-285f878acdce")
-	)
-	(no_connect
-		(at 209.55 162.56)
-		(uuid "48ad8943-c500-44ed-8c40-7e092db33894")
+		(at 190.5 165.1)
+		(uuid "c08c7dc0-997b-4a2d-a62f-c512f73d56bd")
 	)
 	(wire
 		(pts
-			(xy 191.77 160.02) (xy 189.23 160.02)
+			(xy 113.03 92.71) (xy 115.57 92.71)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "03500181-c125-46d3-b093-f65c394ea2b9")
+		(uuid "04a49a84-c384-4875-9164-df3362e6e7d7")
 	)
 	(wire
 		(pts
-			(xy 111.76 162.56) (xy 114.3 162.56)
+			(xy 210.82 160.02) (xy 213.36 160.02)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "16686112-f67d-4631-b12a-bfa51b236ec5")
+		(uuid "05a7a05a-69b2-4f7a-b5ef-9ffa44782286")
 	)
 	(wire
 		(pts
-			(xy 91.44 160.02) (xy 88.9 160.02)
+			(xy 104.14 147.62) (xy 104.14 147.32)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1cdce647-711e-4c02-ac85-6e5d32f40d91")
-	)
-	(wire
-		(pts
-			(xy 209.55 88.9) (xy 209.55 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1f82eae6-8543-4387-8d69-4b4fe8f3aed8")
-	)
-	(wire
-		(pts
-			(xy 111.76 165.1) (xy 114.3 165.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2052d913-95f2-4e96-9fd2-106a7a816c4a")
-	)
-	(wire
-		(pts
-			(xy 200.66 95.25) (xy 203.2 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "21d3af32-a475-442f-adc8-1ca481831edf")
-	)
-	(wire
-		(pts
-			(xy 196.85 170.18) (xy 199.39 170.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2a2e3a64-352a-4ae4-b81d-75790a1bbed8")
-	)
-	(wire
-		(pts
-			(xy 199.39 170.18) (xy 200.66 170.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "39e84e5c-287a-4f39-8eef-37ff05ec1ac8")
-	)
-	(wire
-		(pts
-			(xy 40.64 66.04) (xy 50.8 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3b5026d5-7b63-4ef5-bc33-479707d429c3")
+		(uuid "1762389e-6d20-44e3-b3a0-6537ab65419f")
 	)
 	(wire
 		(pts
@@ -1628,227 +1166,207 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3f5caa9a-636f-4cfe-b3a6-b96839830e7c")
+		(uuid "17dd639b-7f41-4ade-8c15-5f25de4bc182")
 	)
 	(wire
 		(pts
-			(xy 191.77 87.63) (xy 189.23 87.63)
+			(xy 115.57 90.17) (xy 115.57 92.71)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "56d77f67-fe0e-4388-a71f-d37ff1a49824")
+		(uuid "1ba6da03-7576-428f-9272-79a1dd4a89cc")
 	)
 	(wire
 		(pts
-			(xy 209.55 87.63) (xy 209.55 88.9)
+			(xy 104.14 132.38) (xy 104.14 132.08)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6eea4889-4f72-4c4a-8951-a0e3cc6b6d5b")
+		(uuid "2729920f-cde9-47d0-98a2-6e2227aeb861")
 	)
 	(wire
 		(pts
-			(xy 114.3 160.02) (xy 124.46 160.02)
+			(xy 113.03 85.09) (xy 128.27 85.09)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "74b8636f-0186-4b97-9d00-ea812f3cf7a7")
+		(uuid "4f8e1605-308f-4e93-b476-df5fcfed19cf")
 	)
 	(wire
 		(pts
-			(xy 209.55 160.02) (xy 212.09 160.02)
+			(xy 90.17 92.71) (xy 87.63 92.71)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "7578b53a-51b1-4f79-9440-21059e0e883e")
+		(uuid "545b7215-e6d9-45f2-a34f-9127273a2a7e")
 	)
 	(wire
 		(pts
-			(xy 198.12 95.25) (xy 200.66 95.25)
+			(xy 210.82 165.1) (xy 213.36 165.1)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "773aace3-0344-4b67-9712-6df5a7a63daf")
+		(uuid "6431a65d-0c40-4630-aa25-0992e80c0821")
 	)
 	(wire
 		(pts
-			(xy 200.66 154.94) (xy 203.2 154.94)
+			(xy 40.64 66.04) (xy 50.8 66.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "8b85fc16-fcf3-41f6-81e0-90c59d405aaa")
+		(uuid "6b61658d-f978-4c5c-b2df-3f77e3952bc6")
 	)
 	(wire
 		(pts
-			(xy 200.66 170.18) (xy 201.93 170.18)
+			(xy 190.5 160.02) (xy 187.96 160.02)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9186a3c1-9e63-4472-86da-f76cb706be16")
+		(uuid "6e3f7e37-7e86-4435-85b3-71f2d836d62e")
 	)
 	(wire
 		(pts
-			(xy 111.76 160.02) (xy 114.3 160.02)
+			(xy 113.03 87.63) (xy 118.11 87.63)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "929bc6e6-38d2-4f42-adc0-54f5f2221e25")
+		(uuid "71681cae-d4b5-4497-8a96-d1a21f64e08a")
 	)
 	(wire
 		(pts
-			(xy 198.12 154.94) (xy 200.66 154.94)
+			(xy 81.28 87.63) (xy 90.17 87.63)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a3a79f7c-b638-4e7a-ada1-39a8901498b9")
+		(uuid "83b57123-fe41-4f47-ac54-84859ea14d03")
 	)
 	(wire
 		(pts
-			(xy 201.93 170.18) (xy 204.47 170.18)
+			(xy 106.68 132.08) (xy 104.14 132.08)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a858f2b9-f858-47e2-9506-08165f3923cd")
+		(uuid "8ba0da6f-e82b-4a01-9b1f-6ee9a37d7023")
 	)
 	(wire
 		(pts
-			(xy 191.77 162.56) (xy 189.23 162.56)
+			(xy 93.98 142.54) (xy 91.44 142.54)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b73e668b-2089-4de9-b8ef-7944c58c6ac0")
+		(uuid "9a685db9-7298-4369-ba03-97bf8539d394")
 	)
 	(wire
 		(pts
-			(xy 116.84 96.52) (xy 119.38 96.52)
+			(xy 213.36 160.02) (xy 224.79 160.02)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c5e09773-8a4f-4a79-a2ea-8a6db31eee04")
+		(uuid "a2434a93-f178-4c66-a053-653cfb727ab7")
 	)
 	(wire
 		(pts
-			(xy 198.12 82.55) (xy 200.66 82.55)
+			(xy 90.17 85.09) (xy 87.63 85.09)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c6598d34-0981-4e0d-af88-cd12acf93b22")
+		(uuid "a29f7521-50ca-4a1b-9b11-90eb85c6a1f0")
 	)
 	(wire
 		(pts
-			(xy 91.44 162.56) (xy 88.9 162.56)
+			(xy 93.98 137.46) (xy 91.44 137.46)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c9cae3d0-d5f9-4c21-a2b1-9d1d798b794e")
+		(uuid "d272873e-e26d-4652-9b9c-1655e6ed9e96")
 	)
 	(wire
 		(pts
-			(xy 191.77 90.17) (xy 189.23 90.17)
+			(xy 113.03 90.17) (xy 115.57 90.17)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d08c00b5-edd7-45ef-86ab-4edec3df4b9f")
+		(uuid "d3e94287-9dda-4ea4-89fb-5d44c59eaf6d")
 	)
 	(wire
 		(pts
-			(xy 200.66 154.94) (xy 200.66 140.97)
+			(xy 210.82 162.56) (xy 213.36 162.56)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d970af96-d973-45f3-88e8-22ec0c7a1bc3")
+		(uuid "d9142bc2-a6ad-41f8-be07-5456ffd11420")
 	)
 	(wire
 		(pts
-			(xy 200.66 82.55) (xy 203.2 82.55)
+			(xy 190.5 162.56) (xy 187.96 162.56)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e3e2b704-e055-442a-a3df-6d338b357cda")
+		(uuid "f1de9633-1aac-43d6-b5c8-27dbade2ea58")
 	)
 	(wire
 		(pts
-			(xy 200.66 82.55) (xy 200.66 71.12)
+			(xy 90.17 90.17) (xy 87.63 90.17)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e8286092-a808-47c6-8c3f-6cb8b26a7efc")
+		(uuid "f96cea02-d9dd-4f57-aad3-d3edf00194ef")
 	)
 	(wire
 		(pts
-			(xy 116.84 86.36) (xy 119.38 86.36)
+			(xy 104.14 132.08) (xy 104.14 129.84)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ef19da09-f7d3-406c-9f09-3822446b70f8")
-	)
-	(wire
-		(pts
-			(xy 116.84 91.44) (xy 119.38 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f4389ef7-ed19-443f-a2e3-0c2f73e5585a")
+		(uuid "fd92f5df-a031-4906-80c3-d74b7d83daf1")
 	)
 	(label "I2C_SCL"
-		(at 119.38 86.36 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "06e9f48d-4cfe-4535-82a7-33cf73b30b32")
-	)
-	(label "I2C_SCL"
-		(at 189.23 90.17 180)
+		(at 91.44 137.46 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "23aaaf4e-618b-46c1-ad2c-585b048316a7")
+		(uuid "06369d59-e71f-4a18-ab27-b6bdc07791de")
 	)
 	(label "I2C_SCL"
 		(at 50.8 66.04 0)
@@ -1858,27 +1376,57 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "5ad3ffa9-25c8-437b-a0ac-ea8fa45740a3")
+		(uuid "0ccb2a7e-dafc-4f1e-a77c-8f0fa7691e0e")
 	)
 	(label "I2C_SDA"
-		(at 189.23 160.02 180)
+		(at 91.44 142.54 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "870093e4-da3d-4fc8-abd7-3cd8ba8e8cb5")
+		(uuid "1ffb683e-f256-47dd-83ab-41c5c1c6d2cc")
+	)
+	(label "I2C_SDA"
+		(at 87.63 90.17 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "36a3f67e-92e7-4aaa-88ef-1239b4449833")
 	)
 	(label "I2C_SCL"
-		(at 114.3 162.56 0)
+		(at 87.63 92.71 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4320ad25-88be-4eb3-a985-52f281a21186")
+	)
+	(label "I2C_SDA"
+		(at 187.96 162.56 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "76a86c6c-b192-4216-8534-bb56f15b4be0")
+	)
+	(label "I2C_SCL"
+		(at 213.36 162.56 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "99010875-b070-4408-9b16-237031889c27")
+		(uuid "c66ecc85-72de-4715-ba24-db6d5aa2adbd")
 	)
 	(label "I2C_SDA"
 		(at 50.8 60.96 0)
@@ -1888,47 +1436,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9dc2bc44-147b-4524-b4d8-5c8786b393af")
-	)
-	(label "I2C_SDA"
-		(at 189.23 87.63 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "a5c46606-be73-4588-bce3-cf6a7c66501c")
-	)
-	(label "I2C_SDA"
-		(at 88.9 162.56 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "bf27e481-8e2f-42d4-a467-0d22817e01a9")
-	)
-	(label "I2C_SDA"
-		(at 119.38 91.44 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d38f96be-8df1-4006-9412-2fcf0a392f46")
-	)
-	(label "I2C_SCL"
-		(at 189.23 162.56 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "ec93d936-f90c-4b88-9370-c116157c58e6")
+		(uuid "e79e3b3f-6661-4079-87af-448ff4bf9c99")
 	)
 	(hierarchical_label "I2C_SDA"
 		(shape bidirectional)
@@ -1939,7 +1447,7 @@
 			)
 			(justify right)
 		)
-		(uuid "3cfef045-28df-4a74-8c2f-a358e215bf70")
+		(uuid "09d71f0d-3acc-4053-84f8-893a4ae31ba5")
 	)
 	(hierarchical_label "I2C_SCL"
 		(shape input)
@@ -1950,22 +1458,11 @@
 			)
 			(justify right)
 		)
-		(uuid "477003b2-6f6b-4c42-8cef-17964bee9745")
-	)
-	(hierarchical_label "IMU_INT"
-		(shape output)
-		(at 212.09 160.02 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "f8b78009-97de-4ae4-8459-621146eea9e2")
+		(uuid "2d2983e9-1161-4743-b03e-61a0311ba703")
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 99.06 73.66 0)
+		(at 115.57 92.71 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1973,9 +1470,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "07243058-4ffe-4b64-9220-7274438a625d")
-		(property "Reference" "#PWR048"
-			(at 99.06 73.66 0)
+		(uuid "07f694d8-8585-4d35-bde5-a3ae0126eca9")
+		(property "Reference" "#PWR077"
+			(at 115.57 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1986,7 +1483,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 99.06 70.104 0)
+			(at 115.57 96.266 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1996,7 +1493,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 99.06 73.66 0)
+			(at 115.57 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2007,7 +1504,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 99.06 73.66 0)
+			(at 115.57 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2018,7 +1515,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 99.06 73.66 0)
+			(at 115.57 92.71 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2028,95 +1525,19 @@
 			)
 		)
 		(pin "1"
-			(uuid "92404a4e-8c42-4863-be5c-180356f3d765")
+			(uuid "e29915fc-8639-46e7-8d80-494781613105")
 		)
 		(instances
 			(project "LightningWeather"
-				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/ff66f1e8-25fd-4e05-9b9d-f321d4d86f48"
-					(reference "#PWR048")
+				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/95f564b4-d497-4547-a327-65aa3d46ac19"
+					(reference "#PWR077")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 200.66 140.97 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "17063836-05ca-4516-88fb-3cff45c0b6d5")
-		(property "Reference" "#PWR070"
-			(at 200.66 140.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 197.104 140.97 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 200.66 140.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 200.66 140.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 200.66 140.97 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "cacd6589-9d63-449c-ac33-08bdb328e7e4")
-		)
-		(instances
-			(project "LightningWeather"
-				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/ff66f1e8-25fd-4e05-9b9d-f321d4d86f48"
-					(reference "#PWR070")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "LightningWeather:LIS2DW12")
+		(lib_id "LightningWeather:VEML6030")
 		(at 200.66 162.56 0)
 		(unit 1)
 		(body_style 1)
@@ -2125,808 +1546,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1981ccb6-b713-40ad-8790-9819d252ea4f")
-		(property "Reference" "U9"
-			(at 213.36 149.86 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "LIS2DW12"
-			(at 213.36 152.4 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "LightningWeather:LGA-12_2x2mm_P0.5mm_LIS2DW12"
-			(at 200.66 162.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 200.66 162.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 200.66 162.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part #" "C189624"
-			(at 200.66 162.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Note" "SA0 low = 0x18, CS high = I2C, RES to GND; INT1 -> IMU_INT (tilt / tap-to-wake)"
-			(at 200.66 162.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "4"
-			(uuid "7401e125-2305-4743-a34f-c33a021f30dc")
-		)
-		(pin "1"
-			(uuid "04bd4eac-b3ce-4d23-86d9-91259d5c95c3")
-		)
-		(pin "12"
-			(uuid "cbad24ad-cf51-4183-b77f-f8a8b4caa939")
-		)
-		(pin "11"
-			(uuid "d7701265-00c0-4120-9dbb-3ea30cc5829d")
-		)
-		(pin "5"
-			(uuid "5434390b-1c59-4b95-ad7e-8f370c634f01")
-		)
-		(pin "9"
-			(uuid "3306374c-8457-442d-b1c8-8af1af54aa0c")
-		)
-		(pin "10"
-			(uuid "79edb4bf-1e97-454f-8377-2ef591a713d6")
-		)
-		(pin "2"
-			(uuid "381bf7e2-91a1-4389-8b33-f58bb580c10c")
-		)
-		(pin "6"
-			(uuid "443bf5a6-d80f-479c-a1d0-5d17eccf21d2")
-		)
-		(pin "8"
-			(uuid "08f4e688-a919-497e-8445-d509602b005d")
-		)
-		(pin "7"
-			(uuid "46cf0a41-467a-4ab8-b545-6258c2a1d53a")
-		)
-		(pin "3"
-			(uuid "fda29b44-5fd0-49fe-a27d-44c61f96d922")
-		)
-		(instances
-			(project "LightningWeather"
-				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/ff66f1e8-25fd-4e05-9b9d-f321d4d86f48"
-					(reference "U9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 104.14 104.14 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1f74a9c6-c9f7-4f87-bfa0-d21ffd3dddb8")
-		(property "Reference" "#PWR047"
-			(at 104.14 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 104.14 107.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 104.14 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 104.14 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 104.14 104.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "fa5fe36e-93a1-4db3-85fc-5b282749bee2")
-		)
-		(instances
-			(project "LightningWeather"
-				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/ff66f1e8-25fd-4e05-9b9d-f321d4d86f48"
-					(reference "#PWR047")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Sensor:BME280")
-		(at 101.6 88.9 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2b6dea14-a3eb-458d-a057-8625b4939fe5")
-		(property "Reference" "U6"
-			(at 121.92 71.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "BME280"
-			(at 121.92 73.66 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_LGA:Bosch_LGA-8_2.5x2.5mm_P0.65mm_ClockwisePinNumbering"
-			(at 101.6 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf"
-			(at 101.6 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 101.6 88.9 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part #" "C92489"
-			(at 101.6 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Note" "SDO low = 0x76; CSB high = I2C. Keep away from heat (LiPo, LDO, backlight): edge + slot on the board"
-			(at 101.6 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "42028dee-f2e0-4ad4-a87d-0719d9754bf3")
-		)
-		(pin "2"
-			(uuid "3b67abae-6b93-4f01-8232-bec2a7f79170")
-		)
-		(pin "3"
-			(uuid "e09b6ead-e566-4c8e-95b1-108bc80e4c6d")
-		)
-		(pin "4"
-			(uuid "2fed1abd-accf-49ae-ab34-99e0890b4b8f")
-		)
-		(pin "5"
-			(uuid "8d1bf3a2-25ee-489a-a1b6-94b5aa6ecd94")
-		)
-		(pin "6"
-			(uuid "4a8b8240-34b3-4311-bae2-e7f5eb7c57d1")
-		)
-		(pin "7"
-			(uuid "0014e2e5-bfc1-4a59-8fb6-89abd10385fa")
-		)
-		(pin "8"
-			(uuid "5165595f-f877-498a-86d1-d5d4d1bd38ee")
-		)
-		(instances
-			(project "LightningWeather"
-				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/ff66f1e8-25fd-4e05-9b9d-f321d4d86f48"
-					(reference "U6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 208.28 71.12 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "36a86e26-ed8f-4d07-b178-7bcbd69167dd")
-		(property "Reference" "#PWR063"
-			(at 208.28 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 212.09 71.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 208.28 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 208.28 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 208.28 71.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "120b9315-6157-4f27-804c-651bb388e6bd")
-		)
-		(instances
-			(project "LightningWeather"
-				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/ff66f1e8-25fd-4e05-9b9d-f321d4d86f48"
-					(reference "#PWR063")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 132.08 160.02 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3c187d78-49db-47d4-83de-e49e26bfd5ac")
-		(property "Reference" "#PWR068"
-			(at 132.08 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 135.89 160.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 132.08 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 132.08 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 132.08 160.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "849ff486-97ff-46a2-aa67-9f2a1c180f9d")
-		)
-		(instances
-			(project "LightningWeather"
-				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/ff66f1e8-25fd-4e05-9b9d-f321d4d86f48"
-					(reference "#PWR068")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 200.66 95.25 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "412e5640-6dd8-4bc3-ae1e-ea5365b8a423")
-		(property "Reference" "#PWR061"
-			(at 200.66 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 200.66 99.06 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 200.66 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 200.66 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 200.66 95.25 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "69c38bc7-94ee-46a8-aaf8-63d0aeb6e179")
-		)
-		(instances
-			(project "LightningWeather"
-				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/ff66f1e8-25fd-4e05-9b9d-f321d4d86f48"
-					(reference "#PWR061")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 204.47 71.12 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4141684c-8451-4c7c-82f7-6a47fd3655d3")
-		(property "Reference" "C15"
-			(at 203.2 68.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100nF"
-			(at 205.74 68.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 204.47 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 204.47 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 204.47 71.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part #" "C49678"
-			(at 204.47 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0103a5d3-28fe-4d5e-a17d-4130f1dd6fdd")
-		)
-		(pin "2"
-			(uuid "7333670a-06c8-4c61-a758-d000199eb350")
-		)
-		(instances
-			(project "LightningWeather"
-				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/ff66f1e8-25fd-4e05-9b9d-f321d4d86f48"
-					(reference "C15")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 104.14 73.66 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "430a0261-9c1f-4919-941b-af8393380f7f")
-		(property "Reference" "#PWR049"
-			(at 104.14 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 104.14 70.104 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 104.14 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 104.14 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 104.14 73.66 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "adab1bfb-49f2-4025-abbd-cec984115c89")
-		)
-		(instances
-			(project "LightningWeather"
-				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/ff66f1e8-25fd-4e05-9b9d-f321d4d86f48"
-					(reference "#PWR049")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 88.9 160.02 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4be38e2e-2475-4674-87f8-bf6d71c235c3")
-		(property "Reference" "#PWR064"
-			(at 88.9 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 88.9 156.21 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 88.9 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 88.9 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 88.9 160.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "dec0d9cd-90ee-4790-993d-e01ebbe25dd9")
-		)
-		(instances
-			(project "LightningWeather"
-				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/ff66f1e8-25fd-4e05-9b9d-f321d4d86f48"
-					(reference "#PWR064")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "LightningWeather:VEML6030")
-		(at 101.6 162.56 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "50d28f74-537f-482f-8a0c-1bfa2354031a")
+		(uuid "17a5461d-2a58-4cb6-acc4-cfc712a688ee")
 		(property "Reference" "U8"
-			(at 96.774 153.162 0)
+			(at 196.342 153.416 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2937,7 +1559,7 @@
 			)
 		)
 		(property "Value" "VEML6030"
-			(at 96.774 155.702 0)
+			(at 196.342 155.956 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2948,7 +1570,7 @@
 			)
 		)
 		(property "Footprint" "LightningWeather:SENSORS-SMD_VEML6030"
-			(at 101.6 162.56 0)
+			(at 200.66 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2959,7 +1581,7 @@
 			)
 		)
 		(property "Datasheet" "https://lcsc.com/product-detail/Ambient-Light-Sensors_VISHAY_VEML6030_VEML6030_C132182.html"
-			(at 101.6 162.56 0)
+			(at 200.66 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2970,7 +1592,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 101.6 162.56 0)
+			(at 200.66 162.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2980,7 +1602,7 @@
 			)
 		)
 		(property "LCSC Part #" "C132182"
-			(at 101.6 162.56 0)
+			(at 200.66 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2991,7 +1613,7 @@
 			)
 		)
 		(property "Note" "ADDR low = 0x10; INT open-drain, unused"
-			(at 101.6 162.56 0)
+			(at 200.66 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3002,26 +1624,26 @@
 			)
 		)
 		(pin "1"
-			(uuid "c5b3d933-feec-4efb-a6df-8175c0730157")
+			(uuid "4720290a-dbf4-44c4-8423-9a1bf5dbd0f6")
 		)
 		(pin "2"
-			(uuid "3e52b786-09c0-450a-982a-a2e8acf6856a")
+			(uuid "0198a615-fc77-4745-826f-ce2f82ded0aa")
 		)
 		(pin "3"
-			(uuid "bd5603f3-292b-442b-a8c9-e02e53c0668d")
+			(uuid "10a5ca17-32e7-4228-ab4e-b7313530e3eb")
 		)
 		(pin "4"
-			(uuid "729ea8db-3c9b-4ab1-a4b1-2e1ce851742c")
+			(uuid "8ff28efe-861e-49c3-9df9-c497d7b709eb")
 		)
 		(pin "5"
-			(uuid "d8238006-f4c3-41e8-85ae-e28e699a289b")
+			(uuid "3a75ecab-ab02-487e-ad7f-12fc6c886844")
 		)
 		(pin "6"
-			(uuid "dae4704d-685c-40a6-a149-2208f935f0ea")
+			(uuid "3d8135cf-ace5-41d3-80a7-b1f6e4a96f81")
 		)
 		(instances
 			(project "LightningWeather"
-				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/ff66f1e8-25fd-4e05-9b9d-f321d4d86f48"
+				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/95f564b4-d497-4547-a327-65aa3d46ac19"
 					(reference "U8")
 					(unit 1)
 				)
@@ -3029,84 +1651,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 200.66 71.12 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5997613a-745e-4ada-b8e9-af60f4625061")
-		(property "Reference" "#PWR054"
-			(at 200.66 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 197.104 71.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 200.66 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 200.66 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 200.66 71.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "439a71b5-0cc1-4b8b-bd4f-88ebdac033c7")
-		)
-		(instances
-			(project "LightningWeather"
-				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/ff66f1e8-25fd-4e05-9b9d-f321d4d86f48"
-					(reference "#PWR054")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
-		(at 114.3 165.1 0)
+		(at 213.36 165.1 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3114,9 +1660,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "6dc7afd6-e8f8-435f-8142-a27e819440bd")
-		(property "Reference" "#PWR066"
-			(at 114.3 165.1 0)
+		(uuid "1db1fe3e-dbc5-4134-9d1c-6f7eb9bc5739")
+		(property "Reference" "#PWR088"
+			(at 213.36 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3127,7 +1673,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 114.3 168.91 0)
+			(at 213.36 168.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3137,7 +1683,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 114.3 165.1 0)
+			(at 213.36 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3148,7 +1694,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 114.3 165.1 0)
+			(at 213.36 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3159,7 +1705,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 114.3 165.1 0)
+			(at 213.36 165.1 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3169,88 +1715,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "032293f7-88bc-4734-8b77-0ebb9980f044")
+			(uuid "f3c8463a-aea8-4d72-bdce-8cf762ff91a8")
 		)
 		(instances
 			(project "LightningWeather"
-				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/ff66f1e8-25fd-4e05-9b9d-f321d4d86f48"
-					(reference "#PWR066")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 208.28 140.97 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6f9a241b-8d44-4f2f-90cc-35287614a440")
-		(property "Reference" "#PWR077"
-			(at 208.28 140.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 212.09 140.97 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 208.28 140.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 208.28 140.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 208.28 140.97 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "bb422c02-f247-46ef-9488-07353a4f8958")
-		)
-		(instances
-			(project "LightningWeather"
-				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/ff66f1e8-25fd-4e05-9b9d-f321d4d86f48"
-					(reference "#PWR077")
+				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/95f564b4-d497-4547-a327-65aa3d46ac19"
+					(reference "#PWR088")
 					(unit 1)
 				)
 			)
@@ -3258,7 +1728,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 114.3 160.02 0)
+		(at 81.28 87.63 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3266,9 +1736,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "83879a78-a00f-4596-83db-7f30e2f9503a")
-		(property "Reference" "#PWR065"
-			(at 114.3 160.02 0)
+		(uuid "24b5f40d-c62f-46ed-9660-0f263a5682a7")
+		(property "Reference" "#PWR076"
+			(at 81.28 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3279,7 +1749,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 114.3 156.464 0)
+			(at 81.28 84.074 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3289,7 +1759,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 114.3 160.02 0)
+			(at 81.28 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3300,7 +1770,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 114.3 160.02 0)
+			(at 81.28 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3311,7 +1781,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 114.3 160.02 0)
+			(at 81.28 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3321,20 +1791,248 @@
 			)
 		)
 		(pin "1"
-			(uuid "bacb44c7-21b0-4bb1-8a8f-b3a5aef71d78")
+			(uuid "e0539659-786a-4d30-bd5a-71c133333c27")
 		)
 		(instances
 			(project "LightningWeather"
-				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/ff66f1e8-25fd-4e05-9b9d-f321d4d86f48"
-					(reference "#PWR065")
+				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/95f564b4-d497-4547-a327-65aa3d46ac19"
+					(reference "#PWR076")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "LightningWeather:BMP581")
-		(at 200.66 88.9 0)
+		(lib_id "power:+3V3")
+		(at 213.36 160.02 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "293f121b-58d4-4ef0-9376-af3ce9d00181")
+		(property "Reference" "#PWR087"
+			(at 213.36 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 213.36 156.464 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 213.36 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 213.36 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 213.36 160.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "79a88a67-9cdb-42ff-bd98-6c48e16cf21a")
+		)
+		(instances
+			(project "LightningWeather"
+				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/95f564b4-d497-4547-a327-65aa3d46ac19"
+					(reference "#PWR087")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 119.38 85.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "34e540ca-5cd4-45ed-baca-f863a7c9156d")
+		(property "Reference" "#PWR079"
+			(at 119.38 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 119.38 81.534 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 119.38 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 119.38 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 119.38 85.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e3413345-d226-4b74-884d-cce7632f23ac")
+		)
+		(instances
+			(project "LightningWeather"
+				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/95f564b4-d497-4547-a327-65aa3d46ac19"
+					(reference "#PWR079")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 232.41 160.02 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "41fe54b3-cc37-4085-aab7-2a9a1d61a289")
+		(property "Reference" "#PWR090"
+			(at 232.41 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 236.22 160.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 232.41 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 232.41 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 232.41 160.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f84c5100-d708-492a-bbf3-3b2c11c845e0")
+		)
+		(instances
+			(project "LightningWeather"
+				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/95f564b4-d497-4547-a327-65aa3d46ac19"
+					(reference "#PWR090")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "LightningWeather:DPS368")
+		(at 101.6 88.9 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3342,9 +2040,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "88cbf7c2-2416-46df-a56d-fd1af60ffe6b")
-		(property "Reference" "U7"
-			(at 210.82 78.74 0)
+		(uuid "4daf026a-d4a8-4584-9f8c-0ad8c48e5b88")
+		(property "Reference" "U6"
+			(at 101.6 78.994 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3354,8 +2052,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "BMP581"
-			(at 210.82 81.28 0)
+		(property "Value" "DPS368"
+			(at 101.6 81.534 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3365,8 +2063,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "LightningWeather:LGA-10_2x2mm_P0.5mm_BMP581"
-			(at 200.66 88.9 0)
+		(property "Footprint" "LightningWeather:LGA-8_L2.5-W2.0-P0.65-TR_DPS368"
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3376,8 +2074,8 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
-			(at 200.66 88.9 0)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C55090144.pdf"
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3388,7 +2086,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 200.66 88.9 0)
+			(at 101.6 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3397,8 +2095,8 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C5362283"
-			(at 200.66 88.9 0)
+		(property "LCSC Part #" "C55090144"
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3408,8 +2106,8 @@
 				)
 			)
 		)
-		(property "Note" "SDO low = 0x46, CSB high = I2C, VDD = VDDIO = 3V3, INT tied to GND as the datasheet suggests"
-			(at 200.66 88.9 0)
+		(property "Note" "CSB high = I2C; SDO high = 0x77; pressure port in enclosure, away from heat"
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3418,49 +2116,43 @@
 					(size 1.27 1.27)
 				)
 			)
-		)
-		(pin "4"
-			(uuid "f2ed2bde-aa88-433b-ab45-dd7ab0c46730")
-		)
-		(pin "2"
-			(uuid "08640d7b-2c77-4b87-b203-eefeb46a9986")
-		)
-		(pin "5"
-			(uuid "63e3694b-c1d2-48da-a7c9-caf5940c4009")
-		)
-		(pin "7"
-			(uuid "c1240410-b367-475e-9c7a-aa36d87198c6")
-		)
-		(pin "10"
-			(uuid "36512b29-e1ba-4bb7-8c95-b2ab803c2562")
 		)
 		(pin "1"
-			(uuid "9bb9401c-a404-4b90-9528-316d3d8a6ebc")
+			(uuid "7350286e-9d33-4756-9ccd-bf55d9ac8515")
 		)
-		(pin "6"
-			(uuid "60cddd1e-b036-4fed-8c4e-5b37585e183b")
+		(pin "2"
+			(uuid "c4385daf-08c6-4c3a-98de-4e67d11fc88b")
 		)
 		(pin "3"
-			(uuid "5640ba67-e903-46ec-8511-3a15249cbbdd")
+			(uuid "3f22fc9f-29c6-4ec4-a218-04ed4f56cbd2")
+		)
+		(pin "4"
+			(uuid "0b9c6547-45f8-4f42-b7a3-855c74936100")
+		)
+		(pin "5"
+			(uuid "b47c3067-9d7b-433a-843a-8cfcf43c5461")
+		)
+		(pin "6"
+			(uuid "87d0ab59-0dd6-4843-9a76-0b95b6eb7c26")
+		)
+		(pin "7"
+			(uuid "3c133d73-9957-48ce-aec8-a49a19ed0605")
 		)
 		(pin "8"
-			(uuid "eb5ba42b-c578-463a-b2ce-ab0c164bbd00")
-		)
-		(pin "9"
-			(uuid "72aff805-75cc-446c-bc9d-2f75c78f3bc3")
+			(uuid "3c154420-4e49-4cda-a197-2b775921f945")
 		)
 		(instances
 			(project "LightningWeather"
-				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/ff66f1e8-25fd-4e05-9b9d-f321d4d86f48"
-					(reference "U7")
+				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/95f564b4-d497-4547-a327-65aa3d46ac19"
+					(reference "U6")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 116.84 81.28 90)
+		(lib_id "power:+3V3")
+		(at 104.14 129.84 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3468,9 +2160,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "94b91332-74eb-4eb9-b1e8-4387caa421c1")
-		(property "Reference" "#PWR051"
-			(at 116.84 81.28 0)
+		(uuid "a034045c-1166-49c7-a12d-be83b1a4f9a5")
+		(property "Reference" "#PWR082"
+			(at 104.14 129.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3480,8 +2172,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 120.65 81.28 0)
+		(property "Value" "+3V3"
+			(at 104.14 126.284 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3491,7 +2183,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 116.84 81.28 0)
+			(at 104.14 129.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3502,7 +2194,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 116.84 81.28 0)
+			(at 104.14 129.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3513,7 +2205,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 116.84 81.28 0)
+			(at 104.14 129.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3523,164 +2215,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "7163bd3a-9630-4334-bf73-75e4918340e3")
+			(uuid "ecb3f1cb-1d14-49c6-b05a-f16bd20b2179")
 		)
 		(instances
 			(project "LightningWeather"
-				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/ff66f1e8-25fd-4e05-9b9d-f321d4d86f48"
-					(reference "#PWR051")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 209.55 88.9 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a235461c-ce9a-464d-873e-0d61af16b237")
-		(property "Reference" "#PWR060"
-			(at 209.55 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 213.36 88.9 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 209.55 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 209.55 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 209.55 88.9 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d13114fc-585f-4b64-bf09-4b611199df3b")
-		)
-		(instances
-			(project "LightningWeather"
-				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/ff66f1e8-25fd-4e05-9b9d-f321d4d86f48"
-					(reference "#PWR060")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 119.38 104.14 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a3ec60b5-7479-459a-89b0-c61c20f5b8b5")
-		(property "Reference" "#PWR053"
-			(at 119.38 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 119.38 107.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 119.38 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 119.38 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 119.38 104.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "aa967c66-c897-48f9-aac8-c2d9cc6496b3")
-		)
-		(instances
-			(project "LightningWeather"
-				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/ff66f1e8-25fd-4e05-9b9d-f321d4d86f48"
-					(reference "#PWR053")
+				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/95f564b4-d497-4547-a327-65aa3d46ac19"
+					(reference "#PWR082")
 					(unit 1)
 				)
 			)
@@ -3688,7 +2228,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 119.38 100.33 0)
+		(at 228.6 160.02 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3696,176 +2236,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "c01a83c8-8508-418d-ba2c-bb154b94f582")
-		(property "Reference" "C14"
-			(at 121.92 99.06 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100nF"
-			(at 121.92 101.6 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 119.38 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 119.38 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 119.38 100.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part #" "C49678"
-			(at 119.38 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1514726c-0405-462d-91f5-6724bdfc3eb4")
-		)
-		(pin "2"
-			(uuid "423a345a-fc0d-41cc-906e-7f8a8695710b")
-		)
-		(instances
-			(project "LightningWeather"
-				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/ff66f1e8-25fd-4e05-9b9d-f321d4d86f48"
-					(reference "C14")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 99.06 104.14 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d25e44a4-28e6-4a9f-93f3-64e7c2a29d96")
-		(property "Reference" "#PWR046"
-			(at 99.06 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 99.06 107.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 99.06 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 99.06 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 99.06 104.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f10948d8-a9e5-4bec-ad12-e36fe22624f0")
-		)
-		(instances
-			(project "LightningWeather"
-				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/ff66f1e8-25fd-4e05-9b9d-f321d4d86f48"
-					(reference "#PWR046")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 128.27 160.02 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "dcc91c24-bf24-440d-89d3-8aae988482da")
+		(uuid "ad5c5fe8-f509-419d-8930-884028ee419e")
 		(property "Reference" "C16"
-			(at 127 157.48 0)
+			(at 227.33 157.48 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3876,7 +2249,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 129.54 157.48 0)
+			(at 229.87 157.48 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3887,7 +2260,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 128.27 160.02 0)
+			(at 228.6 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3898,7 +2271,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 128.27 160.02 0)
+			(at 228.6 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3909,7 +2282,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 128.27 160.02 0)
+			(at 228.6 160.02 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3919,7 +2292,7 @@
 			)
 		)
 		(property "LCSC Part #" "C49678"
-			(at 128.27 160.02 0)
+			(at 228.6 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3930,14 +2303,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "b9b12b22-8b36-4186-91c1-959138dbd8e6")
+			(uuid "e83648ed-c5a2-44f9-a0db-35f61d799fdf")
 		)
 		(pin "2"
-			(uuid "cf7a64b1-a042-4676-9b65-1f98db216393")
+			(uuid "7641c9ac-0d09-4204-aa14-0f2b381a77c1")
 		)
 		(instances
 			(project "LightningWeather"
-				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/ff66f1e8-25fd-4e05-9b9d-f321d4d86f48"
+				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/95f564b4-d497-4547-a327-65aa3d46ac19"
 					(reference "C16")
 					(unit 1)
 				)
@@ -3945,8 +2318,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 119.38 96.52 0)
+		(lib_id "power:GND")
+		(at 104.14 147.32 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3954,9 +2327,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "f6dae1dd-b701-4744-a79d-38e6d8b3ef2c")
-		(property "Reference" "#PWR052"
-			(at 119.38 96.52 0)
+		(uuid "b04e4436-b28a-403d-b8a8-54a6a53fa050")
+		(property "Reference" "#PWR083"
+			(at 104.14 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3966,8 +2339,8 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 119.38 92.964 0)
+		(property "Value" "GND"
+			(at 104.14 151.13 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3977,7 +2350,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 119.38 96.52 0)
+			(at 104.14 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3988,7 +2361,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 119.38 96.52 0)
+			(at 104.14 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3999,7 +2372,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 119.38 96.52 0)
+			(at 104.14 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4009,12 +2382,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "875da689-515e-4be4-8d6a-3948f254d13a")
+			(uuid "e3061ef7-a19a-43df-9079-1d1589acdfed")
 		)
 		(instances
 			(project "LightningWeather"
-				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/ff66f1e8-25fd-4e05-9b9d-f321d4d86f48"
-					(reference "#PWR052")
+				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/95f564b4-d497-4547-a327-65aa3d46ac19"
+					(reference "#PWR083")
 					(unit 1)
 				)
 			)
@@ -4022,7 +2395,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 204.47 140.97 90)
+		(at 132.08 85.09 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4030,9 +2403,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "f77b922f-7203-4849-8fec-5a8c8ec341e9")
-		(property "Reference" "C17"
-			(at 203.2 138.43 0)
+		(uuid "b5aedc14-6851-4539-a095-524a57bb2d1a")
+		(property "Reference" "C14"
+			(at 130.81 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4043,7 +2416,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 205.74 138.43 0)
+			(at 133.35 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4054,7 +2427,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 204.47 140.97 0)
+			(at 132.08 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4065,7 +2438,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 204.47 140.97 0)
+			(at 132.08 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4076,7 +2449,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 204.47 140.97 0)
+			(at 132.08 85.09 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4086,7 +2459,7 @@
 			)
 		)
 		(property "LCSC Part #" "C49678"
-			(at 204.47 140.97 0)
+			(at 132.08 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4097,14 +2470,105 @@
 			)
 		)
 		(pin "1"
-			(uuid "93146a4b-9e57-42c1-bd9c-bab5bbf3c57f")
+			(uuid "80c62a09-8e0e-46d2-9043-4fe70f7802b7")
 		)
 		(pin "2"
-			(uuid "360d4830-809b-4f59-a795-a0a6a4d6ae2d")
+			(uuid "d4356704-28b6-4dbc-b4fe-28009d383fbc")
 		)
 		(instances
 			(project "LightningWeather"
-				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/ff66f1e8-25fd-4e05-9b9d-f321d4d86f48"
+				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/95f564b4-d497-4547-a327-65aa3d46ac19"
+					(reference "C14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 110.49 132.08 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "bd615e1b-0c5b-4ad1-9ce2-dcf26ac47b96")
+		(property "Reference" "C17"
+			(at 109.22 129.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 111.76 129.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 110.49 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 110.49 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 110.49 132.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C49678"
+			(at 110.49 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6d46528d-0b46-4d48-b937-7c9f2cb91db6")
+		)
+		(pin "2"
+			(uuid "e6bfcef7-c0f6-469e-8e02-11db05a6c123")
+		)
+		(instances
+			(project "LightningWeather"
+				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/95f564b4-d497-4547-a327-65aa3d46ac19"
 					(reference "C17")
 					(unit 1)
 				)
@@ -4113,7 +2577,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 200.66 170.18 0)
+		(at 87.63 85.09 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4121,9 +2585,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "fa556996-97d2-4761-9e53-fc4688d4674e")
-		(property "Reference" "#PWR088"
-			(at 200.66 170.18 0)
+		(uuid "c233053b-6042-4406-87ed-c8df69102c13")
+		(property "Reference" "#PWR074"
+			(at 87.63 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4134,7 +2598,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 200.66 173.99 0)
+			(at 87.63 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4144,7 +2608,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 200.66 170.18 0)
+			(at 87.63 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4155,7 +2619,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 200.66 170.18 0)
+			(at 87.63 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4166,7 +2630,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 200.66 170.18 0)
+			(at 87.63 85.09 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4176,12 +2640,424 @@
 			)
 		)
 		(pin "1"
-			(uuid "d14b2875-1a3c-41b1-b9f3-4db5061aa03f")
+			(uuid "f2d044dc-f445-4007-82f2-7a93b67a7333")
 		)
 		(instances
 			(project "LightningWeather"
-				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/ff66f1e8-25fd-4e05-9b9d-f321d4d86f48"
-					(reference "#PWR088")
+				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/95f564b4-d497-4547-a327-65aa3d46ac19"
+					(reference "#PWR074")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Sensor_Humidity:SHT4x")
+		(at 101.6 140 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d1fe9b78-1369-4da2-8b85-2c79b4368d77")
+		(property "Reference" "U9"
+			(at 107.188 137.962 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SHT40"
+			(at 107.188 140.462 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "LightningWeather:Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad"
+			(at 101.6 140 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://sensirion.com/media/documents/33FD6951/624C4357/Datasheet_SHT4x.pdf"
+			(at 101.6 140 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 101.6 140 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C2848306"
+			(at 101.6 140 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "0x44; place at board edge with airflow, away from LDO/battery/backlight"
+			(at 101.6 140 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b98ac549-616f-439e-81be-2b065fe63907")
+		)
+		(pin "2"
+			(uuid "3fe425a7-19b5-4e41-b8a6-4b39f41b883e")
+		)
+		(pin "3"
+			(uuid "e53c3a13-1d8d-43c0-9bd5-b2c3dfbdba6e")
+		)
+		(pin "4"
+			(uuid "bb9f8281-96c9-4436-8c43-d3647af14754")
+		)
+		(instances
+			(project "LightningWeather"
+				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/95f564b4-d497-4547-a327-65aa3d46ac19"
+					(reference "U9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 114.3 132.08 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "dfdf41b9-0973-411e-9633-e59ea5e6d063")
+		(property "Reference" "#PWR085"
+			(at 114.3 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 118.11 132.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 114.3 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 114.3 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 114.3 132.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "92d757f1-c14b-4304-8c0b-d03172aedfe8")
+		)
+		(instances
+			(project "LightningWeather"
+				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/95f564b4-d497-4547-a327-65aa3d46ac19"
+					(reference "#PWR085")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 135.89 85.09 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e6c4beb0-f78a-4659-8638-aa077ec02d62")
+		(property "Reference" "#PWR081"
+			(at 135.89 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 139.7 85.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 135.89 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 135.89 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 135.89 85.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e8efd0ff-f9f0-4a4d-b892-4a4a1b469924")
+		)
+		(instances
+			(project "LightningWeather"
+				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/95f564b4-d497-4547-a327-65aa3d46ac19"
+					(reference "#PWR081")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 118.11 87.63 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ea23a2b7-84ca-424d-b212-6c4c9b1cafff")
+		(property "Reference" "#PWR075"
+			(at 118.11 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 121.412 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 118.11 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 118.11 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 118.11 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "87796769-63d1-45cb-b80e-0a90e12ee3e4")
+		)
+		(instances
+			(project "LightningWeather"
+				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/95f564b4-d497-4547-a327-65aa3d46ac19"
+					(reference "#PWR075")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 187.96 160.02 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ffe895d0-e949-4032-ba86-0f169715bafb")
+		(property "Reference" "#PWR086"
+			(at 187.96 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 187.96 156.21 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 187.96 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 187.96 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 187.96 160.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "812c0b86-3f17-45b5-87c4-4d773679ee1e")
+		)
+		(instances
+			(project "LightningWeather"
+				(path "/5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31/95f564b4-d497-4547-a327-65aa3d46ac19"
+					(reference "#PWR086")
 					(unit 1)
 				)
 			)

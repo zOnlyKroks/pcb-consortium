@@ -1,67 +1,83 @@
-# LightningWeather
+Display: LCSC C7380512
 
-Carryable lightning detector with a large screen and on-board weather sensors. Replaces the round LightningRound idea
-(its 38 mm board cannot hold a large display).
+Board: 100 x 67 mm (the left 5 mm were trimmed to stay within the 100 mm limit), matching the screen module.
+Four 3.2 mm NPTH M3 clearance holes match the module's SMTSO3050CTJ standoffs at (x, y) =
+(60.4, 26.7), (60.4, 62.3), (95.2, 4.9), (95.2, 62.3) mm from the new board's top-left corner.
+The 40-pin screen FPC (J3) is on the right edge, same side as the module's RGB_FPC; USB-C is on the bottom edge.
+Hole positions were measured from the expansion-board PCB render - check them against the actual screen before
+ordering. H4-H7 are `Mechanical:MountingHole` symbols in the root schematic, so updating the PCB from the
+schematic keeps the 3.2 mm holes instead of deleting them.
 
-**Status (2026-12-11): schematic done** (ERC: 0 errors, 7 pin-type warnings from imported symbols; netlist checked: all 25 ESP32-S3 to screen nets match).
-**No PCB yet.** Generated with `tools/gen.py` (KiCad's python; do not re-run after you edit the sheets), libraries with `tools/build_lib.py`.
+## Power
 
-## Design
+- **J1 USB-C -> U1 USBLC6 -> U2 IP5306**: charger + battery protection only. The IP5306 boost,
+  L1, SW1 and its 5 V output are no longer used.
+- **J2 LiPo -> U3 TPS63031** (3.3 V / 1 A buck-boost): always-on +3V3 for the ESP32-S3, sensors
+  and screen logic. `FB` is tied to `VOUT` for the fixed 3.3 V version.
+- **J2 LiPo -> U10 TPS61023** (5 V / 0.5 A boost, `EN = BL_EN`): screen backlight only.
+- **SW4** is a low-current slide switch on the TPS63031 `EN` pin. Off shuts both regulators down;
+  the IP5306 charger still works.
+- The AMS1117 LDO and the IP5306 boost components are removed. VBAT_SENSE (R6/R7) remains for the
+  battery voltage readout.
+- Keep the backlight off when not needed: the TPS61023 `EN` is driven by the MCU; the screen
+  controller stays on +3V3 and can be put to sleep over its interface.
 
-| Item | Choice |
-|---|---|
-| Screen | LCKFB 4.3 in 800x480 RGB touch module, LCSC C7380512, FFC to J3 (same pinout as Misc/Display43-V1) |
-| MCU | ESP32-S3-WROOM-1-N16R8 (C2913202) |
-| Lightning | AS3935 on **I2C** (SI = VDD, ADD0 high, ADD1 low = address 0x01), 3V3 direct, 500 kHz antenna tank |
-| Weather | BME280 (T/RH/pressure, 0x76), BMP581 (pressure, 0x46), VEML6030 (ambient light, 0x10) |
-| Motion | LIS2DW12 (0x18), INT1 -> IMU_INT |
-| Power | USB-C (+ native USB flashing), **IP5306**: 2.1 A LiPo charger + 5 V boost + power path, 1S LiPo on J2 (JST-SH 1 mm) |
-| Rails | +5V = IP5306 VOUT (screen), AMS1117-3.3 -> +3V3 |
+## Sensors
 
-Sheets: `power`, `mcu` (ESP32-S3, boot/reset, screen connector), `sensors`, `lightning`.
-
-## Changes from the first plan (stock check, 2026-12-11)
-
-- **BMP390 -> BMP581**: BMP390 (C5124834 / C2684802) has 0 stock at LCSC. The BMP581 (C5362283, 18k in stock) is a newer, better part and is already used in Display43-V1.
-- **LTR390 (UV + light) -> VEML6030 (light only)**: LTR-390UV-01 (C492374) and VEML6075 (C75329) are both out of stock, so **there is no UV sensor**. VEML6030 is C132182.
-- **AS3935 is not available at LCSC** (C3178344: stock 0, not orderable abroad). It is the only lightning IC; buy it elsewhere (Mouser / DigiKey, about $14) or the board has no detector.
-- **No reverse-battery FET** (LightningRound had one): it would sit in the charge and boost path. Check the cell's JST polarity.
-
-## GPIO map
-
-RGB565: B3..B7 = 12,11,10,9,8; G2..G7 = 38,48,47,21,14,13; R3..R7 = 2,42,41,40,39; HSYNC/VSYNC/DE/PCLK = 17/16/15/18;
-touch SDA/SCL/INT/RST = 4/5/6/7 (SDA/SCL are also the sensor bus); backlight BLK = 1; USB D-/D+ = 19/20.
-New: VBAT_SENSE = 3 (ADC), AS_IRQ = 45, IMU_INT = 46. Dropped from Display43-V1: buzzer, UART header, RTC.
-
-## Parts
-
-| Ref | Part | LCSC | Notes |
+| Ref | Part | Function | I2C |
 |---|---|---|---|
-| U4 | ESP32-S3-WROOM-1-N16R8 | C2913202 | Extended |
-| J1 | USB-C TYPE-C-31-M-12 | C165948 | Extended |
-| J3 | FPC 40P 0.5 mm, double-sided contacts | C54525347 | Extended; screen bought separately (C7380512) |
-| U2 | IP5306 (eSOP-8) | C181692 | Extended, 30k stock |
-| L1 | 1 uH 5.9 A XRCD54-1R0M | C5289411 | footprint IND-SMD_L5.8-W5.2 |
-| U3 | AMS1117-3.3 | C6186 | Basic |
-| U1 | USBLC6-2SC6 | C2687116 | |
-| U6 | BME280 | C92489 | stock 479 |
-| U7 | BMP581 | C5362283 | |
-| U8 | VEML6030 | C132182 | |
-| U9 | LIS2DW12 | C189624 | stock 840 |
-| U5 | AS3935-BQFT | C3178344 | **not at LCSC** |
-| L2 | 100 uH antenna (Coilcraft MA5532-AE) | none | |
-| SW1-3 | tact switch 5.1 mm (PWR / RESET / BOOT) | C318884 | |
+| U5 | AS3935 + L2 antenna | Lightning detection/distance | 0x01 |
+| U6 | DPS368 | Pressure + temperature; pressure trend | 0x77 |
+| U9 | SHT40 | Temperature + humidity; dew point | 0x44 |
+| U8 | VEML6030 | Ambient light / auto-brightness | 0x10 |
 
-Passives: 0603 resistors and 10 uF / 1 uF caps, 0805 22 uF / 100 nF; LCSC numbers copied from Display43-V1's BOM where known (10k, 1k, 5.1k, 10 uF, 1 uF, 22 uF, 100 nF); 220k, 2R, 953 pF and the ferrite bead have none yet.
+The BME280 (U6) and LIS2DW12 (U9) were removed; both are JLCPCB Standard-only and the BME280 is
+expensive. The new DPS368/SHT40 are Economic. There is no accelerometer or UV sensor.
 
-## Checks / open points
+## Alert buzzer (MCU sheet)
 
-- **Power button:** IP5306 starts from battery only after a KEY press (SW1, short press on, long press off). It shuts the boost off if the load stays under about 45 mA; the screen alone draws more.
-- **IP5306 LED pins are open:** the battery level is read on VBAT_SENSE (220k/220k divider on the battery node, IO3).
-- **I2C:** the screen module adds 4.7 k pull-ups on both lines, the AS3935 10 k on SDA. The AS3935 datasheet allows 4.7 k only up to 100 kHz with 4+ devices: run the bus at 100 kHz.
-- **AS3935 pins 8 (CS):** tied high in I2C mode (my choice, datasheet figure only shows CS going to the control unit). ADD0/ADD1 are pins 15/16 (the datasheet text says 5/6 by mistake).
-- **Noise / layout:** the 16 MHz RGB bus is near the AS3935 band: put the AS3935 and its antenna at the far end of the board, no ground plane under the antenna. Put the BME280 at a board edge with a slot, away from the LiPo, LDO and backlight.
-- **AMS1117 with 22 uF ceramics:** the datasheet asks for some ESR; same open check as Display43-V1.
-- **Backlight:** about 0.25 A from the 5 V rail (IP5306 boost, 2.1 A), plus ESP32 WiFi peaks about 0.35 A: use a 1 A or larger USB source and a LiPo that can deliver about 2 A at 3.3 V.
-- Sheets use real wires and power symbols; local labels only for EN, BOOT and the sensor I2C stubs. Layout is not tidied (cosmetics left to you).
-- `lib/lcsc_tmp/` holds EasyEDA imports used to build the library; safe to delete.
+The buzzer is on **IO43/TXD0** through R11 (100 R) with R12 (10 k) pulldown; Q2 (AO3400A) sinks the
+3.0 V buzzer from +3V3 and D1 (1N4148W) is the flyback diode. Drive IO43 with LEDC at ~4 kHz, 50%
+duty. The serial console must use the native USB CDC (IO19/IO20); IO43 is no longer a UART TX.
+
+`BL_EN` is **IO46**; drive it high to enable the TPS61023 5 V backlight rail.
+
+## 3D models
+
+All placed components have working 3D models. The antenna (L2) uses a simple STEP body model of the
+11.7 x 3.5 x 2.6 mm MA5532-AE ferrite bar; the buzzer (BZ1) uses the EasyEDA/LCSC model for the
+MLT-5020 (C94598). The new DPS368, SHT40, TPS61023, MSK12C02 and 2.2 uH inductors use their
+EasyEDA/LCSC models in `lib/LightningWeather.3dshapes`; the remaining models are in the bundled
+Display43/HeartBlinky/lcsc_tmp folders. The four M3 clearance holes (H4-H7) are bare holes and
+intentionally have no model.
+
+## ESP32 footprint
+
+U4 uses the project-local `LightningWeather:ESP32-S3-WROOM-1` footprint. It is KiCad's stock
+`RF_Module:ESP32-S3-WROOM-1` footprint with the 12 thermal-via pads in the exposed GND pad removed
+(via-less exposed pad); the pad is tied to GND with a short top-layer track to the GND via at the
+module's ground pin.
+
+## Before ordering
+
+- **U5 / AS3935 is not available from LCSC/JLC.** C3178344 is out of stock. Mouser and DigiKey list
+  AS3935-BQFT (2,000+ and 1,200+ respectively). Leave U5 unplaced in the JLC BOM and reflow it
+  yourself, or use an assembly service that accepts consigned parts. The footprint is QFN-16 4x4 mm,
+  0.65 mm pitch.
+- **L2 is Coilcraft MA5532-AED**, 100 uH +/-2% (LCSC C49640956, 67 in stock). The custom land pattern
+  is still marked UNVERIFIED - check it against the actual part or the Coilcraft drawing.
+- The tank is three 330 pF C0G 0603 capacitors in parallel, C21+C29+C30 (LCSC C1664, basic): 990 pF
+  total, about 491 kHz with the 100 uH coil.
+- The new parts are: TPS63031 (C15516), TPS61023 (C919459), DPS368 (C55090144), SHT40 (C2848306),
+  MSK12C02 slide switch (C431540), 2.2 uH inductors (C96891). All are JLC Economic-classified.
+  The ESP32-S3 module remains the only Standard/Advanced part due to its castellations.
+- The display module C7380512 has 516 in stock.
+- Verify the four M3 hole positions and the 40-pin FPC pinout against the actual screen module; the
+  holes were measured from a PCB render. The screen module is 105 mm wide, so it overhangs 5 mm on the
+  left and H1-H3 are gone; support that edge in the enclosure. J2 is JST SH 1.0 mm - check the battery
+  pack's connector and polarity.
+- The PCB is deliberately **placed but not routed**. Route the new power section, the DPS368/SHT40
+  I2C stubs, and the rest of the board; then run DRC. The old left-edge routing was removed with the
+  100 mm trim.
+- Generate the Gerbers, BOM and CPL with the JLCPCB Fabrication Toolkit; `jlcpcb/production_files`
+  contains the updated BOM but the Gerber/CPL files still need regenerating.
