@@ -77,9 +77,17 @@ SATA receptacles: XUTS-2201-042 (C7498164), 22-pin right angle; footprint from E
   through AP2171 (always on, FLG unused). Device tree: MULTI_PHY1 as USB3, fixed 5 V regulator for VBUS.
 - Added 2026-12-14 by `tools/add_nor_usb.py` into the hand-tidied sheets (boot: new block on the right;
   soc_unused: ten balls got labels instead of no-connect flags). Do not run it again.
-- No HDMI, camera, display, audio or Wi-Fi.
+- HDMI output (sheet `hdmi`, added 2026-12-15 by `tools/add_hdmi.py`, one-shot, do not run again): SoC HDMI 2.0 TX
+  after ROCK 3A V1.31 p.19. J11 Amphenol 10029449-111RLF, TMDS pairs straight to the connector (100 R diff, no
+  series parts) through 2x TPD4E05U06 flow-through ESD; HPD 100k pull-down + 1k into HDMI_TX_HPDIN; +5V via B5819WS
+  (D8) + 1u; DDC on GPIO4_C7/D0 (VCCIO7 = 3.3 V) through BSS138 shifters (Q2/Q3), 2k to HDMI 5 V, 4.7k to 3.3 V;
+  SRV05-4 on HPD/SCL/SDA. CEC and utility pin open. Differences from ROCK 3A: BSS138 pair instead of UM3204H,
+  TPD4E05U06/SRV05-4 instead of ESD5344D/BTR04G02. Device tree: enable vop + hdmi + hdmi_in_vp0, pinctrl hdmitx_scl/sda.
+- No camera, display panel, audio or Wi-Fi.
 
 ## Check before ordering
+- HDMI: HPD reaches HDMI_TX_HPDIN through 1k only, as on ROCK 3A (ball's 5 V tolerance not in the datasheet).
+  HDMI 5 V has no current limit (also as ROCK 3A); a shorted cable loads +5V through D8.
 - RJ45 jack (DGUK111Q340AB2A1D2): centre-tap and LED pin use not checked against its datasheet.
 - RTL8125BG: pinout is from datasheet 1.5; RSET, ISOLATEB divider, GPI pull-down and crystal caps are
   customary values, not from a Realtek reference schematic.

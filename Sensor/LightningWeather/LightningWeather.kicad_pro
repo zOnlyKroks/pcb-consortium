@@ -41,7 +41,7 @@
         "pads": {
           "drill": 0.8,
           "height": 1.27,
-          "width": 2.54
+          "width": 1.27
         },
         "silk_line_width": 0.15,
         "silk_text_italic": false,
@@ -156,8 +156,8 @@
         "min_text_thickness": 0.08,
         "min_through_hole_diameter": 0.3048,
         "min_track_width": 0.2032,
-        "min_via_annular_width": 0.2,
-        "min_via_diameter": 0.7,
+        "min_via_annular_width": 0.1524,
+        "min_via_diameter": 0.6096,
         "solder_mask_to_copper_clearance": 0.0,
         "use_height_for_length_calcs": true
       },
@@ -205,11 +205,7 @@
           "td_width_to_size_filter_ratio": 0.9
         }
       ],
-      "track_widths": [
-        0.0,
-        0.3,
-        0.8
-      ],
+      "track_widths": [],
       "tuning_pattern_settings": {
         "diff_pair_defaults": {
           "corner_radius_percentage": 80,
@@ -236,12 +232,7 @@
           "spacing": 0.6
         }
       },
-      "via_dimensions": [
-        {
-          "diameter": 0.7,
-          "drill": 0.3
-        }
-      ],
+      "via_dimensions": [],
       "zones_allow_external_fillets": false
     },
     "ipc2581": {
@@ -506,7 +497,7 @@
     "classes": [
       {
         "bus_width": 12,
-        "clearance": 0.15,
+        "clearance": 0.1524,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
@@ -517,15 +508,15 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2147483647,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.3,
+        "track_width": 0.2032,
         "tuning_profile": "",
-        "via_diameter": 0.7,
-        "via_drill": 0.3,
+        "via_diameter": 0.6096,
+        "via_drill": 0.3048,
         "wire_width": 6
       },
       {
         "bus_width": 12,
-        "clearance": 0.15,
+        "clearance": 0.1524,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
@@ -536,10 +527,10 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.8,
+        "track_width": 0.2032,
         "tuning_profile": "",
-        "via_diameter": 0.7,
-        "via_drill": 0.3,
+        "via_diameter": 0.6096,
+        "via_drill": 0.3048,
         "wire_width": 6
       }
     ],
@@ -560,10 +551,6 @@
       {
         "netclass": "Power",
         "pattern": "VBUS"
-      },
-      {
-        "netclass": "Power",
-        "pattern": "Net-(U2-SW)"
       },
       {
         "netclass": "Power",
@@ -642,6 +629,18 @@
         },
         {
           "group_by": true,
+          "label": "Exclude from Simulation",
+          "name": "${EXCLUDE_FROM_SIM}",
+          "show": true
+        },
+        {
+          "group_by": true,
+          "label": "Exclude from Position Files",
+          "name": "${EXCLUDE_FROM_POS_FILES}",
+          "show": true
+        },
+        {
+          "group_by": true,
           "label": "Footprint",
           "name": "Footprint",
           "show": true
@@ -658,7 +657,7 @@
       "include_excluded_from_bom": true,
       "name": "Default Editing",
       "sort_asc": true,
-      "sort_field": "Reference"
+      "sort_field": "Referenz"
     },
     "bus_aliases": {},
     "connection_grid_size": 50.0,
@@ -701,7 +700,7 @@
         "uuid": "5b0e6c52-7c0a-4b59-9a47-2f0c1d6a8e31"
       }
     ],
-    "used_designators": "#PWR60-61,#PWR88",
+    "used_designators": "#PWR44,#PWR73,#PWR98,R17",
     "variants": []
   },
   "sheets": [
@@ -710,19 +709,19 @@
       "LightningWeather"
     ],
     [
-      "f84b4d98-0de7-4840-828c-c9ec77075ccd",
+      "a7c6d44b-e096-42b1-979a-35c53cabb271",
       "USB-C and power"
     ],
     [
-      "6da14cb2-cb15-498b-8ded-0d16971250e1",
+      "c35cbd64-7ba9-4be2-9178-58b064209d73",
       "ESP32-S3 + screen"
     ],
     [
-      "ff66f1e8-25fd-4e05-9b9d-f321d4d86f48",
+      "95f564b4-d497-4547-a327-65aa3d46ac19",
       "Weather sensors"
     ],
     [
-      "0e14ab63-8777-45a1-bcda-67c6d83dbcf0",
+      "e9522fec-b5c4-43b7-ba51-136b2e922713",
       "AS3935"
     ]
   ],
