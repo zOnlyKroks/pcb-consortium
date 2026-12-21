@@ -1,0 +1,6 @@
+(version 1)
+
+# PE42424A (U2) land pattern: pin-to-EP gap is 0.15 mm (JLC 4-layer minimum spacing is 0.09 mm)
+(rule "PE42424A pads"
+	(constraint clearance (min 0.1mm))
+	(condition "A.memberOfFootprint('U2') && B.memberOfFootprint('U2')"))

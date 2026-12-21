@@ -1,0 +1,160 @@
+* Playground.kicad_sch simulation models
+* Local analog models for the KiCad built-in ngspice simulator
+* (No XSPICE event-driven digital nodes, so KiCad's ".probe alli" works.)
+
+* ---------------------------------------------------------------------------
+* LM2903 dual open-collector comparator (behavioral, 5 V single-supply)
+* Pin order: 1=OUT1 2=IN1- 3=IN1+ 4=V- 5=IN2+ 6=IN2- 7=OUT2 8=V+
+* Output pulls low when IN- is above IN+; external pull-up sets the high level.
+* ---------------------------------------------------------------------------
+.subckt LM2903 OUT1 IN1N IN1P VN IN2P IN2N OUT2 VP
+* Channel 1: output low when V(IN1N) > V(IN1P)
+E1 c1 VN IN1N IN1P 1
+Rc1 c1 VN 1G
+S1 OUT1 VN c1 VN LM2903_SW
+* Channel 2: output low when V(IN2N) > V(IN2P)
+E2 c2 VN IN2N IN2P 1
+Rc2 c2 VN 1G
+S2 OUT2 VN c2 VN LM2903_SW
+* Input bias paths (25 nA typical, negligible vs 100 k source impedance)
+R1p IN1P VN 100Meg
+R1n IN1N VN 100Meg
+R2p IN2P VN 100Meg
+R2n IN2N VN 100Meg
+.ends LM2903
+
+.model LM2903_SW SW(Ron=100 Roff=100Meg Vt=0 Vh=1m)
+
+* ---------------------------------------------------------------------------
+* CD4520 dual 4-bit binary up-counter
+* Pure analog behavioral implementation using capacitors + analog switches
+* for the flip-flops. This avoids XSPICE digital event nodes, which are
+* incompatible with KiCad's ".probe alli" transient directive.
+*
+* Pin order: 1=CK1 2=EN1 3=Q1 4=Q2 5=Q3 6=Q4 7=RST1 8=VSS
+*            9=CK2 10=EN2 11=Q5 12=Q6 13=Q7 14=Q8 15=RST2 16=VDD
+* Q1=/2, Q2=/4, Q3=/8, Q4=/16.
+* ---------------------------------------------------------------------------
+.subckt CD4520_TFF D CLK Q NQ RST VSS
+* Complementary clock for break-before-make master/slave switches
+B_clkb clkb 0 V = 5 - V(CLK)
+* Master samples D while CLK is low
+S_m d_m D clkb 0 CD4520_SW
+* Slave updates from master while CLK is high
+S_s d_s d_m CLK 0 CD4520_SW
+C_m d_m 0 220n ic=0
+C_s d_s 0 220n ic=0
+* Asynchronous reset (active high): discharge both storage nodes
+S_rm d_m 0 RST 0 CD4520_SW
+S_rs d_s 0 RST 0 CD4520_SW
+* Logic-level output buffers (0 V / 5 V)
+B_q  Q  0 V = (V(d_s) > 2.5) ? 5 : 0
+B_nq NQ 0 V = (V(d_s) > 2.5) ? 0 : 5
+.ends CD4520_TFF
+
+.subckt CD4520_HALF CK EN RST Q1 Q2 Q3 Q4 VDD VSS
+* Rising CK edge counts when EN=1; falling CK edge counts when EN=0.
+B_clkint clk_int 0 V = (V(EN) > 2.5) ? V(CK) : (5 - V(CK))
+* Ripple toggle flip-flops: next stage clocks on falling edge of previous
+* stage via the inverted output (NQ).
+Xff1 nq1 clk_int Q1 nq1 RST VSS CD4520_TFF
+Xff2 nq2 nq1     Q2 nq2 RST VSS CD4520_TFF
+Xff3 nq3 nq2     Q3 nq3 RST VSS CD4520_TFF
+Xff4 nq4 nq3     Q4 nq4 RST VSS CD4520_TFF
+.ends CD4520_HALF
+
+.subckt CD4520 CK1 EN1 Q1 Q2 Q3 Q4 RST1 VSS CK2 EN2 Q5 Q6 Q7 Q8 RST2 VDD
+X1 CK1 EN1 RST1 Q1 Q2 Q3 Q4 VDD VSS CD4520_HALF
+X2 CK2 EN2 RST2 Q5 Q6 Q7 Q8 VDD VSS CD4520_HALF
+.ends CD4520
+
+.model CD4520_SW SW(Ron=100 Roff=100Meg Vt=2.5 Vh=0.1)
+
+* ---------------------------------------------------------------------------
+* CD4066 quad bilateral analog switch
+* Pins: 1/2 SW1 I/O, 13 SW1 control; 4/3 SW2 I/O, 5 SW2 control;
+*       8/9 SW3 I/O, 6 SW3 control; 11/10 SW4 I/O, 12 SW4 control;
+*       7 VSS, 14 VDD. Control > 2.5 V closes the switch.
+* ---------------------------------------------------------------------------
+.subckt CD4066 SW1A SW1B SW2B SW2A SW2C SW3C VSS SW3A SW3B SW4B SW4A SW4C SW1C VDD
+S1 SW1A SW1B SW1C 0 CD4066_SW
+S2 SW2A SW2B SW2C 0 CD4066_SW
+S3 SW3A SW3B SW3C 0 CD4066_SW
+S4 SW4A SW4B SW4C 0 CD4066_SW
+.ends CD4066
+
+.model CD4066_SW SW(Ron=100 Roff=100Meg Vt=2.5 Vh=0.1)
+
+* ---------------------------------------------------------------------------
+* Single 2-input AND gate (74AHC1G08 / 74LVC1G08 pinout)
+* Pins: 1=A 2=B 3=GND 4=Y 5=VCC
+* ---------------------------------------------------------------------------
+.subckt SN74AHC1G08 A B GND Y VCC
+B_Y Y 0 V = (V(A) > 2.5) ? ((V(B) > 2.5) ? 5 : 0) : 0
+.ends SN74AHC1G08
+
+* ---------------------------------------------------------------------------
+* Simulation-only behavioral models for the MCU + DDS block.
+* These allow KiCad/ngspice to run the schematic without firmware:
+* ATmega and oscillator are inert loads; AD9833 outputs a 250 Hz test sine
+* (matches the default 1 kHz V1 stimulus -> /4).
+* ---------------------------------------------------------------------------
+.subckt ATmega328P_A_SIM P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 P14 P15 P16 P17 P18 P19 P20 P21 P22 P23 P24 P25 P26 P27 P28 P29 P30 P31 P32
+R1 P1 0 1G
+R2 P2 0 1G
+R3 P3 0 1G
+R4 P4 0 1G
+R5 P5 0 1G
+R6 P6 0 1G
+R7 P7 0 1G
+R8 P8 0 1G
+R9 P9 0 1G
+R10 P10 0 1G
+R11 P11 0 1G
+R12 P12 0 1G
+R13 P13 0 1G
+R14 P14 0 1G
+R15 P15 0 1G
+R16 P16 0 1G
+R17 P17 0 1G
+R18 P18 0 1G
+R19 P19 0 1G
+R20 P20 0 1G
+R21 P21 0 1G
+R22 P22 0 1G
+R23 P23 0 1G
+R24 P24 0 1G
+R25 P25 0 1G
+R26 P26 0 1G
+R27 P27 0 1G
+R28 P28 0 1G
+R29 P29 0 1G
+R30 P30 0 1G
+R31 P31 0 1G
+R32 P32 0 1G
+.ends ATmega328P_A_SIM
+
+.subckt AD9833_SIM COMP VDD CAP DGND MCLK SDATA SCLK FSYNC AGND VOUT
+Rcomp COMP 0 1G
+Rcap CAP 0 1G
+Rmclk MCLK 0 1G
+Rsdata SDATA 0 1G
+Rsclk SCLK 0 1G
+Rfsync FSYNC 0 1G
+* Behavioral placeholder: 250 Hz sine, 0.6 V p-p, 2.5 V common-mode
+Bvout VOUT 0 V = 2.5 + 0.3*sin(2*pi*250*time)
+.ends AD9833_SIM
+
+.subckt OSC25M_SIM EN GND OUT VDD
+Rout OUT 0 1G
+Ren EN 0 1G
+.ends OSC25M_SIM
+
+.subckt CONN_6_SIM P1 P2 P3 P4 P5 P6
+R1 P1 0 1G
+R2 P2 0 1G
+R3 P3 0 1G
+R4 P4 0 1G
+R5 P5 0 1G
+R6 P6 0 1G
+.ends CONN_6_SIM

@@ -1,0 +1,79 @@
+{
+ "solver": "sparta",
+ "nodes": 721610,
+ "tets": 3819060,
+ "nnz": 10140125,
+ "read_s": 0.10211820001131855,
+ "assemble_s": 8.032294000004185,
+ "solve_s": 12.486469499999657,
+ "Tmax_C": 113.38395972653893,
+ "fixed_load_W": 0.0,
+ "backend": "gpu",
+ "analyze_s": 4.084994900011225,
+ "sparta_info": {
+  "n": 721610,
+  "supernodes": 68519,
+  "levels": 30,
+  "front_bytes": 1078253248,
+  "max_front": 2896,
+  "large_fronts": 34423,
+  "factor_bytes": 1249784280,
+  "upper_bytes": 0,
+  "path": "ldlt",
+  "gpu_bytes": 2582905876,
+  "cpu_bytes": 0
+ },
+ "gpu_solves": [
+  {
+   "verdict": "degraded",
+   "status": "CONVERGED",
+   "corrections": 5,
+   "residual": 2.875605905777305e-11,
+   "est_rel_error": 2.432983468614335e-10,
+   "factor_s": 0.33705604,
+   "equilibrate": false,
+   "warnings": []
+  },
+  {
+   "verdict": "degraded",
+   "status": "STAGNATED (accepted)",
+   "corrections": 9,
+   "residual": 1.3760820063473528e-10,
+   "est_rel_error": 1.597705736776962e-12,
+   "factor_s": 0.33665966,
+   "equilibrate": false,
+   "warnings": [
+    "the solve did not reach the requested accuracy: relative residual 1.2e-10 against refinement_rtol 1e-10 (refinement stagnated after 9 corrections). The matrix is probably singular, or too ill-conditio"
+   ]
+  },
+  {
+   "verdict": "degraded",
+   "status": "STAGNATED (accepted)",
+   "corrections": 8,
+   "residual": 2.2110938012367682e-10,
+   "est_rel_error": 1.2920012964722232e-12,
+   "factor_s": 0.33954469000000004,
+   "equilibrate": false,
+   "warnings": [
+    "the solve did not reach the requested accuracy: relative residual 2.0e-10 against refinement_rtol 1e-10 (refinement stagnated after 8 corrections). The matrix is probably singular, or too ill-conditio"
+   ]
+  },
+  {
+   "verdict": "degraded",
+   "status": "CONVERGED",
+   "corrections": 4,
+   "residual": 4.4966139731745084e-11,
+   "est_rel_error": 3.266347114409236e-08,
+   "factor_s": 0.33719382000000003,
+   "equilibrate": false,
+   "warnings": []
+  }
+ ],
+ "linear_s": [
+  5.808226900000591,
+  1.793506999994861,
+  1.696371400001226,
+  1.1353054999781307
+ ],
+ "write_s": 7.39028639998287
+}
