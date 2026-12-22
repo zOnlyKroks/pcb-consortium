@@ -5,7 +5,7 @@
 	(uuid "581c7419-783f-456b-a35f-15a81687b277")
 	(paper "A4")
 	(lib_symbols
-		(symbol "Connector:Bus_PCI_Express_x1"
+		(symbol "2.5GPcieV1:Bus_PCI_Express_x1"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -285,7 +285,7 @@
 						)
 					)
 				)
-				(pin input line
+				(pin output line
 					(at 15.24 7.62 180)
 					(length 3.81)
 					(name "~{PERST}"
@@ -322,7 +322,7 @@
 						)
 					)
 				)
-				(pin input line
+				(pin output line
 					(at -15.24 10.16 0)
 					(length 3.81)
 					(name "REFCLK+"
@@ -340,7 +340,7 @@
 						)
 					)
 				)
-				(pin input line
+				(pin output line
 					(at -15.24 7.62 0)
 					(length 3.81)
 					(name "REFCLK-"
@@ -377,7 +377,7 @@
 						)
 					)
 				)
-				(pin output line
+				(pin input line
 					(at 15.24 -12.7 180)
 					(length 3.81)
 					(name "PERp0"
@@ -395,7 +395,7 @@
 						)
 					)
 				)
-				(pin output line
+				(pin input line
 					(at 15.24 -15.24 180)
 					(length 3.81)
 					(name "PERn0"
@@ -670,7 +670,7 @@
 						)
 					)
 				)
-				(pin input line
+				(pin output line
 					(at -15.24 -12.7 0)
 					(length 3.81)
 					(name "PETp0"
@@ -688,7 +688,7 @@
 						)
 					)
 				)
-				(pin input line
+				(pin output line
 					(at -15.24 -15.24 0)
 					(length 3.81)
 					(name "PETn0"
@@ -765,7 +765,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "PCIexpress_x1_low-rescue:+3.3V-power"
+		(symbol "2.5GPcieV1:+3.3V-power"
 			(power global)
 			(pin_names
 				(offset 0)
@@ -1247,17 +1247,6 @@
 		)
 		(uuid "fddd3f91-a7d2-41da-9dd2-8c40714b7876")
 	)
-	(hierarchical_label "~{WAKE}"
-		(shape input)
-		(at 143.51 99.06 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "1b4ab106-0e7b-4956-82a3-a11ab0e3d9e4")
-	)
 	(hierarchical_label "~{PERST}"
 		(shape output)
 		(at 143.51 101.6 0)
@@ -1268,28 +1257,6 @@
 			(justify left)
 		)
 		(uuid "2e775e09-026d-4d94-9d03-14de13b6506d")
-	)
-	(hierarchical_label "SMCLK"
-		(shape bidirectional)
-		(at 113.03 91.44 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "3db0bb55-06de-41c2-a4d9-916c3e7daa0a")
-	)
-	(hierarchical_label "TDI"
-		(shape output)
-		(at 143.51 111.76 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "422971fe-1f8c-4f99-b8ac-6054b9e26f5c")
 	)
 	(hierarchical_label "PER0_P"
 		(shape input)
@@ -1324,17 +1291,6 @@
 		)
 		(uuid "740bd12e-f5ec-49ad-9a47-caae6b9005cd")
 	)
-	(hierarchical_label "TMS"
-		(shape output)
-		(at 143.51 116.84 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "8f24cda4-e49a-4eb2-af73-700030c1040d")
-	)
 	(hierarchical_label "PET0_P"
 		(shape output)
 		(at 73.66 121.92 180)
@@ -1345,72 +1301,6 @@
 			(justify right)
 		)
 		(uuid "9ff571a1-5901-4b17-a458-2fae76b02859")
-	)
-	(hierarchical_label "TDO"
-		(shape input)
-		(at 143.51 114.3 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "a1adcec3-0184-4f9d-bd96-c523b00b00d3")
-	)
-	(hierarchical_label "TCK"
-		(shape output)
-		(at 143.51 109.22 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "bae24fa4-068e-4c02-a6a4-0197bd3c28bb")
-	)
-	(hierarchical_label "SMDAT"
-		(shape bidirectional)
-		(at 113.03 93.98 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "c24e2028-1db9-4886-a961-51bf9c4f8a4c")
-	)
-	(hierarchical_label "~{PRSNT2x1}"
-		(shape passive)
-		(at 113.03 109.22 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "eb345869-d386-4440-9f07-1211b8c8144d")
-	)
-	(hierarchical_label "~{TRST}"
-		(shape output)
-		(at 143.51 106.68 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "eba90d72-4822-412b-9a2a-359f3e25a68f")
-	)
-	(hierarchical_label "~{PRSNT1}"
-		(shape passive)
-		(at 113.03 106.68 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "ef786304-9e5d-416a-97fb-fff5518c2f71")
 	)
 	(hierarchical_label "PER0_N"
 		(shape input)
@@ -1434,83 +1324,18 @@
 		)
 		(uuid "f3f61677-1317-4420-90e4-877e191a2b51")
 	)
-	(symbol
-		(lib_id "power:+3.3VA")
-		(at 128.27 83.82 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "83792531-cc84-4aa5-b9d9-4c25c31bb522")
-		(property "Reference" "#PWR0112"
-			(at 128.27 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3.3VA"
-			(at 128.651 80.5942 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 128.27 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 128.27 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 128.27 83.82 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f3f0c7d4-41d5-4789-904d-2d4ba9fc38c2")
-		)
-		(instances
-			(project "2.5GPcieV1"
-				(path "/cdadc36c-00fd-4ef1-8fff-58c3bde70053/0ebe22b4-62c0-5602-ab6b-b6ccd5ed9a03/1ac255c0-df40-4c45-a723-d9bc11798746"
-					(reference "#PWR0112")
-					(unit 1)
-				)
-			)
-		)
-	)
+	(wire (pts (xy 113.03 106.68) (xy 113.03 109.22)) (stroke (width 0) (type default)) (uuid "0e0f1908-689f-4758-9143-20fc73d7f486"))
+	(wire (pts (xy 143.51 111.76) (xy 143.51 114.3)) (stroke (width 0) (type default)) (uuid "8a2dd196-dd9d-4a5d-abe1-184400621922"))
+	(wire (pts (xy 76.2 121.92) (xy 88.9 121.92)) (stroke (width 0) (type default)) (uuid "9411b452-d8b4-4cec-b544-cc7e684a7873"))
+	(wire (pts (xy 76.2 124.46) (xy 88.9 124.46)) (stroke (width 0) (type default)) (uuid "1fbe491d-5b13-4eec-8ee0-d45929a717e6"))
+	(no_connect (at 128.27 83.82) (uuid "991451d3-c8ae-462e-a49a-cd208be01ded"))
+	(no_connect (at 113.03 91.44) (uuid "7de0b88d-9b02-4a53-a521-f8150b59c7a1"))
+	(no_connect (at 113.03 93.98) (uuid "45c0425a-89a7-489e-a532-90ab974e5f4c"))
+	(no_connect (at 143.51 99.06) (uuid "1c3357a4-9e23-4317-9853-c81b778499f8"))
+	(no_connect (at 143.51 106.68) (uuid "409bf6f4-34cd-4d49-b0d6-7828fe922d3b"))
+	(no_connect (at 143.51 109.22) (uuid "0647da5a-3433-4b38-8ce0-dbd53a985d94"))
+	(no_connect (at 143.51 116.84) (uuid "41631d17-9965-4b94-8959-065c3bee3856"))
+	(text "PRSNT1#-PRSNT2# tied: card detect.  TDI-TDO tied (no JTAG on card).\nRX termination is inside U1: no external resistors." (exclude_from_sim no) (at 76.2 140.97 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "fc94fd80-dcec-43bc-9118-24ae073469e3"))
 	(symbol
 		(lib_id "power:GND")
 		(at 128.27 132.08 0)
@@ -1589,7 +1414,7 @@
 		)
 	)
 	(symbol
-		(lib_id "PCIexpress_x1_low-rescue:+3.3V-power")
+		(lib_id "2.5GPcieV1:+3.3V-power")
 		(at 130.81 83.82 270)
 		(unit 1)
 		(body_style 1)
@@ -1666,7 +1491,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Bus_PCI_Express_x1")
+		(lib_id "2.5GPcieV1:Bus_PCI_Express_x1")
 		(at 128.27 109.22 0)
 		(unit 1)
 		(body_style 1)
@@ -1845,92 +1670,6 @@
 				(path "/cdadc36c-00fd-4ef1-8fff-58c3bde70053/0ebe22b4-62c0-5602-ab6b-b6ccd5ed9a03/1ac255c0-df40-4c45-a723-d9bc11798746"
 					(reference "J1")
 					(unit 1)
-				)
-			)
-		)
-	)
-	(sheet
-		(at 76.2 120.65)
-		(size 12.7 5.08)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "c745c53a-b2a3-49b2-9845-88e288676438")
-		(property "Sheetname" "term1"
-			(at 76.2 119.9384 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "term.kicad_sch"
-			(at 76.2 126.3146 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(pin "IN+" input
-			(at 88.9 121.92 0)
-			(uuid "e40fc6dd-d310-4a3e-9c67-907ed854d1b5")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "IN-" input
-			(at 88.9 124.46 0)
-			(uuid "1d46e1c1-44a9-476c-b442-51e7161796aa")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "OUT+" output
-			(at 76.2 121.92 180)
-			(uuid "eadfc0d8-891c-469d-961e-8ee272d20ad7")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "OUT-" output
-			(at 76.2 124.46 180)
-			(uuid "e54c6ad0-f890-4d46-942e-db52633f3911")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(instances
-			(project "2.5GPcieV1"
-				(path "/cdadc36c-00fd-4ef1-8fff-58c3bde70053/0ebe22b4-62c0-5602-ab6b-b6ccd5ed9a03/1ac255c0-df40-4c45-a723-d9bc11798746"
-					(page "8")
 				)
 			)
 		)
