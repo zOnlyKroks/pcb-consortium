@@ -1,0 +1,5 @@
+(version 1)
+# C13-C16 sit inside the open-frame DIP sockets on purpose: fit the SMD parts first, then the sockets.
+(rule "decoupling caps inside DIP sockets"
+	(constraint courtyard_clearance (min -20mm))
+	(condition "A.Library_Link == 'Package_DIP:DIP-1*_W7.62mm_Socket' && B.Library_Link == 'Capacitor_SMD:C_0603_1608Metric'"))
