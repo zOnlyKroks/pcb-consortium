@@ -7,7 +7,7 @@ Input 12-24 V DC (barrel, 5.5x2.1), no boost converter.  Schematic only so far (
 | file | content |
 |---|---|
 | `BTBox-V2.kicad_sch` | root: 5 sheet blocks, signals on a wired bus, no labels |
-| `power` | 12-24 V in, 7 A fuse, AOD409 reverse FET (15 V gate zener), SMBJ24A, AP63205 5 V, AMS1117-3.3 (JLC basic) 3.3 V, XC6206P332MR 3.3 V (ADAU analog, separate LDO from 5 V; JLC basic) |
+| `power` | 12-24 V in, 5 A slow-blow fuse (Littelfuse 0452005, C66503), AOD409 reverse FET (15 V gate zener), SMBJ24A, AP63205 5 V, AMS1117-3.3 (JLC basic) 3.3 V, XC6206P332MR 3.3 V (ADAU analog, separate LDO from 5 V; JLC basic) |
 | `esp32` | ESP32-WROOM-32E-N4, USB-C + CH340C + auto-reset (the only local labels), buttons PLAY / VOL+ / VOL-, LED |
 | `dsp` | ADAU1701, 11.2896 MHz crystal, aux jack (10 uF + 18 k per channel), 1.8 V PNP regulator |
 | `amp` | TAS5825M, bootstrap + 10 uH / 1 uF (JLC basic) LC filters, 2 speaker terminals, 2 x 470 uF |
@@ -25,7 +25,8 @@ Rails are global power symbols (PVDD, +5V, +3V3, +3V3A, +1V8); everything else c
   `AMP_FAULT` (IO35, TAS GPIO0 = FAULTZ/WARNZ, needs the register set) is pulled up.
 * **Tuning:** J4 = SigmaStudio USBi (SDA, SCL, RESET); hold the ESP32 idle (or its pins hi-Z) while the USBi is attached.
 * **Pots:** J5 wipers POT0..3 = aux ADC0..3 (MP9, MP2, MP3, MP8). JP2 -> MP7 (source select, program decides).
-* **Aux jack:** tip -> ADC0 (left), ring -> ADC1 (right), 18 k + 10 uF each (2 Vrms full scale; ADC_RES 18 k).
+* **SRC_SEL to ESP32:** also on IO32. With a jumper on JP2 use IO32 as input only (driving it would fight 3.3 V or GND); without a jumper the ESP32 may drive it.
+* **Aux jack:** PJ-320D (C431535), tip -> ADC0 (left), ring -> ADC1 (right), 20 k + 10 uF each (2 Vrms full scale at 44.1 kHz; ADC_RES 20 k).
 
 ## ERC (2 notes, both expected)
 * CH340C `V3` (power output) tied to +3V3 together with VCC: the datasheet's 3.3 V mode.
